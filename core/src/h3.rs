@@ -67,7 +67,9 @@ pub fn install(chain: Vec<CertificateDer<'static>>, key: PrivateKeyDer<'static>,
         }
     };
     let runtime = quinn::default_runtime().ok_or_else(|| anyhow::anyhow!("nessun runtime async"))?;
-    let ep = quinn::Endpoint::new(quinn::EndpointConfig::default(), Some(server_config), socket.into(), runtime)?;
+    socket.set_nonblocking(true)?;
+    let socket = crate::udp_socket::LanSocket::new(socket.into())?;
+    let ep = quinn::Endpoint::new_with_abstract_socket(quinn::EndpointConfig::default(), Some(server_config), socket, runtime)?;
     let _ = ENDPOINT.set(ep);
     ENDPOINT_READY.notify_waiters();
     tracing::info!("[HTTP/3] Endpoint UDP attivo sulla porta {}", port);
@@ -87,8 +89,8 @@ pub fn rebind(port: u16) -> anyhow::Result<()> {
     }
     let (socket, addr) = crate::server::wildcard_socket(socket2::Type::DGRAM, port)?;
     socket.bind(&addr.into())?;
-    let runtime = quinn::default_runtime().ok_or_else(|| anyhow::anyhow!("nessun runtime async"))?;
-    crate::quic::rebind_now(ep, runtime.wrap_udp_socket(socket.into())?)?;
+    socket.set_nonblocking(true)?;
+    crate::quic::rebind_now(ep, crate::udp_socket::LanSocket::new(socket.into())?)?;
     tracing::info!("[HTTP/3] Endpoint UDP spostato sulla porta {}", port);
     Ok(())
 }

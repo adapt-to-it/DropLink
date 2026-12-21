@@ -74,8 +74,13 @@ fn is_nobufs(e: &io::Error) -> bool {
 fn poll_sock(sock: &Sock, cx: &mut Context, bufs: &mut [IoSliceMut<'_>], meta: &mut [RecvMeta]) -> Poll<io::Result<usize>> {
     loop {
         ready!(sock.io.poll_recv_ready(cx))?;
-        if let Ok(res) = sock.io.try_io(Interest::READABLE, || sock.state.recv((&sock.io).into(), bufs, meta)) {
-            return Poll::Ready(Ok(res));
+        match sock.io.try_io(Interest::READABLE, || sock.state.recv((&sock.io).into(), bufs, meta)) {
+            Ok(res) => return Poll::Ready(Ok(res)),
+            // iOS chiude i socket di un'app sospesa: restano sempre leggibili e ogni lettura dà
+            // ENOTCONN. Riprovare terrebbe un core al 100%; il driver riparte con il rebind di
+            // `server::reopen_closed_sockets`.
+            Err(e) if e.kind() == io::ErrorKind::NotConnected => return Poll::Pending,
+            Err(_) => {}
         }
     }
 }

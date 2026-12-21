@@ -515,6 +515,7 @@ pub async fn start(state: SharedState) -> anyhow::Result<()> {
     // QUIC sì, e i peer rimuovono questo host al primo heartbeat. Attesa
     // massima: 20 tentativi ogni 0,5 s, cioè 10 s.
     let listener = bind_http_listener_with_retry(port, 20, 500).await?;
+    HTTP_STARTED.store(true, std::sync::atomic::Ordering::SeqCst);
     tracing::info!("[DropLink] HTTP server in ascolto su {}", listener.local_addr()?);
     use axum::serve::ListenerExt;
     // Per-connection TCP tuning: NODELAY (Nagle off) + SO_SNDBUF 4 MB.
@@ -2663,6 +2664,55 @@ where
         }
     }
     Err(last_err.expect("max_attempts must be > 0"))
+}
+
+/// Il primo bind HTTP è riuscito: prima di allora una porta chiusa è un avvio in corso.
+static HTTP_STARTED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+/// iOS chiude i socket in ascolto di un'app sospesa (blocco schermo): al ritorno in primo
+/// piano la porta rifiuta e gli altri dispositivi non ci vedono più. Se è così riapre HTTP,
+/// QUIC e HTTP/3 sulle stesse porte, altrimenti non fa nulla.
+///
+/// Come `respawn_http_accept`, da chiamare fuori dal runtime tokio.
+pub fn reopen_closed_sockets() {
+    static LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    let _guard = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+    if !HTTP_STARTED.load(std::sync::atomic::Ordering::SeqCst) {
+        return;
+    }
+    let reopen = crate::state::get_runtime().block_on(async {
+        let (port, cancel) = {
+            let s = crate::state::get_state().read().await;
+            (s.config.port, s.http_accept_cancel.clone())
+        };
+        // Cancellato: il server è spento di proposito (trasferimento relay o stop).
+        let refused = matches!(
+            tokio::net::TcpStream::connect(("127.0.0.1", port)).await,
+            Err(e) if e.kind() == std::io::ErrorKind::ConnectionRefused
+        );
+        if cancel.is_cancelled() || !refused {
+            return false;
+        }
+        tracing::warn!("[HTTP] porta {port} chiusa dal sistema: riapro i socket");
+        cancel.cancel();
+        // Il socket morto occupa ancora la porta: il passaggio dalla 0 lo chiude.
+        for p in [0, port] {
+            if let Err(e) = crate::h3::rebind(p) {
+                tracing::error!("[HTTP/3] riapertura fallita: {e:#}");
+            }
+        }
+        if let Some(t) = crate::state::get_quic_transport() {
+            for p in [0, port + 1] {
+                if let Err(e) = t.rebind(p).await {
+                    tracing::error!("[QUIC] riapertura fallita: {e:#}");
+                }
+            }
+        }
+        true
+    });
+    if reopen {
+        respawn_http_accept();
+    }
 }
 
 /// Re-spawn del loop axum (HTTP server) dopo una cancellazione via

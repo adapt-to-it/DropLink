@@ -1061,10 +1061,12 @@ pub extern "C" fn droplink_pause_heartbeat() {
     peer_manager::pause_heartbeat();
 }
 
-/// Riprende il loop di heartbeat dopo una pausa.
+/// Riprende il loop di heartbeat dopo una pausa e riapre i socket che iOS ha chiuso
+/// mentre l'app era sospesa.
 #[no_mangle]
 pub extern "C" fn droplink_resume_heartbeat() {
     peer_manager::resume_heartbeat();
+    std::thread::spawn(server::reopen_closed_sockets);
 }
 
 // ─── Network orchestrator FFI ────────────────────────────────────────────────
