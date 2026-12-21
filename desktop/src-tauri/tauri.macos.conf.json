@@ -1,0 +1,27 @@
+{
+  "bundle": {
+    "targets": [
+      "app"
+    ],
+    "icon": [
+      "icons/icon.icns",
+      "icons/icon.png"
+    ],
+    "macOS": {
+      "minimumSystemVersion": "14.0",
+      "entitlements": "bundle/macos/Entitlements.plist",
+      "files": {
+        "Resources/it.lproj/InfoPlist.strings": "bundle/macos/lproj/it.lproj/InfoPlist.strings",
+        "Resources/en.lproj/InfoPlist.strings": "bundle/macos/lproj/en.lproj/InfoPlist.strings",
+        "Resources/de.lproj/InfoPlist.strings": "bundle/macos/lproj/de.lproj/InfoPlist.strings",
+        "Resources/fr.lproj/InfoPlist.strings": "bundle/macos/lproj/fr.lproj/InfoPlist.strings",
+        "Resources/es.lproj/InfoPlist.strings": "bundle/macos/lproj/es.lproj/InfoPlist.strings",
+        "Resources/ru.lproj/InfoPlist.strings": "bundle/macos/lproj/ru.lproj/InfoPlist.strings",
+        "Resources/el.lproj/InfoPlist.strings": "bundle/macos/lproj/el.lproj/InfoPlist.strings",
+        "Resources/ar.lproj/InfoPlist.strings": "bundle/macos/lproj/ar.lproj/InfoPlist.strings",
+        "Resources/zh-Hans.lproj/InfoPlist.strings": "bundle/macos/lproj/zh-Hans.lproj/InfoPlist.strings"
+      },
+      "infoPlist": "bundle/macos/Info.plist"
+    }
+  }
+}

@@ -1,0 +1,426 @@
+/* ============================================================
+ * DropLink LAN overlay — stili specifici per la UI LAN servita
+ * dal core. Il file `style.css` resta 1:1 con web-server/web.
+ * Qui aggiungiamo solo: slot layout, drop-zone upload, progress
+ * bar, password form, feedback upload.
+ * ============================================================ */
+
+/* ── Reset: rispetta sempre l'attributo hidden ───────────── */
+/* Necessario perche' diversi componenti (progress, file-list,
+   result) usano display:flex che sovrascriverebbe il default. */
+[hidden] { display: none !important; }
+
+/* ── Hero slot: pannello centrale a larghezza piena ───────── */
+
+.hero-slot {
+  width: 100%;
+  align-self: stretch;
+  min-width: 0;
+}
+
+/* ── Password form (dentro .download-panel) ──────────────── */
+
+/* Head stacked: titolo + descrizione impilati (non row) */
+.download-panel__head--stacked {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+
+.password-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5) var(--space-5);
+}
+.password-form__row {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-3);
+}
+.password-form__input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.password-form__submit {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border-radius: 50%;
+  aspect-ratio: 1 / 1;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    transform 220ms cubic-bezier(.4, 0, .2, 1);
+}
+.password-form__key {
+  transition: transform 360ms cubic-bezier(.34, 1.56, .64, 1), color 260ms ease;
+  transform-origin: 50% 50%;
+}
+
+/* Stato: unlocked — chiave verde, ruota leggermente, bottone "glow" verde */
+.password-form.is-unlocked .password-form__submit {
+  background: rgba(52, 211, 153, 0.18);
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+  box-shadow: 0 0 18px rgba(52, 211, 153, 0.35);
+}
+.password-form.is-unlocked .password-form__key {
+  color: var(--accent-green);
+  transform: rotate(-25deg) scale(1.08);
+}
+.password-form.is-unlocked .password-form__input {
+  border-color: var(--accent-green);
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.18);
+}
+
+/* Stato: denied — shake breve */
+.password-form.is-denied .password-form__row {
+  animation: pw-shake 360ms cubic-bezier(.36, .07, .19, .97);
+}
+@keyframes pw-shake {
+  10%, 90% { transform: translateX(-2px); }
+  20%, 80% { transform: translateX(3px); }
+  30%, 50%, 70% { transform: translateX(-6px); }
+  40%, 60% { transform: translateX(6px); }
+}
+
+.password-form .input,
+#password-input {
+  width: 100%;
+  padding: var(--space-3) var(--space-5);
+  background: rgba(10, 10, 18, 0.55);
+  color: var(--text-primary);
+  border: 1px solid rgba(89, 209, 249, 0.25);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
+  letter-spacing: 0.02em;
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+#password-input::placeholder { color: var(--text-tertiary); opacity: 0.7; }
+#password-input:focus {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 0 3px rgba(89, 209, 249, 0.15);
+}
+.error-text {
+  margin: 0;
+  color: var(--accent-red);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  letter-spacing: 0.02em;
+}
+
+/* ── Upload drop zone ────────────────────────────────────── */
+
+.drop-zone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+  margin: var(--space-4) var(--space-5);
+  padding: var(--space-6);
+  border: 1px dashed rgba(89, 209, 249, 0.35);
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(135deg, rgba(89, 209, 249, 0.04), transparent 60%),
+    rgba(10, 10, 18, 0.45);
+  cursor: pointer;
+  transition:
+    min-height 300ms cubic-bezier(.4, 0, .2, 1),
+    padding 300ms cubic-bezier(.4, 0, .2, 1),
+    border-color var(--transition-fast),
+    background var(--transition-fast),
+    transform var(--transition-fast);
+}
+.drop-zone:hover,
+.drop-zone.dragover {
+  border-color: var(--accent-cyan);
+  background:
+    linear-gradient(135deg, rgba(89, 209, 249, 0.10), transparent 60%),
+    rgba(10, 10, 18, 0.55);
+}
+.drop-zone.dragover { transform: scale(1.01); }
+
+/* Layout sempre row: icona + testo affiancati; in modo espanso grande. */
+.drop-zone-content {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  text-align: left;
+}
+.drop-zone-icon {
+  width: 44px;
+  height: 44px;
+  color: var(--accent-cyan);
+  opacity: 0.85;
+  flex-shrink: 0;
+  transition: width 300ms cubic-bezier(.4, 0, .2, 1), height 300ms cubic-bezier(.4, 0, .2, 1);
+}
+.drop-zone-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+.drop-zone-title {
+  margin: 0;
+  font-size: var(--text-lg);
+  color: var(--text-primary);
+  letter-spacing: 0.01em;
+  transition: font-size 300ms cubic-bezier(.4, 0, .2, 1);
+}
+.drop-zone-sub {
+  margin: 0;
+  color: var(--text-tertiary);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  max-height: 3em;
+  opacity: 1;
+  overflow: hidden;
+  transition:
+    max-height 300ms cubic-bezier(.4, 0, .2, 1),
+    opacity 200ms ease,
+    font-size 300ms cubic-bezier(.4, 0, .2, 1);
+}
+
+/* Compact mode: animabile via font-size/width/height/max-height */
+.drop-zone.is-filled {
+  min-height: 72px;
+  padding: var(--space-3) var(--space-5);
+}
+.drop-zone.is-filled .drop-zone-icon { width: 22px; height: 22px; }
+.drop-zone.is-filled .drop-zone-title { font-size: var(--text-sm); }
+.drop-zone.is-filled .drop-zone-sub {
+  max-height: 0;
+  opacity: 0;
+  font-size: 0;
+  margin: 0;
+}
+.drop-zone-sub a {
+  color: var(--accent-cyan);
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(89, 209, 249, 0.4);
+}
+.drop-zone-sub a:hover { border-bottom-color: var(--accent-cyan); }
+
+/* ── Selected files preview ──────────────────────────────── */
+
+.file-list-upload {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0 var(--space-5);
+  padding: var(--space-1) var(--space-2);
+  background: rgba(10, 10, 18, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-md);
+}
+.file-list-upload .file-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-1) var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+/* Wrapper icona: contiene l'icona del tipo file + badge remove (X) */
+.file-item__icon-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+/* Icona del tipo file — sempre visibile */
+.file-list-upload .file-item .file-card__icon {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+}
+.file-list-upload .file-item .file-card__icon svg { width: 14px; height: 14px; }
+
+/* Badge X per rimuovere — piccolo, in alto-dx, sovrapposto */
+.file-item__remove {
+  position: absolute;
+  top: -6px;
+  inset-inline-end: -6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid rgba(255, 95, 87, 0.5);
+  border-radius: 50%;
+  background: rgba(20, 10, 12, 0.92);
+  color: var(--accent-red);
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 140ms ease, transform 140ms ease, background 140ms ease;
+}
+.file-item__remove:hover {
+  background: var(--accent-red);
+  color: #fff;
+  border-color: var(--accent-red);
+}
+.file-item__remove:focus-visible {
+  outline: 2px solid var(--accent-red);
+  outline-offset: 2px;
+}
+
+.file-item:hover .file-item__remove,
+.file-item:focus-within .file-item__remove {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Touch device: il badge resta sempre visibile (piccolo) per poter tappare */
+@media (hover: none) {
+  .file-item__remove { opacity: 1; transform: scale(1); }
+}
+.file-list-upload .file-item:last-child { border-bottom: none; }
+.file-list-upload .file-item .name {
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.file-list-upload .file-item .size {
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* #upload-btn sta già su .btn .btn--primary — aggiungiamo margini */
+#upload-btn { margin: var(--space-4) var(--space-5) 0; }
+
+/* ── Progress bar ─────────────────────────────────────────── */
+
+.progress-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: var(--space-4) var(--space-5);
+}
+.progress-track {
+  position: relative;
+  width: 100%;
+  height: 6px;
+  background: rgba(10, 10, 18, 0.7);
+  border: 1px solid rgba(89, 209, 249, 0.2);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue));
+  box-shadow: 0 0 12px rgba(89, 209, 249, 0.5);
+  border-radius: var(--radius-pill);
+  transition: width var(--transition-base);
+}
+.progress-text {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Upload result message ───────────────────────────────── */
+
+.result {
+  margin: var(--space-3) var(--space-5) var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  border-radius: var(--radius-md);
+  letter-spacing: 0.02em;
+}
+.result.success {
+  color: var(--accent-green);
+  background: rgba(52, 211, 153, 0.08);
+  border: 1px solid rgba(52, 211, 153, 0.25);
+}
+.result.error {
+  color: var(--accent-red);
+  background: rgba(255, 95, 87, 0.08);
+  border: 1px solid rgba(255, 95, 87, 0.3);
+}
+
+/* ── Download-panel footer (per bottone scarica tutto) ───── */
+
+.download-panel__footer {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-4) var(--space-5) var(--space-5);
+}
+.download-panel__footer:has(> [hidden]:only-child),
+.download-panel__footer:empty {
+  display: none;
+}
+
+/* ── download-panel--sm per pannello password compatto ───── */
+
+.download-panel--sm { max-width: 520px; margin-inline: auto; }
+
+/* ── Mobile: riduzione padding laterali ─────────────────── */
+@media (max-width: 600px) {
+  .download-panel--sm { max-width: none; }
+
+  /* colonna hero con meno respiro orizzontale su small screen */
+  .hero-split__copy {
+    padding-left:  var(--space-3);
+    padding-right: var(--space-3);
+  }
+
+  /* drop-zone: padding meno generoso e margini laterali ridotti */
+  .drop-zone {
+    margin: var(--space-1) var(--space-1);
+    padding: var(--space-4);
+  }
+  .drop-zone.is-filled {
+    padding: var(--space-2) var(--space-3);
+  }
+
+  /* file-list upload: margini laterali piu' stretti */
+  .file-list-upload {
+    margin: 0 var(--space-1);
+  }
+
+  /* upload-btn / progress / result: margini uniformi compatti */
+  #upload-btn            { margin: var(--space-3) var(--space-1) 0; }
+  .progress-container    { margin: var(--space-3) var(--space-1); }
+  .result                { margin: var(--space-2) var(--space-1) var(--space-3); }
+  .download-panel__footer {
+    padding: var(--space-3) var(--space-1);
+  }
+
+  /* password form: stessi padding laterali compatti */
+  .password-form { padding: var(--space-3) var(--space-1) var(--space-4); }
+}
+
+/* Modalità di trasferimento attiva (QUIC, HTTPS, HTTP), per i test di velocità */
+.transport-mode {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}

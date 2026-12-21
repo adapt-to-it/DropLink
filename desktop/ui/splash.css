@@ -1,0 +1,136 @@
+/* Vista di caricamento: SplashView della nativa Mac; card del permesso come SplashView di iOS. */
+body.main .sp {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  background: rgb(20, 20, 31);
+}
+
+body.main .sp-seq {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  transition: filter 0.25s ease-in-out;
+}
+
+body.main .sp-blur .sp-seq { filter: blur(6px); }
+
+body.main .sp-icon {
+  width: 64px;
+  height: 64px;
+  filter: drop-shadow(0 3px 10px rgba(0, 255, 255, 0.3));
+}
+
+body.main .sp-name { font-size: 22px; font-weight: 700; color: #fff; }
+
+body.main .sp-list {
+  align-self: stretch;
+  margin: 0 40px;
+  padding: 16px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-radius: 12px;
+  background: rgba(31, 31, 46, 0.6);
+}
+
+body.main .sp-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: #fff;
+  transition: opacity 0.25s ease-in-out;
+}
+
+body.main .sp-pending { opacity: 0.5; color: #8e8e93; }
+body.main .sp-ico { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+body.main .sp-row > .sp-ico:first-child, body.main .sp-spin { width: 20px; height: 20px; flex: none; }
+body.main .sp-step { width: 13px; height: 13px; margin: 0 1.5px; flex: none; color: #8e8e93; }
+body.main .sp-running .sp-step { color: #59d1fa; }
+body.main .sp-done .sp-step, body.main .sp-done, body.main .sp-ready { color: #1fe87a; }
+body.main .sp-done span { color: #fff; }
+body.main .sp-failed .sp-step, body.main .sp-failed { color: #ff453b; }
+body.main .sp-failed span { color: #fff; }
+body.main .sp-row .sp-done, body.main .sp-row .sp-failed { animation: sp-pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+body.main .sp-spin {
+  box-sizing: border-box;
+  padding: 3px;
+  background: content-box;
+  border-radius: 50%;
+}
+
+body.main .sp-spin::before {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  border: 2px solid rgba(89, 209, 250, 0.25);
+  border-top-color: #59d1fa;
+  border-radius: 50%;
+  animation: sp-turn 0.8s linear infinite;
+}
+
+body.main .sp-ready {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  animation: sp-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+body.main .sp-ready .sp-ico { width: 16px; height: 16px; }
+
+/* Card modale sopra la sequenza sfocata. */
+body.main .sp-veil { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.35); animation: sp-fade 0.25s ease-in-out; }
+
+body.main .sp-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 320px;
+  box-sizing: border-box;
+  transform: translate(-50%, -50%);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: rgba(38, 38, 56, 0.72);
+  backdrop-filter: blur(30px) saturate(1.4);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  animation: sp-card 0.25s ease-in-out;
+}
+
+body.main .sp-card-ico { width: 34px; height: 34px; color: #59d1fa; }
+body.main .sp-card-title { font-size: 18px; font-weight: 600; color: #fff; }
+body.main .sp-card p { margin: 0; font-size: 14px; line-height: 1.35; color: rgba(255, 255, 255, 0.56); }
+
+body.main .sp-continue {
+  align-self: stretch;
+  padding: 11px 0;
+  border: 0;
+  border-radius: 12px;
+  background: #59d1fa;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: #0b1a24;
+  cursor: pointer;
+}
+
+body.main .sp-continue:hover { filter: brightness(1.08); }
+
+@keyframes sp-turn { to { transform: rotate(360deg); } }
+@keyframes sp-pop { from { transform: scale(0.5); opacity: 0; } }
+@keyframes sp-fade { from { opacity: 0; } }
+@keyframes sp-card { from { transform: translate(-50%, -50%) scale(0.92); opacity: 0; } }

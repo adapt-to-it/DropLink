@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    DropLink — sourceLanguage: it
+    Le altre lingue (en, es, fr, de, el, ru, ar, zh-Hans) vivono in
+    res/values-<lang>/strings.xml e seguono Play Store auto-locale switch.
+-->
+<resources>
+    <!-- App identity -->
+    <string name="app_name">DropLink</string>
+
+    <!-- Common buttons -->
+    <string name="button_back">Πίσω</string>
+    <string name="button_cancel">Άκυρο</string>
+    <string name="button_confirm">Επιβεβαίωση</string>
+    <string name="button_close">Κλείσιμο</string>
+    <string name="button_done">Έγινε</string>
+    <string name="button_retry">Δοκίμασε ξανά</string>
+    <string name="button_continue">Συνέχεια</string>
+    <string name="button_settings">Ρυθμίσεις</string>
+    <string name="button_copy">ΑΝΤΙΓΡΑΦΗ</string>
+    <string name="button_copied">ΑΝΤΙΓΡΑΦΗΚΕ</string>
+    <string name="button_show_password">Εμφάνιση</string>
+    <string name="button_hide_password">Απόκρυψη</string>
+    <string name="button_dont_show_again">Να μην εμφανιστεί ξανά</string>
+
+    <!-- Common labels -->
+    <string name="label_or">Ή</string>
+    <string name="label_default_peer_name">Συσκευή</string>
+    <string name="error_unknown">Άγνωστο σφάλμα</string>
+
+    <!-- Notifications -->
+    <string name="notification_request_title_template">Ο/Η %1$s θέλει να σου στείλει αρχεία</string>
+    <string name="notification_action_accept">Αποδοχή</string>
+    <string name="notification_action_reject">Απόρριψη</string>
+    <string name="notification_progress_upload">Αποστολή σε εξέλιξη</string>
+    <string name="notification_progress_download">Λήψη σε εξέλιξη</string>
+    <string name="notification_progress_generic">Μεταφορά σε εξέλιξη</string>
+    <string name="notification_completed_upload">Η αποστολή ολοκληρώθηκε</string>
+    <string name="notification_completed_download">Η λήψη ολοκληρώθηκε</string>
+    <string name="notification_failed_title">Η μεταφορά απέτυχε</string>
+    <string name="notification_channel_request_title">Αιτήματα μεταφοράς</string>
+    <string name="notification_channel_request_desc">Ειδοποίηση με κουμπιά Αποδοχή/Απόρριψη όταν μια συσκευή σου στέλνει αρχεία.</string>
+    <string name="notification_channel_progress_title">Μεταφορές σε εξέλιξη</string>
+    <string name="notification_channel_progress_desc">Ζωντανή κατάσταση αποστολής/λήψης και ολοκληρώσεις.</string>
+
+    <!-- Splash / Boot -->
+    <!-- (nessuna stringa visibile durante lo splash oltre a app_name) -->
+
+    <!-- Home -->
+    <string name="home_hero_title">Μοιράσου οτιδήποτε</string>
+    <string name="home_hero_subtitle">Αρχεία, φωτογραφίες, βίντεο ή έναν ολόκληρο φάκελο — ακόμη και offline.</string>
+    <string name="home_section_nearby_peers">ΚΟΝΤΙΝΕΣ ΣΥΣΚΕΥΕΣ DROPLINK · %1$d</string>
+    <string name="home_button_scan">ΣΑΡΩΣΗ</string>
+    <string name="home_button_scanning">ΣΑΡΩΣΗ…</string>
+    <string name="home_empty_no_peers">Καμία συσκευή. Άνοιξε το DropLink στην άλλη συσκευή στο ίδιο WiFi.</string>
+    <string name="home_empty_ap_isolation">Αυτό το δίκτυο μπλοκάρει την επικοινωνία μεταξύ συσκευών — χρησιμοποίησε την απομακρυσμένη κοινοποίηση.</string>
+    <string name="home_button_receive">Λήψη αρχείων</string>
+    <string name="home_button_send">Αποστολή</string>
+    <string name="home_button_sent">Στάλθηκε</string>
+    <string name="home_sheet_send_to">Αποστολή σε %1$s</string>
+    <string name="home_sheet_send_instructions">Διάλεξε τι να στείλεις — το αρχείο κρυπτογραφείται από άκρο σε άκρο και το αίτημα φτάνει στον παραλήπτη.</string>
+    <string name="home_source_file">Αρχείο</string>
+    <string name="home_source_photo">Φωτογραφία</string>
+    <string name="home_source_camera">Φωτογράφιση</string>
+
+    <!-- Share -->
+    <string name="share_title">Κοινοποίηση</string>
+    <string name="share_banner_password_required">Απαιτείται κωδικός — όρισε έναν κωδικό στις ρυθμίσεις για να στέλνεις αρχεία μέσω συνδέσμου ή κωδικού.</string>
+    <string name="share_banner_ap_isolation">Αυτό το δίκτυο μπλοκάρει την επικοινωνία μεταξύ συσκευών.</string>
+    <string name="share_banner_ap_isolation_remote">Αυτό το δίκτυο μπλοκάρει την επικοινωνία μεταξύ συσκευών — πάτα για να χρησιμοποιήσεις την απομακρυσμένη κοινοποίηση.</string>
+    <string name="share_placeholder_select_file">Επίλεξε ένα αρχείο</string>
+    <string name="share_section_local">ΤΟΠΙΚΟ ΔΙΚΤΥΟ</string>
+    <string name="share_hint_local_qr">Στο ίδιο σου το WiFi · λήψη μέσω QR ή συνδέσμου</string>
+    <string name="share_button_share">Κοινοποίηση</string>
+    <string name="share_section_remote">ΑΠΟΜΑΚΡΥΣΜΕΝΑ</string>
+    <string name="share_status_connected">ΣΥΝΔΕΔΕΜΕΝΟ</string>
+    <string name="share_status_offline">OFFLINE</string>
+    <string name="share_hint_remote_code">Κωδικός ή σύνδεσμος — λειτουργεί από οποιοδήποτε δίκτυο</string>
+
+    <!-- Share intent (schermata-ponte dallo share sheet di sistema) -->
+    <string name="share_intent_title">Αποστολή με το DropLink</string>
+    <string name="share_intent_items_ready">%1$d στοιχεία έτοιμα</string>
+    <string name="share_intent_subtitle">Διάλεξε μια συσκευή ή κοινοποίησε μέσω συνδέσμου</string>
+    <string name="share_intent_share_directly">Απευθείας κοινοποίηση</string>
+    <string name="share_intent_share_directly_hint">QR, σύνδεσμος LAN και απομακρυσμένος κωδικός</string>
+
+    <!-- Receive -->
+    <string name="receive_title">Λήψη</string>
+    <string name="receive_banner_password_required">Απαιτείται κωδικός — όρισε έναν κωδικό στις ρυθμίσεις για να λαμβάνεις αρχεία μέσω QR στο τοπικό δίκτυο.</string>
+    <string name="receive_section_insert_code">ΕΙΣΑΓΩΓΗ ΚΩΔΙΚΟΥ</string>
+    <string name="receive_hint_code_format">6 ΧΑΡΑΚΤΗΡΕΣ · A-Z 0-9</string>
+    <string name="receive_section_your_qr">ΤΟ QR ΣΟΥ · ΛΗΨΗ</string>
+    <string name="receive_hint_show_qr_to_sender">Δείξε αυτό το QR στον αποστολέα για να λάβεις στο τοπικό δίκτυο.</string>
+    <string name="receive_section_password">ΑΠΑΙΤΕΙΤΑΙ ΚΩΔΙΚΟΣ ΠΡΟΣΒΑΣΗΣ</string>
+    <string name="receive_password_hint">Αυτή η κοινοποίηση προστατεύεται με κωδικό πρόσβασης.</string>
+    <string name="receive_error_invalid_code">Μη έγκυρος κωδικός</string>
+    <string name="receive_error_not_found">Μη έγκυρος ή ληγμένος κωδικός</string>
+    <string name="receive_error_gone">Η κοινοποίηση ακυρώθηκε από τον αποστολέα</string>
+    <string name="receive_error_wrong_password">Λανθασμένος κωδικός πρόσβασης</string>
+    <string name="receive_error_network">Η σύνδεση με το relay απέτυχε</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Ρυθμίσεις</string>
+    <string name="settings_section_device">ΑΥΤΗ Η ΣΥΣΚΕΥΗ</string>
+    <string name="settings_label_device_name">ΟΝΟΜΑ</string>
+    <string name="settings_section_security">ΑΣΦΑΛΕΙΑ</string>
+    <string name="settings_password_default">Προεπιλεγμένος κωδικός</string>
+    <string name="settings_password_active">Ενεργός · πάτα για επεξεργασία</string>
+    <string name="settings_password_missing">Λείπει ο κωδικός</string>
+    <string name="settings_password_inactive">Ανενεργός</string>
+    <string name="settings_discoverable">Ορατή στο δίκτυο</string>
+    <string name="settings_discoverable_on">Άλλες συσκευές μπορούν να σε βρουν</string>
+    <string name="settings_discoverable_off">Η ανακοίνωση mDNS είναι ανενεργή</string>
+    <string name="settings_section_info">ΠΛΗΡΟΦΟΡΙΕΣ &amp; ΔΙΑΓΝΩΣΤΙΚΑ</string>
+    <string name="settings_send_feedback">Αποστολή σχολίων</string>
+    <string name="settings_report_bug">Αναφορά σφάλματος</string>
+    <string name="settings_privacy_policy">Πολιτική απορρήτου</string>
+    <string name="settings_support_email">info@droplnk.app</string>
+    <string name="settings_privacy_url">droplnk.app/privacy</string>
+
+    <!-- Sheets -->
+    <string name="sheet_password_title">Προεπιλεγμένος κωδικός</string>
+    <string name="sheet_password_desc">Θα ζητείται για τη λήψη αρχείων και για αποστολές μέσω συνδέσμου.</string>
+    <string name="sheet_password_field_label">Κωδικός</string>
+    <string name="sheet_device_name_title">Όνομα συσκευής</string>
+    <string name="sheet_device_name_desc">Έτσι σε βλέπουν οι άλλοι στο τοπικό δίκτυο.</string>
+    <string name="sheet_device_name_field_label">Ορατό όνομα</string>
+    <string name="sheet_dont_ask_again">Να μη ρωτηθώ ξανά κατά την εκκίνηση</string>
+
+    <!-- ProtectCard -->
+    <string name="protect_card_title">Προστασία με κωδικό</string>
+    <string name="protect_card_status_active">AES-256-GCM · απαιτείται από τον παραλήπτη</string>
+    <string name="protect_card_status_optional">Προαιρετικό · επιπλέον επίπεδο</string>
+
+    <!-- Transfer Progress -->
+    <string name="transfer_title_send">Αποστολή</string>
+    <string name="transfer_title_receive">Λήψη</string>
+    <string name="transfer_status_sending">ΑΠΟΣΤΟΛΗ ΣΕ ΕΞΕΛΙΞΗ</string>
+    <string name="transfer_status_receiving">ΛΗΨΗ ΣΕ ΕΞΕΛΙΞΗ</string>
+    <string name="transfer_peer_role_receives">ΛΑΜΒΑΝΕΙ</string>
+    <string name="transfer_peer_role_sends">ΣΤΕΛΝΕΙ</string>
+    <string name="transfer_network_lan">Τοπικό δίκτυο</string>
+    <string name="transfer_network_p2p">P2P απευθείας</string>
+    <string name="transfer_network_relay">Relay</string>
+    <string name="transfer_stat_speed">ΤΑΧΥΤΗΤΑ</string>
+    <string name="transfer_stat_remaining">ΑΠΟΜΕΝΟΥΝ</string>
+    <string name="transfer_stat_time">ΧΡΟΝΟΣ</string>
+    <string name="transfer_stat_file">ΑΡΧΕΙΟ</string>
+    <string name="transfer_file_count">ΑΡΧΕΙΟ %1$d/%2$d</string>
+    <string name="transfer_button_cancel">Ακύρωση μεταφοράς</string>
+    <string name="transfer_failed">Η μεταφορά απέτυχε</string>
+
+    <!-- Transfer Completed -->
+    <string name="completed_title">Ολοκληρώθηκε</string>
+    <string name="completed_message">Η μεταφορά ολοκληρώθηκε</string>
+    <string name="completed_default_file_name">Αρχείο που ελήφθη</string>
+    <string name="completed_button_open">Άνοιγμα</string>
+    <string name="completed_chooser_open_with">Άνοιγμα με</string>
+    <string name="completed_peer_status_delivered">Παραδόθηκε</string>
+    <string name="completed_error_file_not_found">Το αρχείο δεν βρέθηκε</string>
+    <string name="completed_error_unable_to_open">Δεν είναι δυνατό το άνοιγμα του αρχείου</string>
+    <string name="completed_error_no_app">Καμία διαθέσιμη εφαρμογή</string>
+
+    <!-- Waiting -->
+    <string name="waiting_status_preparing">Προετοιμασία αρχείου…</string>
+    <string name="waiting_status_waiting_accept">Σε αναμονή αποδοχής…</string>
+    <string name="waiting_hint_encrypting">Κρυπτογράφηση και καταχώρηση αρχείου…</string>
+    <string name="waiting_hint_waiting_response">Σε αναμονή απάντησης από τον παραλήπτη…</string>
+
+    <!-- No Network -->
+    <string name="no_network_title">Καμία σύνδεση</string>
+    <string name="no_network_message">Συνδέσου σε ένα δίκτυο WiFi για να εντοπίζεις και να λαμβάνεις αρχεία.</string>
+
+    <!-- Codici d'errore del core -->
+    <string name="error_cancelled_by_sender">Ο αποστολέας ακύρωσε τη μεταφορά.</string>
+    <string name="error_cancelled_by_receiver">Ο παραλήπτης ακύρωσε τη μεταφορά.</string>
+    <string name="error_cancelled_by_user">Ακύρωσες τη μεταφορά.</string>
+    <string name="error_connection_lost">Η σύνδεση με την άλλη συσκευή χάθηκε.</string>
+    <string name="error_disk_full">Ο χώρος στον δίσκο εξαντλήθηκε.</string>
+    <string name="error_write_failed">Δεν ήταν δυνατή η αποθήκευση του αρχείου.</string>
+    <string name="error_file_unavailable">Το αρχείο δεν είναι πλέον διαθέσιμο.</string>
+    <string name="error_peer_unreachable">Η άλλη συσκευή δεν είναι προσβάσιμη.</string>
+    <string name="error_incomplete">Το αρχείο έφτασε ημιτελές.</string>
+    <string name="error_no_files">Δεν υπάρχουν αρχεία για κοινοποίηση.</string>
+    <string name="error_password_required">Απαιτείται κωδικός πρόσβασης: ορίστε έναν για κοινοποίηση ή λήψη στο τοπικό δίκτυο.</string>
+    <string name="error_closed_by_local_transfer">Ο σύνδεσμος απομακρυσμένης πρόσβασης έκλεισε μετά την τοπική μεταφορά.</string>
+    <string name="error_relay_unreachable">Ο διακομιστής δεν είναι προσβάσιμος. Αν χρησιμοποιείτε ad blocker ή VPN, δοκιμάστε να τα απενεργοποιήσετε.</string>
+    <string name="error_network">Σφάλμα δικτύου. Ελέγξτε τη σύνδεση.</string>
+    <string name="error_network_error">Σφάλμα δικτύου. Ελέγξτε τη σύνδεση.</string>
+    <string name="error_too_many_files">Πάρα πολλά αρχεία για έναν σύνδεσμο: μέγιστο 500.</string>
+    <string name="error_relay_busy">Ο διακομιστής είναι πλήρης. Δοκιμάστε ξανά σε λίγο.</string>
+    <string name="error_rate_limited">Πάρα πολλά αιτήματα. Δοκιμάστε ξανά σε λίγο.</string>
+    <string name="error_sender_mismatch">Ο σύνδεσμος δεν αντιστοιχεί στον αποστολέα. Ζήτησε νέο σύνδεσμο.</string>
+    <string name="error_unsupported_version">Αυτή η έκδοση δεν υποστηρίζεται πλέον. Ενημέρωσε το DropLink.</string>
+    <string name="error_password_not_applied">Ο κωδικός πρόσβασης δεν εφαρμόστηκε: ο σύνδεσμος έκλεισε για λόγους ασφαλείας.</string>
+    <string name="error_connection">Σφάλμα σύνδεσης. Δοκιμάστε ξανά.</string>
+    <string name="error_invalid_code">Μη έγκυρος κωδικός.</string>
+    <string name="error_not_found">Ο κωδικός δεν βρέθηκε.</string>
+    <string name="error_gone">Ο σύνδεσμος δεν είναι πλέον ενεργός.</string>
+    <string name="error_wrong_password">Λανθασμένος κωδικός πρόσβασης.</string>
+    <string name="error_relay_unconfigured">Ο διακομιστής δεν έχει ρυθμιστεί.</string>
+    <string name="error_invalid_response">Μη έγκυρη απάντηση από τον διακομιστή.</string>
+    <string name="error_busy">Η συσκευή είναι απασχολημένη. Δοκιμάστε ξανά σε λίγο.</string>
+    <string name="error_unreachable">Η συσκευή δεν είναι προσβάσιμη.</string>
+    <string name="error_not_connected">Ο παραλήπτης αποδέχτηκε, αλλά δεν μπόρεσε να συνδεθεί.</string>
+    <string name="error_not_running">Το DropLink δεν εκτελείται.</string>
+    <string name="error_rejected">Ο παραλήπτης απέρριψε τη μεταφορά.</string>
+    <string name="error_request_expired">Το αίτημα έχει λήξει.</string>
+    <string name="error_file_not_found">Το αρχείο δεν βρέθηκε.</string>
+    <string name="error_invalid_setting">Μη έγκυρη ρύθμιση.</string>
+    <string name="error_compression_failed">Δεν ήταν δυνατή η προετοιμασία του αρχείου συμπίεσης.</string>
+    <string name="error_receiving_disabled">Η λήψη είναι απενεργοποιημένη σε αυτή τη συσκευή.</string>
+    <string name="error_too_large">Το αρχείο είναι πολύ μεγάλο.</string>
+    <string name="error_error">Παρουσιάστηκε σφάλμα. Δοκιμάστε ξανά.</string>
+</resources>

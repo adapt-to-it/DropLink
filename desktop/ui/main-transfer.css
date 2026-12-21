@@ -1,0 +1,592 @@
+/* Finestra principale: viste dei trasferimenti. Ogni regola sta sotto body.main.
+   Allineate a TransferProgressView, TransferStatCards, TransferCompletedView,
+   TransferRequestView, CompressionView e ProgressStyles. */
+/* progressView: .mp occupa tutta l'area 500x550, anello 150, card glass come .mw-peer */
+/* Un solo colore per direzione, come il resto dell'app: invio Theme.accent → secondaryAccent,
+   ricezione vibrantGreen. Il rosso di Annulla resta: è l'azione distruttiva. */
+body.main .mp {
+  --mp-a: #59d1fa;
+  --mp-b: #338cff;
+  --mp-rgb: 89, 209, 250;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  min-height: 0; /* flex item di #content: senza, non si accorcia sotto il contenuto */
+  box-sizing: border-box;
+  padding: 8px 0 16px;
+  justify-content: center; /* come su iPhone: Annulla subito sotto le card, il gruppo al centro */
+}
+
+body.main .mp-card {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  border-radius: 16px;
+  border: 0.5px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+body.main .mp-main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+}
+
+body.main .mp-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+body.main .mp-head span {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: ui-rounded, -apple-system, system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+body.main .mp-head em {
+  flex: 0 0 auto;
+  font-style: normal;
+}
+
+body.main .mp-dot {
+  flex: 0 0 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mp-a);
+  animation: mp-pulse 1.8s ease-in-out infinite;
+}
+
+/* Anello 150px, stroke 7, ruotato di -90deg, ombra accent */
+body.main .mp-ring {
+  position: relative;
+  flex: 0 0 150px;
+  width: 150px;
+  height: 150px;
+  margin: 0 auto;
+}
+
+body.main .mp-ring svg {
+  display: block;
+  width: 150px;
+  height: 150px;
+  overflow: visible;
+  transform: rotate(-90deg);
+}
+
+body.main .mp-recv {
+  --mp-a: #33e680;
+  --mp-b: #1fae66;
+  --mp-rgb: 51, 230, 128;
+}
+
+/* Stati finali: tinta del tono, usata da alone, icona e check */
+/* Un colore per schermata. Completato: il colore della direzione (invio blu, ricezione verde), anche
+   per Fatto. Annullato e fallito: giallo e rosso per l'esito, Fatto neutro. */
+body.main .mf-ok {
+  --mp-a: #59d1fa;
+  --mp-b: #338cff;
+  --mp-rgb: 89, 209, 250;
+}
+
+body.main .mf-ok.mf-recv {
+  --mp-a: #33e680;
+  --mp-b: #1fae66;
+  --mp-rgb: 51, 230, 128;
+}
+
+body.main .mf-warn {
+  --mp-a: #ffc74d;
+  --mp-rgb: 255, 199, 77;
+}
+
+body.main .mf-danger {
+  --mp-a: #ff8080;
+  --mp-rgb: 255, 128, 128;
+}
+
+body.main .mp-a {
+  stop-color: var(--mp-a);
+}
+
+body.main .mp-b {
+  stop-color: var(--mp-b);
+}
+
+body.main .mp-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.06);
+  stroke-width: 7;
+}
+
+body.main .mp-arc {
+  fill: none;
+  stroke: url(#mp-grad);
+  stroke-width: 7;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 10px rgba(var(--mp-rgb), 0.5));
+  transition: stroke-dasharray 0.3s ease-out;
+}
+
+/* Numero centrato sopra l'anello */
+body.main .mp-num {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+}
+
+body.main .mp-num b {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+body.main .mp-num b small {
+  font-size: 20px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+body.main .mp-num span {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* Due StatCell di uguale larghezza */
+body.main .mp-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: 100%;
+}
+
+body.main .mp-stats > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 12px 8px;
+  border-radius: 12px;
+  border: 0.5px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.06);
+  text-align: center;
+}
+
+body.main .mp-stats span {
+  font-size: 10px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+body.main .mp-stats b {
+  max-width: 100%;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Card peer: icona in tinta accent, badge verde */
+body.main .mp-peer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+}
+
+body.main .mp-ico {
+  flex: 0 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: rgba(var(--mp-rgb), 0.18);
+}
+
+body.main .mp-ico .m-ico {
+  width: 18px;
+  height: 18px;
+  color: var(--mp-a);
+}
+
+body.main .mp-peer > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+body.main .mp-peer b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: ui-rounded, -apple-system, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+}
+
+body.main .mp-peer > div > span {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+body.main .mp-peer em {
+  flex: 0 0 auto;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(var(--mp-rgb), 0.15);
+  color: var(--mp-a);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+/* Card file: nome troncato, dimensione a destra */
+body.main .mp-file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+}
+
+body.main .mp-file > .m-ico {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+body.main .mp-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+}
+
+body.main .mp-size {
+  flex: 0 0 auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* Annulla: larghezza intera, in fondo alla colonna */
+body.main .mp-cancel {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 2px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 0.5px solid rgba(255, 128, 128, 0.3);
+  background: rgba(255, 128, 128, 0.12);
+  color: #ff8080;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+body.main .mp-cancel .m-ico {
+  width: 14px;
+  height: 14px;
+}
+
+/* Stato finale (come TransferCompletedView): .mf eredita .mp, gap 12, tutto in 500x550 */
+body.main .mf-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 20px;
+  text-align: center;
+}
+
+/* Alone 84px: gradiente della tinta, bordo 0.5, icona 38px, ombra che pulsa */
+body.main .mf-halo {
+  flex: 0 0 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 0.5px solid rgba(var(--mp-rgb), 0.45);
+  background: linear-gradient(135deg, rgba(var(--mp-rgb), 0.3), rgba(var(--mp-rgb), 0.15));
+  animation: mf-glow 1.6s ease-in-out infinite alternate;
+}
+
+body.main .mf-halo .m-ico {
+  width: 38px;
+  height: 38px;
+  stroke-width: 3;
+  color: var(--mp-a);
+}
+
+body.main .mf-hero h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: #fff;
+}
+
+body.main .mf-hero p {
+  margin: 0;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+/* Tre celle di uguale larghezza */
+body.main .mf-stats {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+body.main .mf-check {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.5;
+  color: var(--mp-a);
+}
+
+/* Intestazione di sezione: mono 11, tracking .1em, icona 14 */
+body.main .mf-section {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+body.main .mf-section .m-ico {
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+}
+
+/* Card dettagli: chiave a sinistra, valore a destra */
+body.main .mf-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+}
+
+body.main .mf-meta > div:not(.mf-section) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+}
+
+body.main .mf-meta > div:not(.mf-section) > span {
+  flex: 0 0 auto;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+body.main .mf-meta > div:not(.mf-section) > b {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: end;
+  font-weight: 600;
+  color: #fff;
+}
+
+/* Card file ricevuti */
+body.main .mf-files {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  /* Con molti file solo la lista si accorcia e scorre: titolo e «Fatto» restano visibili. */
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* Riga file: sfondo scuro, radius 10 */
+body.main .mf-file {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+body.main .mf-file > .m-ico {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+body.main .mf-file > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+body.main .mf-file b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: ui-rounded, -apple-system, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+}
+
+body.main .mf-file > div > span {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* Apri: chip accent */
+body.main .mf-open {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(var(--mp-rgb), 0.15);
+  color: var(--mp-a);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+body.main .mf-open .m-ico {
+  width: 12px;
+  height: 12px;
+}
+
+/* Mostra nel Finder: icona 14 dim */
+body.main .mf-reveal {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border: 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+}
+
+body.main .mf-reveal .m-ico {
+  width: 14px;
+  height: 14px;
+}
+
+/* Fatto: larghezza intera, 48px, in fondo alla colonna; verde per la ricezione */
+body.main .mf-done {
+  flex: 0 0 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 48px;
+  box-sizing: border-box;
+  margin-top: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(90deg, var(--mp-a), var(--mp-b));
+  box-shadow: 0 6px 18px rgba(var(--mp-rgb), 0.35);
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+body.main .mf-done .m-ico {
+  width: 16px;
+  height: 16px;
+}
+
+body.main .mf-warn .mf-done,
+body.main .mf-danger .mf-done {
+  border: 0.5px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+
+@keyframes mp-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes mf-glow {
+  from { box-shadow: 0 0 18px rgba(var(--mp-rgb), 0.35); }
+  to { box-shadow: 0 0 18px rgba(var(--mp-rgb), 0.55); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.main .mp-dot,
+  body.main .mf-halo {
+    animation: none;
+  }
+}
+
+/* Come su iPhone: dopo completato e annullato Fatto segue le card (ScrollView); solo l'errore lo porta in fondo (Spacer). */
+body.main .mf:not(.mf-danger) .mf-done {
+  margin-top: 4px;
+}

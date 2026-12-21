@@ -1,0 +1,18 @@
+# Avvisi e aggiornamenti di sicurezza sono accesi nelle impostazioni del repo e coprono Cargo e npm.
+# Qui solo ciò che il grafo delle dipendenze di GitHub non legge: Gradle (Android) e le Actions.
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: /android
+    schedule:
+      interval: monthly
+    groups:
+      android:
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

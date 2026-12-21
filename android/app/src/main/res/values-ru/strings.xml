@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    DropLink — sourceLanguage: it
+    Le altre lingue (en, es, fr, de, el, ru, ar, zh-Hans) vivono in
+    res/values-<lang>/strings.xml e seguono Play Store auto-locale switch.
+-->
+<resources>
+    <!-- App identity -->
+    <string name="app_name">DropLink</string>
+
+    <!-- Common buttons -->
+    <string name="button_back">Назад</string>
+    <string name="button_cancel">Отмена</string>
+    <string name="button_confirm">Подтвердить</string>
+    <string name="button_close">Закрыть</string>
+    <string name="button_done">Готово</string>
+    <string name="button_retry">Повторить</string>
+    <string name="button_continue">Далее</string>
+    <string name="button_settings">Настройки</string>
+    <string name="button_copy">КОПИРОВАТЬ</string>
+    <string name="button_copied">СКОПИРОВАНО</string>
+    <string name="button_show_password">Показать</string>
+    <string name="button_hide_password">Скрыть</string>
+    <string name="button_dont_show_again">Больше не показывать</string>
+
+    <!-- Common labels -->
+    <string name="label_or">ИЛИ</string>
+    <string name="label_default_peer_name">Устройство</string>
+    <string name="error_unknown">Неизвестная ошибка</string>
+
+    <!-- Notifications -->
+    <string name="notification_request_title_template">%1$s хочет отправить тебе файлы</string>
+    <string name="notification_action_accept">Принять</string>
+    <string name="notification_action_reject">Отклонить</string>
+    <string name="notification_progress_upload">Идёт отправка</string>
+    <string name="notification_progress_download">Идёт приём</string>
+    <string name="notification_progress_generic">Идёт передача</string>
+    <string name="notification_completed_upload">Отправка завершена</string>
+    <string name="notification_completed_download">Приём завершён</string>
+    <string name="notification_failed_title">Передача не удалась</string>
+    <string name="notification_channel_request_title">Запросы передачи</string>
+    <string name="notification_channel_request_desc">Уведомление с кнопками «Принять/Отклонить», когда участник отправляет тебе файлы.</string>
+    <string name="notification_channel_progress_title">Текущие передачи</string>
+    <string name="notification_channel_progress_desc">Состояние отправки/приёма в реальном времени и завершения.</string>
+
+    <!-- Splash / Boot -->
+    <!-- (nessuna stringa visibile durante lo splash oltre a app_name) -->
+
+    <!-- Home -->
+    <string name="home_hero_title">Делись чем угодно</string>
+    <string name="home_hero_subtitle">Файлы, фото, видео или целая папка — даже офлайн.</string>
+    <string name="home_section_nearby_peers">DROPLINK ПОБЛИЗОСТИ · %1$d</string>
+    <string name="home_button_scan">ПОИСК</string>
+    <string name="home_button_scanning">ПОИСК…</string>
+    <string name="home_empty_no_peers">Устройств не найдено. Открой DropLink на другом устройстве в той же сети WiFi.</string>
+    <string name="home_empty_ap_isolation">Эта сеть блокирует связь между устройствами — поделись файлами удалённо.</string>
+    <string name="home_button_receive">Принять файлы</string>
+    <string name="home_button_send">Отправить</string>
+    <string name="home_button_sent">Отправлено</string>
+    <string name="home_sheet_send_to">Отправить — %1$s</string>
+    <string name="home_sheet_send_instructions">Выбери, что отправить — файл будет зашифрован сквозным шифрованием, и запрос придёт получателю.</string>
+    <string name="home_source_file">Файл</string>
+    <string name="home_source_photo">Фото</string>
+    <string name="home_source_camera">Снять</string>
+
+    <!-- Share -->
+    <string name="share_title">Поделиться</string>
+    <string name="share_banner_password_required">Пароль обязателен — задай пароль в настройках, чтобы отправлять файлы по ссылке или коду.</string>
+    <string name="share_banner_ap_isolation">Эта сеть блокирует связь между устройствами.</string>
+    <string name="share_banner_ap_isolation_remote">Эта сеть блокирует связь между устройствами — нажми, чтобы поделиться удалённо.</string>
+    <string name="share_placeholder_select_file">Выбери файл</string>
+    <string name="share_section_local">ЛОКАЛЬНАЯ СЕТЬ</string>
+    <string name="share_hint_local_qr">В той же сети WiFi · скачивание по QR или ссылке</string>
+    <string name="share_button_share">Поделиться</string>
+    <string name="share_section_remote">УДАЛЁННО</string>
+    <string name="share_status_connected">ПОДКЛЮЧЕНО</string>
+    <string name="share_status_offline">ОФЛАЙН</string>
+    <string name="share_hint_remote_code">Код или ссылка — работает из любой сети</string>
+
+    <!-- Share intent (schermata-ponte dallo share sheet di sistema) -->
+    <string name="share_intent_title">Отправить через DropLink</string>
+    <string name="share_intent_items_ready">Элементов готово: %1$d</string>
+    <string name="share_intent_subtitle">Выбери устройство или поделись по ссылке</string>
+    <string name="share_intent_share_directly">Поделиться напрямую</string>
+    <string name="share_intent_share_directly_hint">QR, локальная ссылка и удалённый код</string>
+
+    <!-- Receive -->
+    <string name="receive_title">Принять</string>
+    <string name="receive_banner_password_required">Пароль обязателен — задай пароль в настройках, чтобы принимать файлы по QR в локальной сети.</string>
+    <string name="receive_section_insert_code">ВВЕДИ КОД</string>
+    <string name="receive_hint_code_format">6 СИМВОЛОВ · A-Z 0-9</string>
+    <string name="receive_section_your_qr">ТВОЙ QR · ПРИЁМ</string>
+    <string name="receive_hint_show_qr_to_sender">Покажи этот QR отправителю, чтобы получить файлы по локальной сети.</string>
+    <string name="receive_section_password">ТРЕБУЕТСЯ ПАРОЛЬ</string>
+    <string name="receive_password_hint">Доступ защищён паролем.</string>
+    <string name="receive_error_invalid_code">Неверный код</string>
+    <string name="receive_error_not_found">Неверный или истёкший код</string>
+    <string name="receive_error_gone">Передача отменена отправителем</string>
+    <string name="receive_error_wrong_password">Неверный пароль</string>
+    <string name="receive_error_network">Не удалось подключиться к relay</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_section_device">ЭТО УСТРОЙСТВО</string>
+    <string name="settings_label_device_name">ИМЯ</string>
+    <string name="settings_section_security">БЕЗОПАСНОСТЬ</string>
+    <string name="settings_password_default">Пароль по умолчанию</string>
+    <string name="settings_password_active">Активен · нажми, чтобы изменить</string>
+    <string name="settings_password_missing">Пароль не задан</string>
+    <string name="settings_password_inactive">Не активен</string>
+    <string name="settings_discoverable">Виден в сети</string>
+    <string name="settings_discoverable_on">Другие устройства могут тебя найти</string>
+    <string name="settings_discoverable_off">Анонс mDNS выключен</string>
+    <string name="settings_section_info">ИНФО И ДИАГНОСТИКА</string>
+    <string name="settings_send_feedback">Отправить отзыв</string>
+    <string name="settings_report_bug">Сообщить об ошибке</string>
+    <string name="settings_privacy_policy">Политика конфиденциальности</string>
+    <string name="settings_support_email">info@droplnk.app</string>
+    <string name="settings_privacy_url">droplnk.app/privacy</string>
+
+    <!-- Sheets -->
+    <string name="sheet_password_title">Пароль по умолчанию</string>
+    <string name="sheet_password_desc">Будет запрашиваться при приёме файлов и при отправке по ссылке.</string>
+    <string name="sheet_password_field_label">Пароль</string>
+    <string name="sheet_device_name_title">Имя устройства</string>
+    <string name="sheet_device_name_desc">Так тебя видят другие в локальной сети.</string>
+    <string name="sheet_device_name_field_label">Видимое имя</string>
+    <string name="sheet_dont_ask_again">Не спрашивать при запуске</string>
+
+    <!-- ProtectCard -->
+    <string name="protect_card_title">Защитить паролем</string>
+    <string name="protect_card_status_active">AES-256-GCM · запрашивается у получателя</string>
+    <string name="protect_card_status_optional">Опционально · дополнительный уровень</string>
+
+    <!-- Transfer Progress -->
+    <string name="transfer_title_send">Отправка</string>
+    <string name="transfer_title_receive">Приём</string>
+    <string name="transfer_status_sending">ИДЁТ ОТПРАВКА</string>
+    <string name="transfer_status_receiving">ИДЁТ ПРИЁМ</string>
+    <string name="transfer_peer_role_receives">ПРИНИМАЕТ</string>
+    <string name="transfer_peer_role_sends">ОТПРАВЛЯЕТ</string>
+    <string name="transfer_network_lan">Локальная сеть</string>
+    <string name="transfer_network_p2p">P2P напрямую</string>
+    <string name="transfer_network_relay">Relay</string>
+    <string name="transfer_stat_speed">СКОРОСТЬ</string>
+    <string name="transfer_stat_remaining">ОСТАЛОСЬ</string>
+    <string name="transfer_stat_time">ВРЕМЯ</string>
+    <string name="transfer_stat_file">ФАЙЛ</string>
+    <string name="transfer_file_count">ФАЙЛ %1$d/%2$d</string>
+    <string name="transfer_button_cancel">Отменить передачу</string>
+    <string name="transfer_failed">Передача не удалась</string>
+
+    <!-- Transfer Completed -->
+    <string name="completed_title">Завершено</string>
+    <string name="completed_message">Передача завершена</string>
+    <string name="completed_default_file_name">Полученный файл</string>
+    <string name="completed_button_open">Открыть</string>
+    <string name="completed_chooser_open_with">Открыть с помощью</string>
+    <string name="completed_peer_status_delivered">Доставлено</string>
+    <string name="completed_error_file_not_found">Файл не найден</string>
+    <string name="completed_error_unable_to_open">Не удалось открыть файл</string>
+    <string name="completed_error_no_app">Нет подходящего приложения</string>
+
+    <!-- Waiting -->
+    <string name="waiting_status_preparing">Подготовка файла…</string>
+    <string name="waiting_status_waiting_accept">Ожидание подтверждения…</string>
+    <string name="waiting_hint_encrypting">Шифрование и регистрация файла…</string>
+    <string name="waiting_hint_waiting_response">Ожидание ответа получателя…</string>
+
+    <!-- No Network -->
+    <string name="no_network_title">Нет сети</string>
+    <string name="no_network_message">Подключись к сети WiFi, чтобы находить устройства и принимать файлы.</string>
+
+    <!-- Codici d'errore del core -->
+    <string name="error_cancelled_by_sender">Отправитель отменил передачу.</string>
+    <string name="error_cancelled_by_receiver">Получатель отменил передачу.</string>
+    <string name="error_cancelled_by_user">Вы отменили передачу.</string>
+    <string name="error_connection_lost">Соединение с другим устройством потеряно.</string>
+    <string name="error_disk_full">Закончилось место на диске.</string>
+    <string name="error_write_failed">Не удалось сохранить файл.</string>
+    <string name="error_file_unavailable">Файл больше недоступен.</string>
+    <string name="error_peer_unreachable">Другое устройство недоступно.</string>
+    <string name="error_incomplete">Файл получен не полностью.</string>
+    <string name="error_no_files">Нет файлов для отправки.</string>
+    <string name="error_password_required">Требуется пароль: задайте пароль, чтобы отправлять или получать файлы в локальной сети.</string>
+    <string name="error_closed_by_local_transfer">Удалённая ссылка закрыта после локальной передачи.</string>
+    <string name="error_relay_unreachable">Сервер недоступен. Если вы используете блокировщик рекламы или VPN, попробуйте их отключить.</string>
+    <string name="error_network">Ошибка сети. Проверьте подключение.</string>
+    <string name="error_network_error">Ошибка сети. Проверьте подключение.</string>
+    <string name="error_too_many_files">Слишком много файлов для одной ссылки: максимум 500.</string>
+    <string name="error_relay_busy">Сервер перегружен. Повторите попытку позже.</string>
+    <string name="error_rate_limited">Слишком много запросов. Повторите попытку позже.</string>
+    <string name="error_sender_mismatch">Ссылка не соответствует отправителю. Попросите новую ссылку.</string>
+    <string name="error_unsupported_version">Эта версия больше не поддерживается. Обновите DropLink.</string>
+    <string name="error_password_not_applied">Пароль не применён: ссылка закрыта в целях безопасности.</string>
+    <string name="error_connection">Ошибка подключения. Повторите попытку.</string>
+    <string name="error_invalid_code">Недействительный код.</string>
+    <string name="error_not_found">Код не найден.</string>
+    <string name="error_gone">Ссылка больше не активна.</string>
+    <string name="error_wrong_password">Неверный пароль.</string>
+    <string name="error_relay_unconfigured">Сервер не настроен.</string>
+    <string name="error_invalid_response">Недопустимый ответ от сервера.</string>
+    <string name="error_busy">Устройство занято. Повторите попытку позже.</string>
+    <string name="error_unreachable">Устройство недоступно.</string>
+    <string name="error_not_connected">Получатель принял, но не смог подключиться.</string>
+    <string name="error_not_running">DropLink не запущен.</string>
+    <string name="error_rejected">Получатель отклонил передачу.</string>
+    <string name="error_request_expired">Срок запроса истёк.</string>
+    <string name="error_file_not_found">Файл не найден.</string>
+    <string name="error_invalid_setting">Недопустимая настройка.</string>
+    <string name="error_compression_failed">Не удалось подготовить архив.</string>
+    <string name="error_receiving_disabled">Приём отключён на этом устройстве.</string>
+    <string name="error_too_large">Файл слишком большой.</string>
+    <string name="error_error">Произошла ошибка. Повторите попытку.</string>
+</resources>

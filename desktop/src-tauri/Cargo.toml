@@ -1,0 +1,48 @@
+[package]
+name = "droplink-tauri"
+version = "3.0.0"
+edition = "2021"
+license = "Apache-2.0"
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-clipboard-manager = "2"
+desktop-backend = { path = "../backend" }
+serde_json = "1"
+qrcode = { version = "0.14", default-features = false }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-foundation = "0.3"
+objc2-app-kit = "0.3"
+objc2-quartz-core = "0.3"
+objc2-core-location = "0.3"
+objc2-core-wlan = "0.3"
+objc2-service-management = "0.3"
+objc2-user-notifications = "0.3"
+block2 = "0.6"
+
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+tauri-plugin-autostart = "2"
+tauri-plugin-notification = "2"
+tauri-plugin-single-instance = "2"
+sys-locale = "0.3"
+
+# Tray via StatusNotifierItem: emette il click sinistro, AppIndicator no.
+[target.'cfg(target_os = "linux")'.dependencies]
+ksni = { version = "0.3", default-features = false, features = ["async-io", "blocking"] }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.61", features = ["Win32_UI_Input_KeyboardAndMouse", "Win32_Graphics_Dwm"] }
+
+[features]
+dev-tuning = ["desktop-backend/dev-tuning"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

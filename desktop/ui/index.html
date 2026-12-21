@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DropLink</title>
+    <link rel="stylesheet" href="panel.css" />
+    <link rel="stylesheet" href="share.css" />
+    <link rel="stylesheet" href="remote.css" />
+    <link rel="stylesheet" href="main.css" />
+    <link rel="stylesheet" href="main-share.css" />
+    <link rel="stylesheet" href="main-transfer.css" />
+    <link rel="stylesheet" href="main-sheet.css" />
+    <link rel="stylesheet" href="splash.css" />
+  </head>
+  <body>
+    <div class="m-bg"><i></i><i></i><i></i></div>
+    <div id="panel">
+      <div id="content"></div>
+      <div class="footer">
+        <button class="link" data-action="open-app">Apri DropLink</button>
+        <button class="link no-mac" data-action="open-settings">Impostazioni</button>
+        <button class="link destructive" data-action="quit">Esci</button>
+      </div>
+    </div>
+    <script src="window.js"></script>
+    <script src="i18n.js"></script>
+    <script src="app.js"></script>
+    <script src="errors.js"></script>
+    <script src="lan.js"></script>
+    <script src="share.js"></script>
+    <script src="remote.js"></script>
+    <script src="main-home.js"></script>
+    <script src="main-share.js"></script>
+    <script src="main-transfer.js"></script>
+    <script src="splash.js"></script>
+    <script>DL.start();</script>
+  </body>
+</html>

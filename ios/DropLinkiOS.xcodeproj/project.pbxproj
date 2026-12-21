@@ -1,0 +1,1192 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 60;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		05FADB15C723B6666FF962E1 /* DLButtons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A5C52B0E8C357BB39673568 /* DLButtons.swift */; };
+		0B256F844D30A986D9FEFE33 /* LiveDot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F22383792DBFDA9CA611084 /* LiveDot.swift */; };
+		0CB9EEC2AB7080717F9864A2 /* RemoteReceiveSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 643A3797A1A5EE3756743D71 /* RemoteReceiveSection.swift */; };
+		0D04FEAA6EA6E6655AD0F2F8 /* CoreManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E73ED81FA02CD1C55B4F46B6 /* CoreManager.swift */; };
+		0D04FEAA6EA6E6655AD0F2F9 /* ActionState.swift in Sources */ = {isa = PBXBuildFile; fileRef = E73ED81FA02CD1C55B4F46B7 /* ActionState.swift */; };
+		127EA1CBC0A9F4F5A675BC15 /* GlassCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B3719CBF2B4F57DDF8FF78C /* GlassCard.swift */; };
+		12C0FEAA6E0F87FACC32EBF5 /* AppHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEBF2C2F4F472948974C4848 /* AppHeader.swift */; };
+		16685A08613CA9C2B7AF4ADC /* SplashViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64C5B1E022EB288F93296105 /* SplashViewModel.swift */; };
+		166F2202FA1CD1E8639281B6 /* DeviceRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9255A0392C651536B3476E1 /* DeviceRow.swift */; };
+		1DDA83F811E95D97EC6B86FE /* AmbientBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = 215948C6423D94E1CD2462BF /* AmbientBackground.swift */; };
+		1E33F347C1F034AB4350DFD4 /* DLSpace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B9949C06F76C94CC2FCDC8E /* DLSpace.swift */; };
+		2600351FB4DA2AD228AE1F60 /* DropLinkTransferWidget.appex in Embed Widget Extensions */ = {isa = PBXBuildFile; fileRef = 45410B90926CF5E36F81FC57 /* DropLinkTransferWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		2DA8C66EB38360EBA815100A /* TransferLiveActivityWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CC2072F5841D6FA6F934CED /* TransferLiveActivityWidget.swift */; };
+		331536402A0F392671F48F81 /* LiveActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 858767B7912EC4D57B91B497 /* LiveActivityAttributes.swift */; };
+		39E8389464251857C3E10DB4 /* DLBottomSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE9A0499A4238F78F616CF6C /* DLBottomSheet.swift */; };
+		39EE74560480403919ABFA4D /* DLColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 524E2D95AF3D315D1C936C6D /* DLColor.swift */; };
+		3CBD3DF22A5A4499A2E038D4 /* QRCodeECC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FF8D65A0C8D4746ACD3AD9F /* QRCodeECC.swift */; };
+		3E5F79DB9F3D4D8C82C157C4 /* BitBuffer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1050DC76FE9C4864B48944B1 /* BitBuffer.swift */; };
+		45BBD3208BBB4491B5E9C088 /* DLFont.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15FCB4E50A0D247F787754DB /* DLFont.swift */; };
+		45E1435FD79D3315F99CA74C /* AnimatedNumber.swift in Sources */ = {isa = PBXBuildFile; fileRef = 608FE7F26E18E0CCC36C2FEA /* AnimatedNumber.swift */; };
+		466AA1C6D148CD5D3771DFBE /* NoNetworkView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C53DA14707759C31E061D94 /* NoNetworkView.swift */; };
+		496C8B9AD9854F8691F9CB93 /* QRCodeMask.swift in Sources */ = {isa = PBXBuildFile; fileRef = B15A5DD1DF87442FA99DBEEF /* QRCodeMask.swift */; };
+		4B7F6EB03CB686CBCA61B370 /* DropLinkShareExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 9EE24181506607B9147BFA19 /* DropLinkShareExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		560902569E3E731F73173684 /* FilePickerManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4C9D1CF80DE9243856E2975 /* FilePickerManager.swift */; };
+		5A11AA06A0338FB1B63580E1 /* DropLinkiOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD6DF198AEB24548029E6589 /* DropLinkiOSApp.swift */; };
+		601B645064FEB716969D7219 /* FormatHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F6335B32D31F89141B41F50 /* FormatHelpers.swift */; };
+		6028C88E296F4E7FF444A4C8 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C8CAD0EB5780504AF6785592 /* Foundation.framework */; };
+		651894473A988D27C12C6D86 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D709FD9B2F4048F909237693 /* ContentView.swift */; };
+		6737751732E047ECBE2B3275 /* QRCodeCanvasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76C1D224220C46DC9A261139 /* QRCodeCanvasView.swift */; };
+		6758276E09E74933BAA4BB1E /* QRCode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C72901A3D1D494FAC5B9E00 /* QRCode.swift */; };
+		67A2B77E84214029589326A9 /* TransferProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FE66EBBFCC262EABDF1E0B3 /* TransferProgressView.swift */; };
+		67CCD850E2C941C2B9DBBD51 /* QRCodeError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F36065B3DD34F928DEC979F /* QRCodeError.swift */; };
+		6CBF04A45F28F5710E2E41B1 /* ShareActiveView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23017F712D39203F6D648A9B /* ShareActiveView.swift */; };
+		713A93CE49791A424ACFB326 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46B2DD19FB0BB70058C79DA8 /* Theme.swift */; };
+		7658BCCACD1ADFDF48F18FB7 /* TransferWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCC2C66F25F8FAB7F7CF6A29 /* TransferWidgetBundle.swift */; };
+		7BD2D6181D1A49CBAF45BB47 /* QRCodeConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DF72092867248A0B7D8E2AE /* QRCodeConstants.swift */; };
+		7F9F87980CC997DA18E9B5A4 /* LiveActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 858767B7912EC4D57B91B497 /* LiveActivityAttributes.swift */; };
+		816DD627F042F20A25EE7ADA /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C8CAD0EB5780504AF6785592 /* Foundation.framework */; };
+		877691AD249DBF4D7F848998 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = C584BE4EACD8EE363C094454 /* AppSettings.swift */; };
+		88B11B911380292E53639DD7 /* InAppNoticeArea.swift in Sources */ = {isa = PBXBuildFile; fileRef = 597C836579C377AE07524724 /* InAppNoticeArea.swift */; };
+		88BCF582A9A7B4AF7B7564A5 /* DLIconMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 468269EFBA84287AAF076E4E /* DLIconMap.swift */; };
+		962DA1A16BE418792ABF8AA8 /* InlineQRCodeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C909C4C4C72655D50C3D90F1 /* InlineQRCodeView.swift */; };
+		978F4A6563DEF9DF975C28B9 /* CameraPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DD45AA787251CD0FE286EB4 /* CameraPicker.swift */; };
+		994B2B607930EF3913DDE0CC /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FB6B6A8787BE131662046AE /* SplashView.swift */; };
+		9CACF3A00B03F87931FA9B76 /* BackgroundURLSessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4EFC5370F1D72C37DE669C4 /* BackgroundURLSessionManager.swift */; };
+		A1B2C3D4E5F60718293A4B5C /* TransferRequestView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4E5F6071829A1B2C3A4B5C6 /* TransferRequestView.swift */; };
+		A3F1C2D4E5B6071829304A5B /* TransferCompletedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1C2D3E4F5A6071829304B5C /* TransferCompletedView.swift */; };
+		A54E6EAD3F07104A99B98F94 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B67A00ACB392BF9662F8732 /* ShareViewController.swift */; };
+		A7B8C9D0E1F20304A5B6C7D8 /* WaitingAcceptView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1F20304A7B8C9D0A5B6C7D8 /* WaitingAcceptView.swift */; };
+		A9213969C398612B97DDBCAD /* StatCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 279A9FEAA131F912C69DC9D3 /* StatCell.swift */; };
+		AA100004 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AA100005 /* InfoPlist.xcstrings */; };
+		AA11BB22CC33DD44EE55FF66 /* HapticManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF66EE55DD44CC33BB22AA11 /* HapticManager.swift */; };
+		AA200001 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AA200002 /* Localizable.xcstrings */; };
+		AA200003 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AA200002 /* Localizable.xcstrings */; };
+		AA200004 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AA200002 /* Localizable.xcstrings */; };
+		AA22BB33CC44DD55EE66FF77 /* WebBundleUpdater.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF77EE66DD55CC44BB33AA22 /* WebBundleUpdater.swift */; };
+		AA300001 /* web in Resources */ = {isa = PBXBuildFile; fileRef = AA300002 /* web */; };
+		AB12CD34EF56AB78CD90EF12 /* PermissionsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA98DC76FE54BA32DC10FE98 /* PermissionsManager.swift */; };
+		B33D7ADD7DE034B591AE38CB /* PasswordRequiredSheetContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FC00F09AC2A916495DDE348 /* PasswordRequiredSheetContent.swift */; };
+		BC4500BCBEC92B4C6F9597DF /* SectionHeaderDL.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38DB638A005A212D1115846C /* SectionHeaderDL.swift */; };
+		BF7F0C3D39904FB079322F9C /* DropLinkCore.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 346388E23DD973843771B547 /* DropLinkCore.xcframework */; settings = {ATTRIBUTES = (); }; };
+		C1896787FA8488591D6DC814 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F170B456B65BAD01583F1627 /* AppDelegate.swift */; };
+		C218F048F279574F85047B17 /* Pills.swift in Sources */ = {isa = PBXBuildFile; fileRef = 055EE9F1CEF37943E7EE1A93 /* Pills.swift */; };
+		C394CE68CE2D0CC002803C4F /* LocalNetworkCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 081744A99814D1CFB6ED1166 /* LocalNetworkCard.swift */; };
+		C3B2E08183CFCC0A00AAB785 /* AppLogger.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED8381B39E62B334B26943BC /* AppLogger.swift */; };
+		ERRTEXTB0001 /* ErrorText.swift in Sources */ = {isa = PBXBuildFile; fileRef = ERRTEXTF0001 /* ErrorText.swift */; };
+		C3FBC8CFCECC99B5D86D818C /* ReceiveManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D684D54FA101C462568C55C /* ReceiveManager.swift */; };
+		C4CF125AA2C9FEEFC5252359 /* DLPasswordCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D3A0544CCC3648B18C872F1 /* DLPasswordCard.swift */; };
+		C8BE0C74D8D025D160722554 /* ReceiveContainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 010F1C24AAD146D3631A8806 /* ReceiveContainerView.swift */; };
+		CCAA81422F71E880000A8F83 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CCAA81412F71E880000A8F83 /* Assets.xcassets */; };
+		CCB00E606999AA6D8B55B3C5 /* BackgroundTaskManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CB350207D7530D1335685D8 /* BackgroundTaskManager.swift */; };
+		CD2BC3A01DDB778A3190840C /* DLTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 840B44474697E889515637D8 /* DLTheme.swift */; };
+		CF3F475116AF6C99C0D24EF3 /* OTPInputView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1FE3F4F6E17C865AF566572 /* OTPInputView.swift */; };
+		CFEA7E3DEC71F93356277ABD /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C8CAD0EB5780504AF6785592 /* Foundation.framework */; };
+		CFECBDF21F6BFC4F0898D9E4 /* CompressionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72EBB527C6EDB20A57DD5284 /* CompressionView.swift */; };
+		D09DCDA6030A6A44FC1B09D3 /* UnifiedRemoteCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F00CC16FB149E681BB8C0E9 /* UnifiedRemoteCard.swift */; };
+		D89B7C04DFEA07E55E7A72F0 /* FileInfoCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AFB855220A3F38FA40E2CAD /* FileInfoCard.swift */; };
+		AA5101A1B2C3D4E5F6789012 /* PendingShareRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA5101A0B2C3D4E5F6789012 /* PendingShareRepository.swift */; };
+		AA5102A1B2C3D4E5F6789013 /* ShareIntentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA5102A0B2C3D4E5F6789013 /* ShareIntentView.swift */; };
+		D9A2B27374918B50F684A338 /* DiscoveryManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89C945622908C988E8B62FF7 /* DiscoveryManager.swift */; };
+		DA17703374D60D28FC753B72 /* ProgressRing.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEA238E1C1C9F82C631628BA /* ProgressRing.swift */; };
+		DEF286159C6F1F22D3CCB935 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14B43728846D38449FD04C83 /* SettingsView.swift */; };
+		DF3B57D6CA6425AFD5711BE9 /* ContentViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADBB1C4067287E4BCDA8C6AB /* ContentViewModel.swift */; };
+		E409CC96285422CE9A04A8D0 /* TransferFailedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2524A471275D282839DEC051 /* TransferFailedView.swift */; };
+		EBF06B34E4F1B43C327212ED /* LiveActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD8234128B4A22ED095537B2 /* LiveActivityManager.swift */; };
+		EC9CF7C3B10DF1750495E7B8 /* APisolationInfoBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 182A8B380BB83E71D76F4570 /* APisolationInfoBanner.swift */; };
+		EC9E125A71CB413C9984C77C /* QRSegment.swift in Sources */ = {isa = PBXBuildFile; fileRef = A68E45E9B8C543878E2457A1 /* QRSegment.swift */; };
+		ED6021A6485A4368B7016A35 /* QuickLookPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6B92D34170451696373833 /* QuickLookPreview.swift */; };
+		F2999198BFF7806C88F71B75 /* SourcePickerSheetContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = A363AF9E2C4C99C96FACDCF2 /* SourcePickerSheetContent.swift */; };
+		F6071829D1A2B3C4E5300A1B /* DeviceNamePromptSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4E5F60718D1A2B3293A4B5C /* DeviceNamePromptSheet.swift */; };
+		F9BC2CFB4FB61307F1A591B7 /* CopyLinkButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = B537ABD25BE17FE178FD6347 /* CopyLinkButton.swift */; };
+		FA87FFD1112EB41C3358614E /* Controls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 528122F48A22ECA802188914 /* Controls.swift */; };
+		FADA8982EBF1712F0EBE8DB1 /* ShareModeCardDL.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E6D6E96AA83B3E49A94ED7B /* ShareModeCardDL.swift */; };
+		FDC5116EB1AE4E8A8D6130A6 /* QRCodeVersion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09A5552D86734E32876D49CB /* QRCodeVersion.swift */; };
+		SHAREDIOSA1 /* AppLogger.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED8381B39E62B334B26943BC /* AppLogger.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		5EA7F438C74A60215BD90DA1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 28E83F16757D8D81B5A87F79 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7ADC596833CC3C8A2FEEF075;
+			remoteInfo = DropLinkShareExtension;
+		};
+		D9B5E0273A3D6E5315AE906A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 28E83F16757D8D81B5A87F79 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E5E66B9D9F2ECD176B98B966;
+			remoteInfo = DropLinkTransferWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		3F60B97499FE2FD3D5A52944 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				4B7F6EB03CB686CBCA61B370 /* DropLinkShareExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EBF756E2DFD717914CB20920 /* Embed Widget Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				2600351FB4DA2AD228AE1F60 /* DropLinkTransferWidget.appex in Embed Widget Extensions */,
+			);
+			name = "Embed Widget Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		010F1C24AAD146D3631A8806 /* ReceiveContainerView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ReceiveContainerView.swift; path = Views/Receive/ReceiveContainerView.swift; sourceTree = SOURCE_ROOT; };
+		055EE9F1CEF37943E7EE1A93 /* Pills.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Pills.swift; sourceTree = "<group>"; };
+		081744A99814D1CFB6ED1166 /* LocalNetworkCard.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LocalNetworkCard.swift; path = Views/Share/LocalNetworkCard.swift; sourceTree = SOURCE_ROOT; };
+		09A5552D86734E32876D49CB /* QRCodeVersion.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = QRCodeVersion.swift; path = Views/Helpers/QRCodeGenerator/QRCodeVersion.swift; sourceTree = SOURCE_ROOT; };
+		0B3719CBF2B4F57DDF8FF78C /* GlassCard.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GlassCard.swift; sourceTree = "<group>"; };
+		1050DC76FE9C4864B48944B1 /* BitBuffer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = BitBuffer.swift; path = Views/Helpers/QRCodeGenerator/BitBuffer.swift; sourceTree = SOURCE_ROOT; };
+		14B43728846D38449FD04C83 /* SettingsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SettingsView.swift; path = Views/Settings/SettingsView.swift; sourceTree = SOURCE_ROOT; };
+		15FCB4E50A0D247F787754DB /* DLFont.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DLFont.swift; path = Views/DesignSystem/DLFont.swift; sourceTree = "<group>"; };
+		182A8B380BB83E71D76F4570 /* APisolationInfoBanner.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = APisolationInfoBanner.swift; path = Views/Share/APisolationInfoBanner.swift; sourceTree = SOURCE_ROOT; };
+		1CC2072F5841D6FA6F934CED /* TransferLiveActivityWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TransferLiveActivityWidget.swift; path = TransferWidget/TransferLiveActivityWidget.swift; sourceTree = SOURCE_ROOT; };
+		1DD45AA787251CD0FE286EB4 /* CameraPicker.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = CameraPicker.swift; path = Views/Helpers/CameraPicker.swift; sourceTree = SOURCE_ROOT; };
+		1F6335B32D31F89141B41F50 /* FormatHelpers.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = FormatHelpers.swift; path = Views/Helpers/FormatHelpers.swift; sourceTree = SOURCE_ROOT; };
+		215948C6423D94E1CD2462BF /* AmbientBackground.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AmbientBackground.swift; path = Views/Background/AmbientBackground.swift; sourceTree = "<group>"; };
+		23017F712D39203F6D648A9B /* ShareActiveView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ShareActiveView.swift; path = Views/Share/ShareActiveView.swift; sourceTree = SOURCE_ROOT; };
+		2524A471275D282839DEC051 /* TransferFailedView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TransferFailedView.swift; path = Views/Transfer/TransferFailedView.swift; sourceTree = SOURCE_ROOT; };
+		279A9FEAA131F912C69DC9D3 /* StatCell.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StatCell.swift; sourceTree = "<group>"; };
+		346388E23DD973843771B547 /* DropLinkCore.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = wrapper.xcframework; name = DropLinkCore.xcframework; path = Libs/DropLinkCore.xcframework; sourceTree = SOURCE_ROOT; };
+		38DB638A005A212D1115846C /* SectionHeaderDL.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SectionHeaderDL.swift; sourceTree = "<group>"; };
+		3FF8D65A0C8D4746ACD3AD9F /* QRCodeECC.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = QRCodeECC.swift; path = Views/Helpers/QRCodeGenerator/QRCodeECC.swift; sourceTree = SOURCE_ROOT; };
+		45410B90926CF5E36F81FC57 /* DropLinkTransferWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DropLinkTransferWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		46623B7BEE4C138F171C00E4 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; name = Info.plist; path = TransferWidget/Info.plist; sourceTree = SOURCE_ROOT; };
+		468269EFBA84287AAF076E4E /* DLIconMap.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DLIconMap.swift; path = Views/DesignSystem/DLIconMap.swift; sourceTree = "<group>"; };
+		46B2DD19FB0BB70058C79DA8 /* Theme.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Theme.swift; path = Utilities/Theme.swift; sourceTree = SOURCE_ROOT; };
+		4AFB855220A3F38FA40E2CAD /* FileInfoCard.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = FileInfoCard.swift; path = Views/Share/FileInfoCard.swift; sourceTree = SOURCE_ROOT; };
+		AA5101A0B2C3D4E5F6789012 /* PendingShareRepository.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = PendingShareRepository.swift; path = Files/PendingShareRepository.swift; sourceTree = SOURCE_ROOT; };
+		AA5102A0B2C3D4E5F6789013 /* ShareIntentView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ShareIntentView.swift; path = Views/Share/ShareIntentView.swift; sourceTree = SOURCE_ROOT; };
+		4D3A0544CCC3648B18C872F1 /* DLPasswordCard.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DLPasswordCard.swift; sourceTree = "<group>"; };
+		4DA17F03B015EAAE858635B3 /* ShareExtension.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; name = ShareExtension.entitlements; path = ShareExtension/ShareExtension.entitlements; sourceTree = SOURCE_ROOT; };
+		4FE66EBBFCC262EABDF1E0B3 /* TransferProgressView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TransferProgressView.swift; path = Views/Transfer/TransferProgressView.swift; sourceTree = SOURCE_ROOT; };
+		524E2D95AF3D315D1C936C6D /* DLColor.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DLColor.swift; path = Views/DesignSystem/DLColor.swift; sourceTree = "<group>"; };
+		528122F48A22ECA802188914 /* Controls.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Controls.swift; sourceTree = "<group>"; };
+		597C836579C377AE07524724 /* InAppNoticeArea.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = InAppNoticeArea.swift; path = Views/Components/DL/InAppNoticeArea.swift; sourceTree = SOURCE_ROOT; };
+		5D684D54FA101C462568C55C /* ReceiveManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ReceiveManager.swift; path = Files/ReceiveManager.swift; sourceTree = SOURCE_ROOT; };
+		5E6D6E96AA83B3E49A94ED7B /* ShareModeCardDL.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ShareModeCardDL.swift; sourceTree = "<group>"; };
+		5F00CC16FB149E681BB8C0E9 /* UnifiedRemoteCard.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = UnifiedRemoteCard.swift; path = Views/Share/UnifiedRemoteCard.swift; sourceTree = SOURCE_ROOT; };
+		5F36065B3DD34F928DEC979F /* QRCodeError.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = QRCodeError.swift; path = Views/Helpers/QRCodeGenerator/QRCodeError.swift; sourceTree = SOURCE_ROOT; };
+		608FE7F26E18E0CCC36C2FEA /* AnimatedNumber.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AnimatedNumber.swift; path = Views/Animations/AnimatedNumber.swift; sourceTree = "<group>"; };
+		643A3797A1A5EE3756743D71 /* RemoteReceiveSection.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = RemoteReceiveSection.swift; path = Views/Receive/RemoteReceiveSection.swift; sourceTree = SOURCE_ROOT; };
+		64C5B1E022EB288F93296105 /* SplashViewModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SplashViewModel.swift; path = ViewModels/SplashViewModel.swift; sourceTree = SOURCE_ROOT; };
+		6A5C52B0E8C357BB39673568 /* DLButtons.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DLButtons.swift; sourceTree = "<group>"; };
+		6C72901A3D1D494FAC5B9E00 /* QRCode.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = QRCode.swift; path = Views/Helpers/QRCodeGenerator/QRCode.swift; sourceTree = SOURCE_ROOT; };
+		72EBB527C6EDB20A57DD5284 /* CompressionView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = CompressionView.swift; path = Views/Transfer/CompressionView.swift; sourceTree = SOURCE_ROOT; };
+		76C1D224220C46DC9A261139 /* QRCodeCanvasView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = QRCodeCanvasView.swift; path = Views/Helpers/QRCodeCanvasView.swift; sourceTree = SOURCE_ROOT; };
+		7763FF8195F8C6033AA080B2 /* DropLinkiOS.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; name = DropLinkiOS.entitlements; path = Resources/DropLinkiOS.entitlements; sourceTree = SOURCE_ROOT; };
+		7C53DA14707759C31E061D94 /* NoNetworkView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = NoNetworkView.swift; path = Views/Share/NoNetworkView.swift; sourceTree = SOURCE_ROOT; };
+		7DF72092867248A0B7D8E2AE /* QRCodeConstants.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = QRCodeConstants.swift; path = Views/Helpers/QRCodeGenerator/QRCodeConstants.swift; sourceTree = SOURCE_ROOT; };
+		840B44474697E889515637D8 /* DLTheme.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DLTheme.swift; path = Views/DesignSystem/DLTheme.swift; sourceTree = "<group>"; };
+		858767B7912EC4D57B91B497 /* LiveActivityAttributes.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LiveActivityAttributes.swift; path = Utilities/LiveActivityAttributes.swift; sourceTree = SOURCE_ROOT; };
+		89C945622908C988E8B62FF7 /* DiscoveryManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DiscoveryManager.swift; path = Discovery/DiscoveryManager.swift; sourceTree = SOURCE_ROOT; };
+		8B67A00ACB392BF9662F8732 /* ShareViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ShareViewController.swift; path = ShareExtension/ShareViewController.swift; sourceTree = SOURCE_ROOT; };
+		8B9949C06F76C94CC2FCDC8E /* DLSpace.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DLSpace.swift; path = Views/DesignSystem/DLSpace.swift; sourceTree = "<group>"; };
+		8F22383792DBFDA9CA611084 /* LiveDot.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LiveDot.swift; sourceTree = "<group>"; };
+		8FB6B6A8787BE131662046AE /* SplashView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SplashView.swift; path = Views/SplashView.swift; sourceTree = SOURCE_ROOT; };
+		8FC00F09AC2A916495DDE348 /* PasswordRequiredSheetContent.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PasswordRequiredSheetContent.swift; sourceTree = "<group>"; };
+		9CB350207D7530D1335685D8 /* BackgroundTaskManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = BackgroundTaskManager.swift; path = Utilities/BackgroundTaskManager.swift; sourceTree = SOURCE_ROOT; };
+		9EE24181506607B9147BFA19 /* DropLinkShareExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DropLinkShareExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1FE3F4F6E17C865AF566572 /* OTPInputView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OTPInputView.swift; path = Views/Input/OTPInputView.swift; sourceTree = SOURCE_ROOT; };
+		A363AF9E2C4C99C96FACDCF2 /* SourcePickerSheetContent.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SourcePickerSheetContent.swift; sourceTree = "<group>"; };
+		A68E45E9B8C543878E2457A1 /* QRSegment.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = QRSegment.swift; path = Views/Helpers/QRCodeGenerator/QRSegment.swift; sourceTree = SOURCE_ROOT; };
+		AA000032 /* BuildNumber.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = BuildNumber.xcconfig; path = BuildNumber.xcconfig; sourceTree = "<group>"; };
+		AA100005 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; name = InfoPlist.xcstrings; path = Resources/InfoPlist.xcstrings; sourceTree = "<group>"; };
+		AA200002 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; name = Localizable.xcstrings; path = Resources/Localizable.xcstrings; sourceTree = "<group>"; };
+		AA300002 /* web */ = {isa = PBXFileReference; lastKnownFileType = folder; name = web; path = ../web; sourceTree = "<group>"; };
+		ACF185E4CB7CA2A228BC113A /* DropLinkiOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DropLinkiOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		ADBB1C4067287E4BCDA8C6AB /* ContentViewModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ContentViewModel.swift; path = ViewModels/ContentViewModel.swift; sourceTree = SOURCE_ROOT; };
+		B15A5DD1DF87442FA99DBEEF /* QRCodeMask.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = QRCodeMask.swift; path = Views/Helpers/QRCodeGenerator/QRCodeMask.swift; sourceTree = SOURCE_ROOT; };
+		B1C2D3E4F5A6071829304B5C /* TransferCompletedView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TransferCompletedView.swift; path = Views/Transfer/TransferCompletedView.swift; sourceTree = SOURCE_ROOT; };
+		B537ABD25BE17FE178FD6347 /* CopyLinkButton.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = CopyLinkButton.swift; path = Views/Share/CopyLinkButton.swift; sourceTree = SOURCE_ROOT; };
+		B9255A0392C651536B3476E1 /* DeviceRow.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DeviceRow.swift; sourceTree = "<group>"; };
+		BA98DC76FE54BA32DC10FE98 /* PermissionsManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = PermissionsManager.swift; path = Utilities/PermissionsManager.swift; sourceTree = SOURCE_ROOT; };
+		BAFDE14A7DCCD654D117D7D2 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; name = Info.plist; path = ShareExtension/Info.plist; sourceTree = SOURCE_ROOT; };
+		C4C9D1CF80DE9243856E2975 /* FilePickerManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = FilePickerManager.swift; path = Files/FilePickerManager.swift; sourceTree = SOURCE_ROOT; };
+		C4E5F60718D1A2B3293A4B5C /* DeviceNamePromptSheet.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DeviceNamePromptSheet.swift; path = Views/Share/DeviceNamePromptSheet.swift; sourceTree = SOURCE_ROOT; };
+		C4EFC5370F1D72C37DE669C4 /* BackgroundURLSessionManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = BackgroundURLSessionManager.swift; path = Utilities/BackgroundURLSessionManager.swift; sourceTree = SOURCE_ROOT; };
+		C584BE4EACD8EE363C094454 /* AppSettings.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AppSettings.swift; path = Utilities/AppSettings.swift; sourceTree = SOURCE_ROOT; };
+		C5E14860464D4306B998FDEE /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; name = Info.plist; path = Resources/Info.plist; sourceTree = SOURCE_ROOT; };
+		C8CAD0EB5780504AF6785592 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		C909C4C4C72655D50C3D90F1 /* InlineQRCodeView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = InlineQRCodeView.swift; path = Views/Components/InlineQRCodeView.swift; sourceTree = SOURCE_ROOT; };
+		CCAA81412F71E880000A8F83 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		CEA238E1C1C9F82C631628BA /* ProgressRing.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ProgressRing.swift; sourceTree = "<group>"; };
+		D4E5F6071829A1B2C3A4B5C6 /* TransferRequestView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TransferRequestView.swift; path = Views/Share/TransferRequestView.swift; sourceTree = SOURCE_ROOT; };
+		D709FD9B2F4048F909237693 /* ContentView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ContentView.swift; path = Views/ContentView.swift; sourceTree = SOURCE_ROOT; };
+		DCC2C66F25F8FAB7F7CF6A29 /* TransferWidgetBundle.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TransferWidgetBundle.swift; path = TransferWidget/TransferWidgetBundle.swift; sourceTree = SOURCE_ROOT; };
+		DD6DF198AEB24548029E6589 /* DropLinkiOSApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DropLinkiOSApp.swift; path = App/DropLinkiOSApp.swift; sourceTree = SOURCE_ROOT; };
+		DD8234128B4A22ED095537B2 /* LiveActivityManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LiveActivityManager.swift; path = Utilities/LiveActivityManager.swift; sourceTree = SOURCE_ROOT; };
+		E1F20304A7B8C9D0A5B6C7D8 /* WaitingAcceptView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = WaitingAcceptView.swift; path = Views/Share/WaitingAcceptView.swift; sourceTree = SOURCE_ROOT; };
+		E73ED81FA02CD1C55B4F46B6 /* CoreManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = CoreManager.swift; path = Core/CoreManager.swift; sourceTree = SOURCE_ROOT; };
+		E73ED81FA02CD1C55B4F46B7 /* ActionState.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ActionState.swift; path = Core/ActionState.swift; sourceTree = SOURCE_ROOT; };
+		EC6B92D34170451696373833 /* QuickLookPreview.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = QuickLookPreview.swift; path = Views/Helpers/QuickLookPreview.swift; sourceTree = SOURCE_ROOT; };
+		ED8381B39E62B334B26943BC /* AppLogger.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AppLogger.swift; path = Shared/AppLogger.swift; sourceTree = SOURCE_ROOT; };
+		ERRTEXTF0001 /* ErrorText.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ErrorText.swift; path = Shared/ErrorText.swift; sourceTree = SOURCE_ROOT; };
+		EEBF2C2F4F472948974C4848 /* AppHeader.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppHeader.swift; sourceTree = "<group>"; };
+		F170B456B65BAD01583F1627 /* AppDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = App/AppDelegate.swift; sourceTree = SOURCE_ROOT; };
+		FE9A0499A4238F78F616CF6C /* DLBottomSheet.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DLBottomSheet.swift; sourceTree = "<group>"; };
+		FF66EE55DD44CC33BB22AA11 /* HapticManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = HapticManager.swift; path = Utilities/HapticManager.swift; sourceTree = SOURCE_ROOT; };
+		FF77EE66DD55CC44BB33AA22 /* WebBundleUpdater.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = WebBundleUpdater.swift; path = Utilities/WebBundleUpdater.swift; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		1BC953CB5EE6C199BDEF47F4 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CFEA7E3DEC71F93356277ABD /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		68AA68FA5DE2A178F99C2F62 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6028C88E296F4E7FF444A4C8 /* Foundation.framework in Frameworks */,
+				BF7F0C3D39904FB079322F9C /* DropLinkCore.xcframework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7BA5CBAE6AC8B45460A42BDA /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				816DD627F042F20A25EE7ADA /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		06391A24715210C94A64A93F /* Files */ = {
+			isa = PBXGroup;
+			children = (
+				C4C9D1CF80DE9243856E2975 /* FilePickerManager.swift */,
+				5D684D54FA101C462568C55C /* ReceiveManager.swift */,
+				AA5101A0B2C3D4E5F6789012 /* PendingShareRepository.swift */,
+			);
+			name = Files;
+			sourceTree = "<group>";
+		};
+		19FF641F6CA63F81628B4EF8 /* Background */ = {
+			isa = PBXGroup;
+			children = (
+				215948C6423D94E1CD2462BF /* AmbientBackground.swift */,
+			);
+			name = Background;
+			sourceTree = "<group>";
+		};
+		1DAB4B66573312BACB426C9A /* Discovery */ = {
+			isa = PBXGroup;
+			children = (
+				89C945622908C988E8B62FF7 /* DiscoveryManager.swift */,
+			);
+			name = Discovery;
+			sourceTree = "<group>";
+		};
+		214C7382654FC102ACD98B30 = {
+			isa = PBXGroup;
+			children = (
+				38D339635C14C1DB8AB3B457 /* Products */,
+				D85CFADC29CC827A97113606 /* Frameworks */,
+				7A1408D246F4A564833A76DE /* App */,
+				E69C8A105C646F11E7298E9E /* Core */,
+				1DAB4B66573312BACB426C9A /* Discovery */,
+				06391A24715210C94A64A93F /* Files */,
+				E9DD2A021031BFC942900301 /* ViewModels */,
+				AD346A57941E87BB1470FAE8 /* Views */,
+				C87A9A695086EDFC1875CFB5 /* Utilities */,
+				259422C2CDE5E912398362AE /* ShareExtension */,
+				994AD236BF0BD5B0098486D5 /* TransferWidget */,
+				8A2A50436A6D167781B883FD /* Libs */,
+				BA4A210D20E7DDBE4C8B32D5 /* Resources */,
+				AA300002 /* web */,
+				CC67D79C2F8A8ADE003CC850 /* Recovered References */,
+			);
+			sourceTree = "<group>";
+		};
+		259422C2CDE5E912398362AE /* ShareExtension */ = {
+			isa = PBXGroup;
+			children = (
+				8B67A00ACB392BF9662F8732 /* ShareViewController.swift */,
+				BAFDE14A7DCCD654D117D7D2 /* Info.plist */,
+				4DA17F03B015EAAE858635B3 /* ShareExtension.entitlements */,
+			);
+			name = ShareExtension;
+			sourceTree = "<group>";
+		};
+		269C0F3BCADBF35EEA6C7834 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				14B43728846D38449FD04C83 /* SettingsView.swift */,
+			);
+			name = Settings;
+			path = Views/Settings;
+			sourceTree = "<group>";
+		};
+		38D339635C14C1DB8AB3B457 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				ACF185E4CB7CA2A228BC113A /* DropLinkiOS.app */,
+				9EE24181506607B9147BFA19 /* DropLinkShareExtension.appex */,
+				45410B90926CF5E36F81FC57 /* DropLinkTransferWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		3EA79DB50929DFA9D1B35049 /* Animations */ = {
+			isa = PBXGroup;
+			children = (
+				608FE7F26E18E0CCC36C2FEA /* AnimatedNumber.swift */,
+			);
+			name = Animations;
+			sourceTree = "<group>";
+		};
+		7560B6BD22500311FFB011E4 /* Errors */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Errors;
+			sourceTree = "<group>";
+		};
+		786EFB3DBFE157AA59E0D614 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				9BDF8A2AB9B0C3A3BDD7A9DE /* DL */,
+			);
+			name = Components;
+			path = Views/Components;
+			sourceTree = "<group>";
+		};
+		7A1408D246F4A564833A76DE /* App */ = {
+			isa = PBXGroup;
+			children = (
+				F170B456B65BAD01583F1627 /* AppDelegate.swift */,
+				DD6DF198AEB24548029E6589 /* DropLinkiOSApp.swift */,
+			);
+			name = App;
+			sourceTree = "<group>";
+		};
+		88840B1DACCC6DA2C55A604E /* DesignSystem */ = {
+			isa = PBXGroup;
+			children = (
+				840B44474697E889515637D8 /* DLTheme.swift */,
+				524E2D95AF3D315D1C936C6D /* DLColor.swift */,
+				15FCB4E50A0D247F787754DB /* DLFont.swift */,
+				8B9949C06F76C94CC2FCDC8E /* DLSpace.swift */,
+				468269EFBA84287AAF076E4E /* DLIconMap.swift */,
+			);
+			name = DesignSystem;
+			sourceTree = "<group>";
+		};
+		8A2A50436A6D167781B883FD /* Libs */ = {
+			isa = PBXGroup;
+			children = (
+				346388E23DD973843771B547 /* DropLinkCore.xcframework */,
+			);
+			name = Libs;
+			sourceTree = "<group>";
+		};
+		994AD236BF0BD5B0098486D5 /* TransferWidget */ = {
+			isa = PBXGroup;
+			children = (
+				1CC2072F5841D6FA6F934CED /* TransferLiveActivityWidget.swift */,
+				DCC2C66F25F8FAB7F7CF6A29 /* TransferWidgetBundle.swift */,
+				46623B7BEE4C138F171C00E4 /* Info.plist */,
+			);
+			name = TransferWidget;
+			sourceTree = "<group>";
+		};
+		9BDF8A2AB9B0C3A3BDD7A9DE /* DL */ = {
+			isa = PBXGroup;
+			children = (
+				0B3719CBF2B4F57DDF8FF78C /* GlassCard.swift */,
+				FE9A0499A4238F78F616CF6C /* DLBottomSheet.swift */,
+				4D3A0544CCC3648B18C872F1 /* DLPasswordCard.swift */,
+				597C836579C377AE07524724 /* InAppNoticeArea.swift */,
+				A363AF9E2C4C99C96FACDCF2 /* SourcePickerSheetContent.swift */,
+				8FC00F09AC2A916495DDE348 /* PasswordRequiredSheetContent.swift */,
+				6A5C52B0E8C357BB39673568 /* DLButtons.swift */,
+				EEBF2C2F4F472948974C4848 /* AppHeader.swift */,
+				38DB638A005A212D1115846C /* SectionHeaderDL.swift */,
+				B9255A0392C651536B3476E1 /* DeviceRow.swift */,
+				279A9FEAA131F912C69DC9D3 /* StatCell.swift */,
+				055EE9F1CEF37943E7EE1A93 /* Pills.swift */,
+				8F22383792DBFDA9CA611084 /* LiveDot.swift */,
+				528122F48A22ECA802188914 /* Controls.swift */,
+				CEA238E1C1C9F82C631628BA /* ProgressRing.swift */,
+				5E6D6E96AA83B3E49A94ED7B /* ShareModeCardDL.swift */,
+			);
+			path = DL;
+			sourceTree = "<group>";
+		};
+		AD346A57941E87BB1470FAE8 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				C909C4C4C72655D50C3D90F1 /* InlineQRCodeView.swift */,
+				D709FD9B2F4048F909237693 /* ContentView.swift */,
+				1F6335B32D31F89141B41F50 /* FormatHelpers.swift */,
+				1DD45AA787251CD0FE286EB4 /* CameraPicker.swift */,
+				EC6B92D34170451696373833 /* QuickLookPreview.swift */,
+				76C1D224220C46DC9A261139 /* QRCodeCanvasView.swift */,
+				1050DC76FE9C4864B48944B1 /* BitBuffer.swift */,
+				6C72901A3D1D494FAC5B9E00 /* QRCode.swift */,
+				7DF72092867248A0B7D8E2AE /* QRCodeConstants.swift */,
+				3FF8D65A0C8D4746ACD3AD9F /* QRCodeECC.swift */,
+				5F36065B3DD34F928DEC979F /* QRCodeError.swift */,
+				B15A5DD1DF87442FA99DBEEF /* QRCodeMask.swift */,
+				09A5552D86734E32876D49CB /* QRCodeVersion.swift */,
+				A68E45E9B8C543878E2457A1 /* QRSegment.swift */,
+				A1FE3F4F6E17C865AF566572 /* OTPInputView.swift */,
+				010F1C24AAD146D3631A8806 /* ReceiveContainerView.swift */,
+				643A3797A1A5EE3756743D71 /* RemoteReceiveSection.swift */,
+				182A8B380BB83E71D76F4570 /* APisolationInfoBanner.swift */,
+				B537ABD25BE17FE178FD6347 /* CopyLinkButton.swift */,
+				4AFB855220A3F38FA40E2CAD /* FileInfoCard.swift */,
+				081744A99814D1CFB6ED1166 /* LocalNetworkCard.swift */,
+				7C53DA14707759C31E061D94 /* NoNetworkView.swift */,
+				23017F712D39203F6D648A9B /* ShareActiveView.swift */,
+				AA5102A0B2C3D4E5F6789013 /* ShareIntentView.swift */,
+				D4E5F6071829A1B2C3A4B5C6 /* TransferRequestView.swift */,
+				E1F20304A7B8C9D0A5B6C7D8 /* WaitingAcceptView.swift */,
+				C4E5F60718D1A2B3293A4B5C /* DeviceNamePromptSheet.swift */,
+				5F00CC16FB149E681BB8C0E9 /* UnifiedRemoteCard.swift */,
+				72EBB527C6EDB20A57DD5284 /* CompressionView.swift */,
+				4FE66EBBFCC262EABDF1E0B3 /* TransferProgressView.swift */,
+				B1C2D3E4F5A6071829304B5C /* TransferCompletedView.swift */,
+				8FB6B6A8787BE131662046AE /* SplashView.swift */,
+				88840B1DACCC6DA2C55A604E /* DesignSystem */,
+				19FF641F6CA63F81628B4EF8 /* Background */,
+				3EA79DB50929DFA9D1B35049 /* Animations */,
+				786EFB3DBFE157AA59E0D614 /* Components */,
+				2524A471275D282839DEC051 /* TransferFailedView.swift */,
+				7560B6BD22500311FFB011E4 /* Errors */,
+				269C0F3BCADBF35EEA6C7834 /* Settings */,
+			);
+			name = Views;
+			sourceTree = "<group>";
+		};
+		BA4A210D20E7DDBE4C8B32D5 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				CCAA81412F71E880000A8F83 /* Assets.xcassets */,
+				C5E14860464D4306B998FDEE /* Info.plist */,
+				7763FF8195F8C6033AA080B2 /* DropLinkiOS.entitlements */,
+				AA100005 /* InfoPlist.xcstrings */,
+				AA200002 /* Localizable.xcstrings */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+		};
+		C87A9A695086EDFC1875CFB5 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				ED8381B39E62B334B26943BC /* AppLogger.swift */,
+				ERRTEXTF0001 /* ErrorText.swift */,
+				C584BE4EACD8EE363C094454 /* AppSettings.swift */,
+				9CB350207D7530D1335685D8 /* BackgroundTaskManager.swift */,
+				C4EFC5370F1D72C37DE669C4 /* BackgroundURLSessionManager.swift */,
+				858767B7912EC4D57B91B497 /* LiveActivityAttributes.swift */,
+				DD8234128B4A22ED095537B2 /* LiveActivityManager.swift */,
+				46B2DD19FB0BB70058C79DA8 /* Theme.swift */,
+				FF66EE55DD44CC33BB22AA11 /* HapticManager.swift */,
+				BA98DC76FE54BA32DC10FE98 /* PermissionsManager.swift */,
+				FF77EE66DD55CC44BB33AA22 /* WebBundleUpdater.swift */,
+			);
+			name = Utilities;
+			sourceTree = "<group>";
+		};
+		CC67D79C2F8A8ADE003CC850 /* Recovered References */ = {
+			isa = PBXGroup;
+			children = (
+				AA000032 /* BuildNumber.xcconfig */,
+			);
+			name = "Recovered References";
+			sourceTree = "<group>";
+		};
+		CDB984B3EB26FCFD36B25FFE /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				C8CAD0EB5780504AF6785592 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		D85CFADC29CC827A97113606 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				CDB984B3EB26FCFD36B25FFE /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		E69C8A105C646F11E7298E9E /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				E73ED81FA02CD1C55B4F46B6 /* CoreManager.swift */,
+				E73ED81FA02CD1C55B4F46B7 /* ActionState.swift */,
+			);
+			name = Core;
+			sourceTree = "<group>";
+		};
+		E9DD2A021031BFC942900301 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				ADBB1C4067287E4BCDA8C6AB /* ContentViewModel.swift */,
+				64C5B1E022EB288F93296105 /* SplashViewModel.swift */,
+			);
+			name = ViewModels;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		33B1D3489C3C21CC003C2794 /* DropLinkiOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BCFA159C42435E48303CA84D /* Build configuration list for PBXNativeTarget "DropLinkiOS" */;
+			buildPhases = (
+				EEE9D8FA1D2030AB359A1C58 /* Sources */,
+				68AA68FA5DE2A178F99C2F62 /* Frameworks */,
+				B6AA6A54B408E5EEDF5C8F6F /* Resources */,
+				AA400001 /* Strip web/fonts/*.woff2 (App Store ITMS-90853) */,
+				AA400002 /* Blocca le dev API in Release */,
+				3F60B97499FE2FD3D5A52944 /* Embed Foundation Extensions */,
+				EBF756E2DFD717914CB20920 /* Embed Widget Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AAD29467D85F0412A7FA0B6E /* PBXTargetDependency */,
+				230BAD7FC524B35DB7A50740 /* PBXTargetDependency */,
+			);
+			name = DropLinkiOS;
+			productName = DropLinkiOS;
+			productReference = ACF185E4CB7CA2A228BC113A /* DropLinkiOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+		7ADC596833CC3C8A2FEEF075 /* DropLinkShareExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 89D222005B9B5171A5574CCD /* Build configuration list for PBXNativeTarget "DropLinkShareExtension" */;
+			buildPhases = (
+				9A232371C3F9682A8917BF44 /* Sources */,
+				7BA5CBAE6AC8B45460A42BDA /* Frameworks */,
+				16D62791DF5898C14427B0F4 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DropLinkShareExtension;
+			productName = DropLinkShareExtension;
+			productReference = 9EE24181506607B9147BFA19 /* DropLinkShareExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		E5E66B9D9F2ECD176B98B966 /* DropLinkTransferWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8EE6CD663A1B1CE397783AEF /* Build configuration list for PBXNativeTarget "DropLinkTransferWidget" */;
+			buildPhases = (
+				55C7726C0E8953CF7EC3E8BE /* Sources */,
+				1BC953CB5EE6C199BDEF47F4 /* Frameworks */,
+				10766E77908669CE716FC6A4 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DropLinkTransferWidget;
+			productName = DropLinkTransferWidget;
+			productReference = 45410B90926CF5E36F81FC57 /* DropLinkTransferWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		28E83F16757D8D81B5A87F79 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 2640;
+			};
+			buildConfigurationList = 13A0F24E362F9E491DE88F27 /* Build configuration list for PBXProject "DropLinkiOS" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				it,
+				ar,
+				de,
+				el,
+				es,
+				fr,
+				ru,
+				"zh-Hans",
+				Base,
+			);
+			mainGroup = 214C7382654FC102ACD98B30;
+			productRefGroup = 38D339635C14C1DB8AB3B457 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				33B1D3489C3C21CC003C2794 /* DropLinkiOS */,
+				7ADC596833CC3C8A2FEEF075 /* DropLinkShareExtension */,
+				E5E66B9D9F2ECD176B98B966 /* DropLinkTransferWidget */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		10766E77908669CE716FC6A4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA200004 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		16D62791DF5898C14427B0F4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA200003 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B6AA6A54B408E5EEDF5C8F6F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CCAA81422F71E880000A8F83 /* Assets.xcassets in Resources */,
+				AA100004 /* InfoPlist.xcstrings in Resources */,
+				AA200001 /* Localizable.xcstrings in Resources */,
+				AA300001 /* web in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		AA400001 /* Strip web/fonts/*.woff2 (App Store ITMS-90853) */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Strip web/fonts/*.woff2 (App Store ITMS-90853)";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/web/fonts/jetbrains-mono-var-latin.woff2",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/web/fonts/jetbrains-mono-var-latin-ext.woff2",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/web/fonts/lato-400-latin.woff2",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/web/fonts/lato-400-latin-ext.woff2",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/web/fonts/lato-700-latin.woff2",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/web/fonts/lato-700-latin-ext.woff2",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Apple validator (ITMS-90853) tratta i .woff2 dentro il bundle come font di sistema\n# iOS e li rifiuta. I file servono solo come asset web serviti dal server axum embedded;\n# al primo avvio iOS non li avrà, il CSS cade su font di sistema (SF Pro / SF Mono),\n# e il meccanismo web-override del core (core/src/server.rs:301) li ripristinerà quando\n# popolato. I path sono dichiarati come outputPaths per la sandbox di Xcode.\nset -eu\nfor f in \"${SCRIPT_OUTPUT_FILE_0}\" \"${SCRIPT_OUTPUT_FILE_1}\" \"${SCRIPT_OUTPUT_FILE_2}\" \\\n         \"${SCRIPT_OUTPUT_FILE_3}\" \"${SCRIPT_OUTPUT_FILE_4}\" \"${SCRIPT_OUTPUT_FILE_5}\"; do\n  rm -f \"$f\"\ndone\n";
+		};
+		AA400002 /* Blocca le dev API in Release */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(TARGET_BUILD_DIR)/$(EXECUTABLE_PATH)",
+			);
+			name = "Blocca le dev API in Release";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Le build Release (anche gli archivi per gli store) non devono contenere le dev API del core.\n[ \"$CONFIGURATION\" = Release ] || exit 0\nif grep -qa /api/dev/tuning \"$SCRIPT_INPUT_FILE_0\"; then\n  echo \"error: il core contiene le dev API (feature dev-tuning). Rilancia ./scripts/build-ios.sh --clean senza dev-tuning.\"\n  exit 1\nfi\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		55C7726C0E8953CF7EC3E8BE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2DA8C66EB38360EBA815100A /* TransferLiveActivityWidget.swift in Sources */,
+				7658BCCACD1ADFDF48F18FB7 /* TransferWidgetBundle.swift in Sources */,
+				7F9F87980CC997DA18E9B5A4 /* LiveActivityAttributes.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9A232371C3F9682A8917BF44 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A54E6EAD3F07104A99B98F94 /* ShareViewController.swift in Sources */,
+				SHAREDIOSA1 /* AppLogger.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EEE9D8FA1D2030AB359A1C58 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C1896787FA8488591D6DC814 /* AppDelegate.swift in Sources */,
+				5A11AA06A0338FB1B63580E1 /* DropLinkiOSApp.swift in Sources */,
+				0D04FEAA6EA6E6655AD0F2F8 /* CoreManager.swift in Sources */,
+				0D04FEAA6EA6E6655AD0F2F9 /* ActionState.swift in Sources */,
+				D9A2B27374918B50F684A338 /* DiscoveryManager.swift in Sources */,
+				560902569E3E731F73173684 /* FilePickerManager.swift in Sources */,
+				C3FBC8CFCECC99B5D86D818C /* ReceiveManager.swift in Sources */,
+				DF3B57D6CA6425AFD5711BE9 /* ContentViewModel.swift in Sources */,
+				C3B2E08183CFCC0A00AAB785 /* AppLogger.swift in Sources */,
+				ERRTEXTB0001 /* ErrorText.swift in Sources */,
+				877691AD249DBF4D7F848998 /* AppSettings.swift in Sources */,
+				CCB00E606999AA6D8B55B3C5 /* BackgroundTaskManager.swift in Sources */,
+				9CACF3A00B03F87931FA9B76 /* BackgroundURLSessionManager.swift in Sources */,
+				331536402A0F392671F48F81 /* LiveActivityAttributes.swift in Sources */,
+				EBF06B34E4F1B43C327212ED /* LiveActivityManager.swift in Sources */,
+				713A93CE49791A424ACFB326 /* Theme.swift in Sources */,
+				AA11BB22CC33DD44EE55FF66 /* HapticManager.swift in Sources */,
+				AA22BB33CC44DD55EE66FF77 /* WebBundleUpdater.swift in Sources */,
+				AB12CD34EF56AB78CD90EF12 /* PermissionsManager.swift in Sources */,
+				962DA1A16BE418792ABF8AA8 /* InlineQRCodeView.swift in Sources */,
+				651894473A988D27C12C6D86 /* ContentView.swift in Sources */,
+				601B645064FEB716969D7219 /* FormatHelpers.swift in Sources */,
+				978F4A6563DEF9DF975C28B9 /* CameraPicker.swift in Sources */,
+				ED6021A6485A4368B7016A35 /* QuickLookPreview.swift in Sources */,
+				6737751732E047ECBE2B3275 /* QRCodeCanvasView.swift in Sources */,
+				3E5F79DB9F3D4D8C82C157C4 /* BitBuffer.swift in Sources */,
+				6758276E09E74933BAA4BB1E /* QRCode.swift in Sources */,
+				7BD2D6181D1A49CBAF45BB47 /* QRCodeConstants.swift in Sources */,
+				3CBD3DF22A5A4499A2E038D4 /* QRCodeECC.swift in Sources */,
+				67CCD850E2C941C2B9DBBD51 /* QRCodeError.swift in Sources */,
+				496C8B9AD9854F8691F9CB93 /* QRCodeMask.swift in Sources */,
+				FDC5116EB1AE4E8A8D6130A6 /* QRCodeVersion.swift in Sources */,
+				EC9E125A71CB413C9984C77C /* QRSegment.swift in Sources */,
+				CF3F475116AF6C99C0D24EF3 /* OTPInputView.swift in Sources */,
+				C8BE0C74D8D025D160722554 /* ReceiveContainerView.swift in Sources */,
+				0CB9EEC2AB7080717F9864A2 /* RemoteReceiveSection.swift in Sources */,
+				EC9CF7C3B10DF1750495E7B8 /* APisolationInfoBanner.swift in Sources */,
+				F9BC2CFB4FB61307F1A591B7 /* CopyLinkButton.swift in Sources */,
+				D89B7C04DFEA07E55E7A72F0 /* FileInfoCard.swift in Sources */,
+				C394CE68CE2D0CC002803C4F /* LocalNetworkCard.swift in Sources */,
+				466AA1C6D148CD5D3771DFBE /* NoNetworkView.swift in Sources */,
+				6CBF04A45F28F5710E2E41B1 /* ShareActiveView.swift in Sources */,
+				AA5102A1B2C3D4E5F6789013 /* ShareIntentView.swift in Sources */,
+				AA5101A1B2C3D4E5F6789012 /* PendingShareRepository.swift in Sources */,
+				A1B2C3D4E5F60718293A4B5C /* TransferRequestView.swift in Sources */,
+				A7B8C9D0E1F20304A5B6C7D8 /* WaitingAcceptView.swift in Sources */,
+				F6071829D1A2B3C4E5300A1B /* DeviceNamePromptSheet.swift in Sources */,
+				D09DCDA6030A6A44FC1B09D3 /* UnifiedRemoteCard.swift in Sources */,
+				CFECBDF21F6BFC4F0898D9E4 /* CompressionView.swift in Sources */,
+				67A2B77E84214029589326A9 /* TransferProgressView.swift in Sources */,
+				A3F1C2D4E5B6071829304A5B /* TransferCompletedView.swift in Sources */,
+				994B2B607930EF3913DDE0CC /* SplashView.swift in Sources */,
+				16685A08613CA9C2B7AF4ADC /* SplashViewModel.swift in Sources */,
+				CD2BC3A01DDB778A3190840C /* DLTheme.swift in Sources */,
+				39EE74560480403919ABFA4D /* DLColor.swift in Sources */,
+				45BBD3208BBB4491B5E9C088 /* DLFont.swift in Sources */,
+				1E33F347C1F034AB4350DFD4 /* DLSpace.swift in Sources */,
+				88BCF582A9A7B4AF7B7564A5 /* DLIconMap.swift in Sources */,
+				1DDA83F811E95D97EC6B86FE /* AmbientBackground.swift in Sources */,
+				45E1435FD79D3315F99CA74C /* AnimatedNumber.swift in Sources */,
+				127EA1CBC0A9F4F5A675BC15 /* GlassCard.swift in Sources */,
+				39E8389464251857C3E10DB4 /* DLBottomSheet.swift in Sources */,
+				C4CF125AA2C9FEEFC5252359 /* DLPasswordCard.swift in Sources */,
+				88B11B911380292E53639DD7 /* InAppNoticeArea.swift in Sources */,
+				F2999198BFF7806C88F71B75 /* SourcePickerSheetContent.swift in Sources */,
+				B33D7ADD7DE034B591AE38CB /* PasswordRequiredSheetContent.swift in Sources */,
+				05FADB15C723B6666FF962E1 /* DLButtons.swift in Sources */,
+				12C0FEAA6E0F87FACC32EBF5 /* AppHeader.swift in Sources */,
+				BC4500BCBEC92B4C6F9597DF /* SectionHeaderDL.swift in Sources */,
+				166F2202FA1CD1E8639281B6 /* DeviceRow.swift in Sources */,
+				A9213969C398612B97DDBCAD /* StatCell.swift in Sources */,
+				C218F048F279574F85047B17 /* Pills.swift in Sources */,
+				0B256F844D30A986D9FEFE33 /* LiveDot.swift in Sources */,
+				FA87FFD1112EB41C3358614E /* Controls.swift in Sources */,
+				DA17703374D60D28FC753B72 /* ProgressRing.swift in Sources */,
+				FADA8982EBF1712F0EBE8DB1 /* ShareModeCardDL.swift in Sources */,
+				E409CC96285422CE9A04A8D0 /* TransferFailedView.swift in Sources */,
+				DEF286159C6F1F22D3CCB935 /* SettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		230BAD7FC524B35DB7A50740 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = DropLinkTransferWidget;
+			target = E5E66B9D9F2ECD176B98B966 /* DropLinkTransferWidget */;
+			targetProxy = D9B5E0273A3D6E5315AE906A /* PBXContainerItemProxy */;
+		};
+		AAD29467D85F0412A7FA0B6E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = DropLinkShareExtension;
+			target = 7ADC596833CC3C8A2FEEF075 /* DropLinkShareExtension */;
+			targetProxy = 5EA7F438C74A60215BD90DA1 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		2A70043BE7843E8AA5BE7F92 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = ShareExtension/ShareExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_BITCODE = NO;
+				INFOPLIST_FILE = ShareExtension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 3.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = it.mabba.DropLink.ShareExtension;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		30756BBBE1592909201E84D6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = Resources/DropLinkiOS.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 38C8C426NW;
+				ENABLE_BITCODE = NO;
+				FRAMEWORK_SEARCH_PATHS = "$(inherited)";
+				INFOPLIST_FILE = Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = "$(inherited)";
+				MARKETING_VERSION = 3.0.0;
+				OTHER_LDFLAGS = (
+					"-lc++",
+					"-lresolv",
+					"-framework",
+					Security,
+					"-framework",
+					SystemConfiguration,
+					"-framework",
+					Network,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = it.mabba.DropLink;
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+				SWIFT_OBJC_BRIDGING_HEADER = "$(SRCROOT)/include/DropLinkCore.h";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		35F721CCDBB6410AC57141DE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = AA000032 /* BuildNumber.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 38C8C426NW;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		4904D2AB9E4D40A5A15AA6B9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = AA000032 /* BuildNumber.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 38C8C426NW;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		54239240FA6641384698B973 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = Resources/DropLinkiOS.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 38C8C426NW;
+				ENABLE_BITCODE = NO;
+				FRAMEWORK_SEARCH_PATHS = "$(inherited)";
+				INFOPLIST_FILE = Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = "$(inherited)";
+				MARKETING_VERSION = 3.0.0;
+				OTHER_LDFLAGS = (
+					"-lc++",
+					"-lresolv",
+					"-framework",
+					Security,
+					"-framework",
+					SystemConfiguration,
+					"-framework",
+					Network,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = it.mabba.DropLink;
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OBJC_BRIDGING_HEADER = "$(SRCROOT)/include/DropLinkCore.h";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A3E6C7B0464ACF1D6D0EDB72 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = ShareExtension/ShareExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_BITCODE = NO;
+				INFOPLIST_FILE = ShareExtension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 3.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = it.mabba.DropLink.ShareExtension;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B3F2E4A5FDB7E020F66DFA38 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_BITCODE = NO;
+				INFOPLIST_FILE = TransferWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				MARKETING_VERSION = 3.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = it.mabba.DropLink.TransferWidget;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		B5F267F8E55C8D56399D34FE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_BITCODE = NO;
+				INFOPLIST_FILE = TransferWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				MARKETING_VERSION = 3.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = it.mabba.DropLink.TransferWidget;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		13A0F24E362F9E491DE88F27 /* Build configuration list for PBXProject "DropLinkiOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				35F721CCDBB6410AC57141DE /* Debug */,
+				4904D2AB9E4D40A5A15AA6B9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		89D222005B9B5171A5574CCD /* Build configuration list for PBXNativeTarget "DropLinkShareExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2A70043BE7843E8AA5BE7F92 /* Release */,
+				A3E6C7B0464ACF1D6D0EDB72 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8EE6CD663A1B1CE397783AEF /* Build configuration list for PBXNativeTarget "DropLinkTransferWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B3F2E4A5FDB7E020F66DFA38 /* Release */,
+				B5F267F8E55C8D56399D34FE /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BCFA159C42435E48303CA84D /* Build configuration list for PBXNativeTarget "DropLinkiOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				30756BBBE1592909201E84D6 /* Release */,
+				54239240FA6641384698B973 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 28E83F16757D8D81B5A87F79 /* Project object */;
+}

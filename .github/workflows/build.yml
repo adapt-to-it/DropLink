@@ -1,0 +1,129 @@
+# CI in due livelli.
+# PR: solo i test del core, veloci.
+# main e avvio a mano: test e build completa di tutte le piattaforme, senza firma.
+# Solo main salva la cache Rust e Gradle; la release da tag la legge con le stesse shared-key.
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: core
+          shared-key: test
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - run: source scripts/version.sh && droplink_write_rust_version_file
+      - run: cargo test --features local-network
+        working-directory: core
+
+  apple:
+    if: github.event_name != 'pull_request'
+    runs-on: macos-26
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { platform: iOS, script: scripts/build-ios.sh, workspace: core }
+          - { platform: macOS, script: desktop/build-mac.sh, workspace: desktop/src-tauri }
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 11
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: ${{ matrix.workspace }}
+          shared-key: apple-${{ matrix.platform }}
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - run: rustup target add aarch64-apple-ios aarch64-apple-darwin x86_64-apple-darwin
+      - run: ./${{ matrix.script }}
+
+  android:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      # Core per tre ABI + .so.dbg da ~250 MB l'uno riempiono il disco del runner.
+      - run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/local/share/boost && df -h /
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v6
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: core
+          shared-key: android
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-ndk
+      - run: rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
+      - run: ./scripts/build-android.sh
+      - run: ./gradlew :app:bundleRelease --no-configuration-cache --info
+        timeout-minutes: 45
+        working-directory: android
+
+  windows:
+    if: github.event_name != 'pull_request'
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 11
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: desktop/src-tauri
+          shared-key: windows
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - run: source scripts/version.sh && droplink_write_rust_version_file
+      - run: pnpm install --frozen-lockfile
+        working-directory: desktop
+      - run: desktop/build-msix.sh
+
+  linux:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 11
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: desktop/src-tauri
+          shared-key: linux
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libdbus-1-dev patchelf rpm
+      - run: ./scripts/build-linux.sh

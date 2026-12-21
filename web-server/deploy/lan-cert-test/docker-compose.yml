@@ -1,0 +1,51 @@
+# Test end-to-end di lan-cert con Pebble (CA ACME di test di Let's Encrypt).
+# Pebble valida il DNS-01 interrogando direttamente il DNS di lan-cert.
+# Uso: deploy/lan-cert-test/run.sh
+services:
+  pebble:
+    image: ghcr.io/letsencrypt/pebble:latest
+    command: ["-config", "/test/config/pebble-config.json", "-dnsserver", "10.77.0.10:53"]
+    environment:
+      - PEBBLE_VA_NOSLEEP=1
+    networks:
+      test:
+        ipv4_address: 10.77.0.11
+
+  lan-cert:
+    build: ../..
+    entrypoint: ["lan-cert"]
+    restart: on-failure
+    # Stesso hardening del compose di produzione.
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    sysctls:
+      - net.ipv4.ip_unprivileged_port_start=53
+    depends_on: [pebble]
+    environment:
+      - RUST_LOG=info
+      - LAN_ZONE=lan.test
+      - LAN_NS=ns1.test
+      - RELAY_NODE_ID=${RELAY_NODE_ID}
+      - ACME_DIRECTORY=https://pebble:14000/dir
+      - ACME_ROOT=/ca/pebble.minica.pem
+    ports:
+      - "127.0.0.1:5300:53/udp"
+      - "127.0.0.1:5300:53/tcp"
+      - "127.0.0.1:8090:8090"
+    volumes:
+      - ./ca:/ca:ro
+      - data:/data
+    networks:
+      test:
+        ipv4_address: 10.77.0.10
+
+networks:
+  test:
+    ipam:
+      config:
+        - subnet: 10.77.0.0/24
+
+volumes:
+  data:

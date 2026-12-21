@@ -1,0 +1,357 @@
+/* Sheet modale della finestra principale: attesa (mw) e richiesta (mr).
+   Allineate a WaitingAcceptView e TransferRequestView di iOS. Ogni regola sta sotto body.main. */
+body.main .m-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+}
+
+body.main .m-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+/* Pannello glass ancorato in basso, raggio 22, padding h22 */
+body.main .m-sheet-panel {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  padding: 0 22px 22px;
+  border-radius: 22px;
+  border: 0.5px solid rgba(255, 255, 255, 0.06);
+  background: rgba(16, 18, 32, 0.82);
+  -webkit-backdrop-filter: blur(30px) saturate(1.6);
+  backdrop-filter: blur(30px) saturate(1.6);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+}
+
+body.main .m-sheet-panel.mw {
+  top: 48px;
+  /* AmbientBackground di WaitingAcceptView: aloni accent, accent2 e accent3 sul vetro scuro. */
+  background:
+    radial-gradient(circle at 20% 0%, rgba(107, 209, 237, 0.4), transparent 65%),
+    radial-gradient(circle at 100% 30%, rgba(161, 138, 250, 0.32), transparent 62%),
+    radial-gradient(circle at 80% 100%, rgba(51, 242, 158, 0.3), transparent 58%),
+    rgba(10, 14, 26, 0.9);
+  align-items: center;
+  gap: 28px;
+}
+
+body.main .m-sheet-panel.mr {
+  height: auto;
+  gap: 16px;
+}
+
+body.main .m-grabber {
+  width: 36px;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.25);
+  margin: 8px auto 14px;
+}
+
+/* Attesa (WaitingAcceptView) */
+body.main .mw-title {
+  margin: 0;
+  font-family: ui-rounded, -apple-system, system-ui, sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+}
+
+/* Anelli: 180 / 140 / 100, bordo accent 0.15 / 0.3 / 0.5; i due interni pulsano */
+body.main .mw-rings {
+  position: relative;
+  flex: none;
+  width: 180px;
+  height: 180px;
+}
+
+body.main .mw-rings > i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 1px solid rgba(107, 209, 237, 0.15);
+}
+
+body.main .mw-rings > i:nth-child(1) {
+  width: 180px;
+  height: 180px;
+  margin: -90px 0 0 -90px;
+}
+
+body.main .mw-rings > i:nth-child(2) {
+  width: 140px;
+  height: 140px;
+  margin: -70px 0 0 -70px;
+  border-color: rgba(107, 209, 237, 0.3);
+  animation: ms-pulse-1 1.4s ease-in-out alternate infinite;
+}
+
+body.main .mw-rings > i:nth-child(3) {
+  width: 100px;
+  height: 100px;
+  margin: -50px 0 0 -50px;
+  border-color: rgba(107, 209, 237, 0.5);
+  animation: ms-pulse-2 1.4s ease-in-out alternate infinite;
+}
+
+body.main .mw-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 66px;
+  height: 66px;
+  margin: -33px 0 0 -33px;
+  border-radius: 50%;
+  border: 1px solid #6bd1ed;
+  background: rgba(107, 209, 237, 0.18);
+}
+
+body.main .mw-core .m-ico {
+  width: 32px;
+  height: 32px;
+  color: #6bd1ed;
+}
+
+/* Card peer a larghezza piena, glass */
+body.main .mw-peer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px;
+  border-radius: 16px;
+  border: 0.5px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.06);
+  text-align: center;
+}
+
+body.main .mw-peer b {
+  font-family: ui-rounded, -apple-system, system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+}
+
+body.main .mw-peer span {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+body.main .mw-timer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+body.main .mw-elapsed {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.56);
+  font-variant-numeric: tabular-nums;
+}
+
+body.main .mw-timer span {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.34);
+  text-align: center;
+}
+
+/* Annulla: testo rosso semplice, spinto in fondo */
+body.main .mw-cancel {
+  margin-top: auto;
+  padding: 8px 12px 0;
+  border: 0;
+  background: none;
+  font-family: ui-rounded, -apple-system, system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ff8080;
+  cursor: pointer;
+}
+
+/* Richiesta (TransferRequestView) */
+body.main .mr-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+body.main .mr-head h2 {
+  margin: 0;
+  font-family: ui-rounded, -apple-system, system-ui, sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: #fff;
+}
+
+body.main .mr-x {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.56);
+  cursor: pointer;
+}
+
+body.main .mr-x .m-ico {
+  width: 14px;
+  height: 14px;
+  stroke-width: 1.8;
+}
+
+body.main .mr-peer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+body.main .mr-ico {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgba(107, 209, 237, 0.16);
+  border: 0.5px solid rgba(107, 209, 237, 0.25);
+}
+
+body.main .mr-ico .m-ico {
+  width: 22px;
+  height: 22px;
+  color: #6bd1ed;
+  stroke-width: 1.8;
+}
+
+body.main .mr-peer > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+body.main .mr-peer > div > b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: ui-rounded, -apple-system, system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+}
+
+body.main .mr-peer > div > span {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.2px;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+/* Card meta: sfondo nero 0.25, tre righe chiave / valore mono */
+body.main .mr-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 0.5px solid rgba(255, 255, 255, 0.06);
+  background: rgba(0, 0, 0, 0.25);
+}
+
+body.main .mr-meta > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+body.main .mr-meta > div > span {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+body.main .mr-meta > div > b {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 400;
+  color: #fff;
+}
+
+body.main .mr-meta .mr-ok {
+  color: #5ce6a8;
+}
+
+body.main .mr-actions {
+  display: flex;
+  gap: 10px;
+}
+
+body.main .mr-reject,
+body.main .mr-accept {
+  flex: 1 1 0;
+  padding: 14px 0;
+  border-radius: 14px;
+  font-family: ui-rounded, -apple-system, system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+body.main .mr-reject {
+  border: 0.8px solid rgba(255, 128, 128, 0.35);
+  background: rgba(255, 128, 128, 0.1);
+  color: #ff8080;
+}
+
+body.main .mr-accept {
+  border: 0;
+  background: linear-gradient(135deg, #6bd1ed, #a18afa);
+  box-shadow: 0 6px 14px rgba(107, 209, 237, 0.45);
+  color: #fff;
+}
+
+/* I keyframes restano globali, nome con prefisso ms-. */
+@keyframes ms-pulse-1 {
+  from { transform: scale(1); }
+  to { transform: scale(1.1); }
+}
+
+@keyframes ms-pulse-2 {
+  from { transform: scale(1); }
+  to { transform: scale(1.15); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.main .mw-rings > i {
+    animation: none;
+  }
+}

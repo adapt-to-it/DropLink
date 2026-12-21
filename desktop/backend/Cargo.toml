@@ -1,0 +1,19 @@
+[package]
+name = "desktop-backend"
+version = "3.0.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Comandi Tauri e avvio del core comuni alle app desktop (Windows/Linux e macOS)"
+
+[dependencies]
+tauri = "2"
+open = "5"
+serde_json = "1"
+droplink-core = { path = "../../core", features = ["local-network"] }
+tracing = "0.1"
+
+[features]
+dev-tuning = ["droplink-core/dev-tuning"]
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2-core-wlan = "0.3"

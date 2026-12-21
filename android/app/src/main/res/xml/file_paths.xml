@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path name="share_cache" path="share/" />
+    <cache-path name="camera_cache" path="camera/" />
+    <external-files-path name="received_downloads" path="Download/" />
+</paths>

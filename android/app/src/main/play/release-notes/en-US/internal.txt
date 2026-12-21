@@ -1,0 +1,1 @@
+Android 16 compatibility. Long transfers are more stable thanks to the foreground service. More reliable remote receive. New warning when the Wi-Fi network isolates devices. Automatic web interface update on launch.

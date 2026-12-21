@@ -1,0 +1,75 @@
+AGENTS.md
+
+# Rust
+core/target/
+web-server/target/
+**/*.rs.bk
+
+# Generato da scripts/build-*.sh (versione derivata da git)
+core/src/build_version.rs
+
+# Build cache
+.lib_hash
+
+# Generated build config
+ios/BuildNumber.xcconfig
+
+# Xcode
+*.xcuserstate
+xcuserdata/
+# project.xcworkspace/ autogenerato da Xcode quando si apre un .xcodeproj senza
+# workspace dedicato — rigenerato al volo, non va tracciato
+*.xcodeproj/project.xcworkspace/
+DerivedData/
+ios/build/
+*.moved-aside
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+
+# Libs generate da build script — non committare binari
+ios/Libs/
+
+# Node / Tauri
+desktop/msix-output/
+desktop/backend/target/
+*.msix
+
+# Docs (issue tracker locale)
+docs/issues/
+docs/site-features/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Impostazioni e stato locali di Claude Code
+.claude/
+
+
+# Logs
+ioslogs.txt
+xpclogs.txt
+
+
+
+
+scripts/__pycache__/
+.codegraph/
+desktop/node_modules/
+desktop/src-tauri/target/
+desktop/src-tauri/gen/
+
+# crate del protocollo remoto
+web-server/proto/target/
+web-server/proto/Cargo.lock

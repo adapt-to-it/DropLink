@@ -1,0 +1,15 @@
+# DropLink Relay Server Configuration
+# Copy to config.toml and adjust as needed.
+
+# Public domain for share links
+domain = "share.droplnk.app"
+
+# HTTP bind address (behind reverse proxy, use 127.0.0.1)
+http_addr = "0.0.0.0:8080"
+
+# iroh-relay DERP port
+relay_port = 3340
+
+# TLS (optional — use if NOT behind a reverse proxy)
+# tls_cert = "/etc/letsencrypt/live/share.droplnk.app/fullchain.pem"
+# tls_key = "/etc/letsencrypt/live/share.droplnk.app/privkey.pem"

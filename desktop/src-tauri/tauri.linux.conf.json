@@ -1,0 +1,10 @@
+{
+  "bundle": {
+    "targets": [
+      "deb",
+      "rpm",
+      "appimage"
+    ],
+    "shortDescription": "Condivisione di file in rete locale e da remoto"
+  }
+}

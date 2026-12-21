@@ -1,0 +1,66 @@
+/* Ricezione remota: campo codice o link (sezione 10) e schermata password (schermata 0). */
+
+.remote {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.remote-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  box-sizing: border-box;
+  padding: 0 5px 0 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.remote-field.filled {
+  background: rgba(51, 230, 128, 0.08);
+  border-color: rgba(51, 230, 128, 0.7);
+}
+
+.remote-field:focus-within {
+  border-color: #33e680;
+  box-shadow: 0 0 0 2px rgba(51, 230, 128, 0.35);
+}
+
+.remote-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  font: inherit;
+  letter-spacing: 0.04em;
+}
+
+.remote-field.filled .remote-input {
+  font: 600 16px ui-monospace, Menlo, monospace;
+}
+
+.remote-input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: normal;
+}
+
+.remote-go,
+.remote-paste {
+  flex: 0 0 auto;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.remote-line {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.remote-error {
+  font-size: 11px;
+  color: #ff8a80;
+}

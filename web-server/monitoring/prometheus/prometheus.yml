@@ -1,0 +1,11 @@
+global:
+  scrape_interval: 10s
+  evaluation_interval: 10s
+
+scrape_configs:
+  - job_name: "droplink-relay"
+    static_configs:
+      - targets: ["droplink-relay:8081"]
+    metrics_path: /metrics
+    scrape_interval: 10s
+    scrape_timeout: 5s

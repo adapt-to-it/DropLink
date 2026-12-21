@@ -1,0 +1,232 @@
+# Server di riferimento: 2 vCPU, 4 GB. I mem_limit sommano 2016 MB e lasciano
+# circa 2 GB a sistema operativo e page cache. Un container che supera il suo
+# tetto riparte da solo, senza togliere memoria agli altri.
+services:
+  droplink-relay:
+    build: .
+    container_name: droplink-relay
+    restart: unless-stopped
+    mem_limit: 768m
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    ports:
+      - "127.0.0.1:8080:8080"   # gateway axum — NPM raggiunge via rete Docker interna
+      # iroh-relay HTTP su :3340 resta interno al network Docker: NPM lo proxia via custom locations
+      # (/relay, /ping, /generate_204) passando per il canonical share.droplnk.app/443.
+      - "7842:7842/udp"         # QUIC address discovery — bypassa NPM (UDP, NPM è TCP-only)
+      # Il listener interno (porta 8081, /_internal/reload-cert e /metrics) NON è esposto: resta interno al network Docker.
+    environment:
+      - RUST_LOG=warn
+      - RELAY_QUIC_ENABLED=${RELAY_QUIC_ENABLED:-true}
+      - RELAY_QUIC_PORT=7842
+      - INTERNAL_ADDR=0.0.0.0:8081
+      - RELOAD_CERT_TOKEN=${RELOAD_CERT_TOKEN:?RELOAD_CERT_TOKEN must be set}
+    command:
+      - "--http-addr"
+      - "0.0.0.0:8080"
+      - "--relay-port"
+      - "3340"
+      - "--domain"
+      - "${DROPLINK_DOMAIN:-share.droplnk.app}"
+      - "--tls-cert"
+      - "${CERT_WATCH_PATH:-/certs/live/share.droplnk.app/fullchain.pem}"
+      - "--tls-key"
+      - "${KEY_PATH:-/certs/live/share.droplnk.app/privkey.pem}"
+    volumes:
+      - relay-data:/root/.droplink-relay
+      # Cert Let's Encrypt gestiti da NPM, montati read-only. NPM dev'essere
+      # configurato per scrivere (o simlinkare) il cert di share.droplnk.app
+      # su un path stabile dentro npm-letsencrypt (es. /live/share.droplnk.app/).
+      # Dopo un rinnovo, NPM chiama POST http://droplink-relay:8081/_internal/reload-cert
+      # con Authorization: Bearer $RELOAD_CERT_TOKEN per triggerare la ricarica.
+      - npm-letsencrypt:/certs:ro
+    networks:
+      - default
+      - monitoring
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  # Sidecar che osserva il cert Let's Encrypt e triggera
+  # /_internal/reload-cert quando NPM lo rinnova. Indipendente da NPM.
+  cert-reloader:
+    build: ./deploy/cert-reloader
+    container_name: droplink-cert-reloader
+    restart: unless-stopped
+    mem_limit: 32m
+    depends_on:
+      droplink-relay:
+        condition: service_healthy
+    environment:
+      # Path dentro il container del sidecar: identico a quello montato nel relay.
+      # Va allineato al path effettivo individuato da deploy/find-cert-path.sh.
+      - WATCH_PATH=${CERT_WATCH_PATH:-/certs/live/${DROPLINK_DOMAIN:-share.droplnk.app}/fullchain.pem}
+      - RELOAD_URL=http://droplink-relay:8081/_internal/reload-cert
+      - RELOAD_CERT_TOKEN=${RELOAD_CERT_TOKEN:?RELOAD_CERT_TOKEN must be set}
+      - DEBOUNCE_SECS=10
+    volumes:
+      - npm-letsencrypt:/certs:ro
+    networks:
+      - default
+
+  # Certificati LAN per dispositivo (*.<slot>.<LAN_ZONE>): DNS autorevole della
+  # sottozona delegata + /api/cert (ACME DNS-01). Stessa immagine del relay.
+  # NPM inoltra https://share.droplnk.app/api/cert* a lan-cert:8090.
+  # La tabella degli slot in /data cambia solo dentro questo container: niente
+  # API di scrittura, niente porte di amministrazione, rete separata da iroh.
+  # Configurazione Cloudflare: docs/lan-cert.md.
+  lan-cert:
+    build: .
+    container_name: droplink-lan-cert
+    restart: unless-stopped
+    mem_limit: 128m
+    entrypoint: ["lan-cert"]
+    # Hardening: utente non root, filesystem in sola lettura, nessuna capability.
+    # La porta 53 non richiede NET_BIND_SERVICE: la sysctl abbassa la soglia delle
+    # porte privilegiate solo nel namespace di rete del container. Con un utente non
+    # root Docker non rende effettiva una capability aggiunta con cap_add.
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    sysctls:
+      - net.ipv4.ip_unprivileged_port_start=53
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    ports:
+      # Sul server con systemd-resolved, legare l'IP pubblico: DNS_BIND=<ip>.
+      - "${DNS_BIND:-0.0.0.0}:${DNS_PORT:-53}:53/udp"
+      - "${DNS_BIND:-0.0.0.0}:${DNS_PORT:-53}:53/tcp"
+    environment:
+      - RUST_LOG=warn
+      # Vuota: lan-cert risponde 503 e le app restano in HTTP.
+      - LAN_ZONE=${LAN_ZONE:-}
+      - LAN_NS=${LAN_NS:-}
+      # NodeID del gateway, dal log di avvio di droplink-relay: verifica i token di ammissione.
+      # Vuoto: nessuno è ammesso.
+      - RELAY_NODE_ID=${RELAY_NODE_ID:-}
+      # Slot bloccati, separati da virgola. Guida: docs/lan-cert.md.
+      - LAN_BLOCKED_SLOTS=${LAN_BLOCKED_SLOTS:-}
+      # TXT di _psl.<LAN_ZONE> per la Public Suffix List. Vuota = nessun record.
+      - LAN_PSL_TXT=${LAN_PSL_TXT:-}
+      # Default: Let's Encrypt staging. Produzione: https://acme-v02.api.letsencrypt.org/directory
+      - ACME_DIRECTORY=${ACME_DIRECTORY:-https://acme-staging-v02.api.letsencrypt.org/directory}
+      # Profilo ACME: shortlived = 6 giorni. Vuoto = profilo predefinito della CA.
+      - ACME_PROFILE=${ACME_PROFILE-shortlived}
+      # Slot nuovi al massimo per settimana: ognuno consuma budget Let's Encrypt.
+      - NEW_SLOTS_PER_WEEK=${NEW_SLOTS_PER_WEEK:-40}
+    volumes:
+      - lan-cert-data:/data
+    networks:
+      - lan-cert
+
+  npm:
+    image: jc21/nginx-proxy-manager:latest
+    container_name: npm
+    restart: unless-stopped
+    mem_limit: 384m
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    ports:
+      - "80:80"       # HTTP (Let's Encrypt HTTP-01 + redirect 443)
+      - "443:443"     # HTTPS pubblico
+      - "81:81"       # UI admin — restringere via firewall agli IP di amministrazione
+    volumes:
+      - npm-data:/data
+      - npm-letsencrypt:/etc/letsencrypt
+    networks:
+      - default
+      - lan-cert
+    healthcheck:
+      test: ["CMD", "/bin/check-health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  prometheus:
+    image: prom/prometheus:v2.53.0
+    container_name: droplink-prometheus
+    restart: unless-stopped
+    mem_limit: 448m
+    environment:
+      - GOMEMLIMIT=400MiB
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "5m"
+        max-file: "2"
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.retention.time=30d"
+      - "--storage.tsdb.retention.size=2GB"
+      - "--web.enable-lifecycle"
+    networks:
+      - monitoring
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:9090/-/healthy"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  grafana:
+    image: grafana/grafana:11.2.0
+    container_name: droplink-grafana
+    restart: unless-stopped
+    mem_limit: 256m
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "5m"
+        max-file: "2"
+    ports:
+      - "3001:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD:?imposta GRAFANA_PASSWORD in .env}
+      - GF_USERS_ALLOW_SIGN_UP=false
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    networks:
+      - default
+      - monitoring
+    depends_on:
+      prometheus:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+networks:
+  monitoring:
+    internal: true
+  # Solo NPM e lan-cert: il relay iroh non raggiunge lan-cert.
+  lan-cert:
+
+volumes:
+  relay-data:
+  lan-cert-data:
+  prometheus-data:
+  grafana-data:
+  npm-data:
+  npm-letsencrypt:

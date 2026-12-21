@@ -1,0 +1,172 @@
+[package]
+name = "droplink-core"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+
+# Lint mirati a bug runtime non intercettati dal default `clippy::all`.
+# Tutti `warn` (no `deny`) per non bloccare CI di colpo: vanno sistemati
+# incrementalmente, ma ogni nuova introduzione viene segnalata.
+[lints.clippy]
+# Async / concurrency: deadlock e panic da borrow attraverso await.
+await_holding_lock = "warn"
+await_holding_refcell_ref = "warn"
+# Numerica: cast lossy, confronti float, overflow.
+# `cast_possible_truncation` è troppo rumoroso sul crate attuale (33 hit
+# su parsing byte/conteggi/FFI) — da rivalutare in audit dedicato.
+float_cmp = "warn"
+lossy_float_literal = "warn"
+manual_slice_size_calculation = "warn"
+# Code-smell che spesso indicano bug residui o codice in fase di sviluppo.
+dbg_macro = "warn"
+mem_forget = "warn"
+todo = "warn"
+unimplemented = "warn"
+
+[lib]
+name = "droplink_core"
+crate-type = ["staticlib", "cdylib", "lib"]
+
+[features]
+default = []
+# Abilita mDNS discovery (macOS/Linux/Windows). Non disponibile su iOS.
+local-network = ["dep:mdns-sd", "dep:local-ip-address"]
+# API /api/dev/* per tuning e benchmark. Solo build di prova, mai in rilascio.
+dev-tuning = []
+
+[dependencies]
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+tokio-util = { version = "0.7", features = ["io", "rt"] }
+async-trait = "0.1"
+
+# HTTP server
+axum = { version = "0.8", features = ["multipart"] }
+hyper-util = { version = "0.1", features = ["server-auto", "server-graceful", "service", "tokio"] }
+tower-http = { version = "0.6", features = ["cors", "fs"] }
+
+# mDNS autodiscover — opzionale (non su iOS)
+mdns-sd = { version = "0.21", optional = true }
+
+# Serializzazione
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Compression
+# Usa deflate-flate2 come interfaccia ZIP + flate2 con backend zlib-rs (puro Rust, ~2× faster).
+# La feature unification di Cargo fa sì che zip usi automaticamente flate2 con zlib-rs.
+zip = { version = "9.4", default-features = false, features = ["deflate-flate2"] }
+flate2 = { version = "1", default-features = false, features = ["zlib-rs"] }
+crc32fast = "1"
+num_cpus = "1"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = "0.3"
+
+# Streaming
+futures = "0.3"
+futures-util = "0.3"
+async-stream = "0.3"
+
+# Byte buffer
+bytes = "1"
+
+# QUIC transport (peer-to-peer LAN)
+quinn = { version = "0.11", default-features = false, features = ["rustls-ring", "runtime-tokio"] }
+rcgen = "0.13"
+
+# Utility
+uuid = { version = "1", features = ["v4"] }
+mime_guess = "2"
+anyhow = "1"
+local-ip-address = { version = "0.6", optional = true }
+libc = "0.2"
+dirs = "5"
+httpdate = "1"
+socket2 = { version = "0.5", features = ["all"] }
+arc-swap = "1"
+pnet_packet = "0.35"
+percent-encoding = "2"
+
+# Remote P2P
+iroh = { version = "1.7", default-features = false, features = ["metrics", "tls-ring", "portmapper"] }
+rand = "0.9"
+droplink-proto = { path = "../web-server/proto" }
+tokio-tungstenite = { version = "0.24", features = ["rustls-tls-native-roots", "rustls-tls-webpki-roots", "url"] }
+# HTTP client (aggiornamento del bundle web, certificati LAN). rustls per evitare
+# di tirarci dietro openssl; default-features off per non duplicare features.
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "rustls-tls-webpki-roots"] }
+sha2 = "0.10"
+hex = "0.4"
+data-encoding = "2"
+http-body-util = "0.1"
+tower = { version = "0.5", features = ["util"] }
+tokio-rustls = { version = "0.26", default-features = false }
+h3 = "0.0.8"
+h3-quinn = { version = "0.0.10", features = ["datagram"] }
+h3-webtransport = "0.1.2"
+time = { version = "0.3", features = ["parsing", "formatting"] }
+x509-parser = { version = "0.18", default-features = false }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
+
+[target.'cfg(target_os = "ios")'.dependencies]
+# blake3 usa NEON assembly su aarch64 che non compila su iOS device (simbolo _blake3_hash4_neon).
+# Forzare no_neon su iOS disabilita l'assembly e usa l'implementazione portable.
+blake3 = { version = "1", features = ["no_neon"] }
+# webpki-roots: certificati Mozilla bundled per TLS su iOS dove native-roots non funziona
+webpki-roots = "0.26"
+# rustls esplicito con ring per iOS (stessa versione della dipendenza generale)
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
+
+# Android: webpki-roots come iOS perché il system trust store Android non è esposto a Rust.
+# `jni` per esporre simboli Java_* invocabili da Kotlin/Java.
+[target.'cfg(target_os = "android")'.dependencies]
+blake3 = { version = "1", features = ["no_neon"] }
+webpki-roots = "0.26"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
+jni = "0.21"
+# Bridge tracing→logcat: senza questo i log Rust sparirebbero (stderr di un .so
+# Android non finisce in logcat). tracing-android usa __android_log_print con
+# tag/priority allineati al subscriber.
+tracing-android = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+# CRITICO: forza ring come backend crypto su tutta la build (incluso iroh → noq → rustls).
+# aws-lc-rs ha problemi di build per aarch64-apple-ios.
+# Aggiungere rustls come dipendenza diretta con ring feature forza la feature unification
+# di Cargo: tutti i crate che usano rustls beneficiano di ring come provider.
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
+
+[target.'cfg(not(any(windows, target_os = "macos", target_os = "ios", target_os = "android")))'.dependencies]
+# rustls diretto con ring: vedi il commento CRITICO nella sezione Windows.
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
+
+[[example]]
+name = "remote_e2e"
+required-features = ["local-network"]
+
+
+[dev-dependencies]
+tokio-test = "0.4"
+tokio = { version = "1", features = ["full", "test-util"] }
+tower = { version = "0.5", features = ["util"] }
+serial_test = "3"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+
+# Profilo Android: eredita da release ma include simboli DWARF nelle .so.
+# Play Console li estrae per simbolicare crash/ANR del core nativo.
+# AGP (debugSymbolLevel = "FULL") sposta i simboli in BUNDLE-METADATA
+# dell'AAB e strippa la copia di lib/. Override `strip = "none"` perché il
+# parent `release` ha strip = true (rimuoverebbe pure i simboli DWARF).
+[profile.android-release]
+inherits = "release"
+debug = "full"
+strip = "none"

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>it.mabba.DropLink</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>droplink</string>
+			</array>
+		</dict>
+	</array>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>DropLink trova i dispositivi vicini e trasferisce i file sulla rete locale.</string>
+	<key>NSLocationUsageDescription</key>
+	<string>DropLink usa la posizione solo per mostrare il nome della rete Wi-Fi a cui sei connesso. La posizione non viene salvata né condivisa.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>DropLink usa la posizione solo per mostrare il nome della rete Wi-Fi a cui sei connesso. La posizione non viene salvata né condivisa.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_droplink._udp</string>
+	</array>
+</dict>
+</plist>

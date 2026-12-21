@@ -1,0 +1,10 @@
+[target.aarch64-apple-darwin]
+rustflags = ["-C", "link-arg=-mmacosx-version-min=14.6"]
+
+# ─── Android targets ───────────────────────────────────────────────
+# Linker forniti dall'NDK. cargo-ndk risolve i path da $ANDROID_NDK_HOME.
+# Build: `cargo ndk -t arm64-v8a -t armeabi-v7a -t x86_64 build --release --no-default-features`
+# (no-default-features perche `local-network` (mdns-sd) usa multicast UDP non sandboxabile su Android)
+
+[env]
+MACOSX_DEPLOYMENT_TARGET = "14.6"

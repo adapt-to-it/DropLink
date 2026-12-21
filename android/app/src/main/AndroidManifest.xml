@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+        Permission scope minimo per DropLink:
+        - INTERNET / ACCESS_NETWORK_STATE: relay iroh + monitor connettività
+        - ACCESS_WIFI_STATE: lettura IP LAN per QR/peer info
+        - CHANGE_WIFI_MULTICAST_STATE: multicast lock NSD (peer discovery mDNS)
+        - NEARBY_WIFI_DEVICES: discovery LAN su Android 13+ senza dover chiedere
+          la posizione (neverForLocation declassa il permesso, niente fix permission)
+        - POST_NOTIFICATIONS: notifiche di richiesta trasferimento e progress
+        - WAKE_LOCK: necessario per WifiManager.WifiLock(WIFI_MODE_FULL_HIGH_PERF)
+          che impedisce al radio Wi-Fi di entrare in PSM tra i tick heartbeat QUIC.
+          Senza, il primo handshake QUIC dopo idle scade in 5s e il peer viene
+          rimosso pur essendo vivo.
+    -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES"
+        android:usesPermissionFlags="neverForLocation"
+        tools:targetApi="33" />
+
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Foreground service dataSync: attivo SOLO durante i trasferimenti,
+         impedisce a cached-freeze/doze di interrompere QUIC + heartbeat
+         quando l'app va in background (vedi TransferForegroundService). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+
+    <!-- Solo su API ≤ 28: serve per copiare i file ricevuti nei Download
+         pubblici via Environment.getExternalStoragePublicDirectory.
+         Su API 29+ MediaStore (RELATIVE_PATH=Download/DropLink) non lo richiede. -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+
+    <!-- I permessi Wi-Fi implicano android.hardware.wifi obbligatoria: Play
+         esclude i dispositivi solo Ethernet. La LAN funziona anche via cavo. -->
+    <uses-feature android:name="android.hardware.wifi" android:required="false" />
+
+    <application
+        android:name="app.droplink.android.DropLinkApp"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:localeConfig="@xml/locales_config"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.DropLink.Splash"
+        tools:targetApi="34">
+
+        <activity
+            android:name="app.droplink.android.MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:theme="@style/Theme.DropLink.Splash"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- Link dalla pagina web: droplink://receive/<codice>... -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="droplink" android:host="receive" />
+            </intent-filter>
+
+            <!-- Share intent: ricezione file da altre app -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+        </activity>
+
+        <!-- Avviato da TransferRouter al primo TransferStarted, fermato quando
+             il registry dei transfer attivi si svuota. Mai always-on. -->
+        <service
+            android:name="app.droplink.android.data.TransferForegroundService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <!-- Bottoni Accetta/Rifiuta delle notifiche di richiesta trasferimento. -->
+        <receiver
+            android:name="app.droplink.android.data.TransferActionReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="${applicationId}.action.TRANSFER_ACCEPT" />
+                <action android:name="${applicationId}.action.TRANSFER_REJECT" />
+            </intent-filter>
+        </receiver>
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+</manifest>

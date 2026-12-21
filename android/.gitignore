@@ -1,0 +1,24 @@
+*.iml
+.gradle/
+local.properties
+.idea/
+.DS_Store
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+.kotlin/
+*.apk
+*.aab
+*.aar
+output.json
+
+# JNI native libs (generate from Rust core in Fase 3)
+app/src/main/jniLibs/
+core-bridge/src/main/jniLibs/
+
+# Play Store signing / deploy secrets — NON committare mai
+keystore.properties
+*.jks
+*.keystore
+play-sa*.json

@@ -1,0 +1,16 @@
+<div class="file-card">
+  <div class="file-card__meta">
+    <span class="file-card__icon" data-file-icon data-ext="{{EXT}}" aria-hidden="true"></span>
+    <div class="file-card__info">
+      <span class="file-card__name" title="{{NAME}}"><span class="file-card__name-text">{{NAME}}</span></span>
+      <span class="file-card__size">{{SIZE}}</span>
+    </div>
+  </div>
+  <a href="{{DOWNLOAD_HREF}}" download="{{NAME}}" class="file-card__dl btn btn--primary dl-anim" data-dl-animate data-i18n-attr="aria-label:FILE_CARD_DOWNLOAD_ARIA" data-i18n-vars='{"name":"{{NAME}}"}'>
+    <svg class="btn__icon dl-anim__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path class="dl-anim__tray" d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+      <path class="dl-anim__arrow" d="M12 3 L12 15 M7 10 L12 15 L17 10"/>
+    </svg>
+    <span class="file-card__dl-label" data-i18n="FILE_DOWNLOAD"></span>
+  </a>
+</div>

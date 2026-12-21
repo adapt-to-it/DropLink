@@ -1,0 +1,22 @@
+{
+  "client": [
+    {"type": "hello", "v": 2, "node_id": "0123456789abcdef", "sig": "aabbcc"},
+    {"type": "hello", "v": 2, "node_id": "0123456789abcdef", "sig": "aabbcc", "token": "1766275200.aabbcc"},
+    {"type": "register", "share_id": "K7P2QX", "addresses": ["192.168.1.10:4433"], "files": [{"id": "00112233445566778899aabbccddeeff", "name": "foto.jpg", "size": 2048}], "password": "segreta"},
+    {"type": "register", "addresses": [], "files": []},
+    {"type": "register", "share_id": "K7P2QX", "addresses": [], "files": []},
+    {"type": "register", "addresses": [], "files": [], "password": "segreta"},
+    {"type": "unregister"},
+    {"type": "resolve", "share_id": "K7P2QX", "password": "segreta"},
+    {"type": "resolve", "share_id": "K7P2QX"}
+  ],
+  "relay": [
+    {"type": "challenge", "v": 2, "nonce": "0a1b2c3d"},
+    {"type": "welcome", "derp_token": "aabbcc"},
+    {"type": "registered", "share_id": "K7P2QX", "share_url": "https://share.droplnk.app/t/K7P2QX"},
+    {"type": "resolved", "share_id": "K7P2QX", "node_id": "0123456789abcdef", "addresses": ["192.168.1.10:4433"], "files": [{"id": "00112233445566778899aabbccddeeff", "name": "foto.jpg", "size": 2048}]},
+    {"type": "error", "code": "auth_failed", "message": "firma non valida"},
+    {"type": "error", "code": "not_found"},
+    {"type": "error", "code": "relay_futuro"}
+  ]
+}

@@ -1,0 +1,524 @@
+/* Finestra principale: condividi, ricevi, password remota. Regole sotto body.main; classi m-* da main.css, prefisso ms- proprio. */
+
+/* Theme.vibrantGreen (0.2, 0.9, 0.5): mancava, e i verdi ricadevano sul grigio ereditato. */
+body.main { --green: #33e680; }
+
+body.main .ms-view {
+  margin-top: -10px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  flex: 1;
+  /* Annulla a 25 pt dal fondo, come ContentView. */
+  padding-bottom: 24px;
+}
+
+/* Spacer() della VStack nativa: titolo in alto, Annulla in basso, card in mezzo. */
+body.main .ms-spacer {
+  flex: 1;
+}
+
+/* TitleWithInfoButton: titolo 22 pt bold arrotondato, centrato, icona info 14 pt a 6 pt di distanza. */
+body.main .ms-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: ui-rounded, -apple-system, system-ui, sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: -8px;
+}
+
+body.main .ms-info {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 13px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+body.main .ms-info:hover {
+  color: #fff;
+  background: var(--card-fill);
+}
+
+body.main .ms-info svg,
+body.main .ms-icon,
+body.main .ms-down-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+/* Popover dei suggerimenti: larghezza 260, padding 12, righe con puntino. */
+body.main .ms-tips {
+  position: absolute;
+  top: 32px;
+  right: 0;
+  z-index: 5;
+  width: 260px;
+  box-sizing: border-box;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #2a2a2e;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  font-size: 12px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+body.main .ms-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+body.main .ms-bullet {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Card file: anteprima 44 pt, nome 14 semibold, percorso monospace 11 al 40%. */
+body.main .ms-file {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  /* 44 pt di anteprima + 12 per lato: il bordo è un overlay nella nativa, qui occupa 1 px. */
+  padding: 11px 14px;
+  border-radius: 14px;
+}
+
+/* QLThumbnail 44 pt con angoli da 8, riempito come .fill. */
+body.main .ms-thumb {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+body.main .ms-file .ms-icon {
+  width: 44px;
+  height: 44px;
+  color: var(--accent);
+}
+
+body.main .ms-file-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+body.main .ms-file-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+}
+
+body.main .ms-file-meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* Card RETE LOCALE e REMOTO: raggio 14, padding 12 14, spaziatura 10. */
+body.main .ms-card,
+body.main .ms-box,
+body.main .ms-cancel {
+  background: linear-gradient(to top right, rgba(51, 51, 51, 0.05), rgba(0, 0, 0, 0.05));
+  border: 1px solid rgba(128, 128, 128, 0.3);
+}
+
+body.main .ms-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+}
+
+body.main .ms-card > .m-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  letter-spacing: 1.5px;
+}
+
+body.main .ms-label-icon {
+  width: 11px;
+  height: 11px;
+  flex: none;
+}
+
+body.main .ms-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 500;
+  color: rgba(48, 209, 88, 0.8); /* Color.green */
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+body.main .ms-live::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #30d158;
+}
+
+body.main .ms-local {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* QR compatto: 64 pt di codice con padding 4 e raggio 8. */
+body.main .ms-qr {
+  box-sizing: border-box;
+  flex: none;
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  border-radius: 8px;
+  background: #fff;
+}
+
+body.main .ms-qr {
+  position: relative;
+  cursor: pointer;
+  transition: width 0.3s cubic-bezier(.3, 1.4, .5, 1), height 0.3s cubic-bezier(.3, 1.4, .5, 1);
+}
+
+body.main .ms-qr.big {
+  width: 108px;
+  height: 108px;
+}
+
+body.main .ms-qr:hover {
+  transform: scale(1.05);
+}
+
+/* Lente in alto a sinistra, 16 pt, accento, spostata di 10 pt fuori dal QR. */
+body.main .ms-qr-badge {
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  width: 16px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  color: #fff;
+  font-style: normal;
+  font-size: 12px;
+  line-height: 1;
+}
+
+body.main .ms-qr.big .ms-qr-badge {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+body.main .ms-qr-badge svg {
+  width: 10px;
+  height: 10px;
+}
+
+body.main .ms-qr > svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+body.main .ms-wait {
+  font-size: 11px;
+  color: #555;
+  text-align: center;
+}
+
+body.main .ms-side {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+body.main .ms-hint {
+  margin: 0;
+  font-family: ui-rounded, -apple-system, system-ui, sans-serif;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+body.main .ms-note {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+body.main .ms-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+body.main .ms-link-icon {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  color: var(--muted);
+}
+
+body.main .ms-link-text {
+  min-width: 0;
+  flex: 0 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Bottone copia tondo da 26 pt, riempimento accento al 15%. */
+body.main .ms-link .m-copy {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  color: var(--accent);
+}
+
+/* doc.on.doc 12 pt semibold: il glifo SF è alto circa 14 px. */
+body.main .ms-copy-icon {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.7;
+}
+
+body.main .ms-status {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+body.main .ms-error {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--destructive);
+}
+
+/* ShareCodeBoxes: Menlo-Bold 20 verde, spaziatura 1, lineetta 16 medium bianca al 30% con 2 pt per lato. */
+body.main .ms-code {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1px;
+  /* Solo la riga del testo, come l'HStack di ShareCodeBoxes. */
+  height: 24px;
+  font: 700 20px Menlo, monospace;
+  color: var(--green);
+}
+body.main .ms-code-dash {
+  padding: 0 2px;
+  font: 500 16px -apple-system, system-ui, sans-serif;
+  color: rgba(255, 255, 255, 0.3);
+}
+/* Card remota: contenuto centrato, nota 10 pt medium al 35%. */
+body.main .ms-card:has(.ms-code) { align-items: center; }
+body.main .ms-card:has(.ms-code) > .m-label { align-self: stretch; }
+body.main .ms-note { text-align: center; }
+/* ShareActiveView come una VStack SwiftUI: se ci sta, titolo in alto e Spacer (almeno 8 pt) che
+   spinge Annulla in fondo; se non ci sta (password aperta), niente si comprime e la colonna esce
+   in parti uguali sopra e sotto. Il titolo dista 15 pt dalla prima card. */
+body.main .ms-share { justify-content: center; margin-top: 5px; min-height: 0; }
+body.main .ms-share > * { flex-shrink: 0; }
+body.main .ms-share > .ms-spacer { flex: 1 0 8px; }
+body.main .ms-share > .ms-head { margin-bottom: 0; } /* 28 pt dal centro del titolo alla prima card */
+body.main .ms-view .m-pw-toggle { margin-top: 0; }
+/* ReceiveContainerView: Annulla a 20 pt dal fondo invece di 25 e titolo 4 pt più in alto. */
+body.main .ms-recv { padding-bottom: 19px; margin-top: 1px; }
+body.main .ms-recv .ms-sub { margin-top: -2px; }
+/* SectionHeader: 4 pt fra etichetta e descrizione, non i 10 della card. */
+body.main .ms-card > .m-label + .ms-hint { margin-top: -6px; }
+/* Icone come gli SF Symbol: 11 pt nelle etichette delle card. */
+body.main .ms-card > .m-label > .m-ico { width: 13px; height: 13px; }
+/* PasswordSection: VStack spacing 16, quindi 1 in più dei 15 della vista. */
+body.main .ms-view .m-pw-field { margin-top: 1px; }
+/* Copiato: spunta verde senza riempimento. */
+body.main .ms-link .m-copy.done { background: none; color: #30d158; }
+
+body.main .ms-sub {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Caselle del codice: 3 + trattino + 3, come OTPInputView (36 x 44, spaziatura 6). */
+body.main .ms-boxes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 10px;
+  position: relative;
+}
+
+body.main .ms-box {
+  width: 36px;
+  height: 44px;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 20px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #fff;
+  border-radius: 10px;
+}
+
+/* Campo unico sopra le caselle: trasparente per un codice, visibile per un link. */
+body.main .ms-code-input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  box-sizing: border-box;
+  padding: 0 12px;
+  background: #1f1f2e;
+  border: 1px solid rgba(51, 140, 255, 0.8);
+  border-radius: 10px;
+  outline: none;
+  color: #fff;
+  font: 13px ui-monospace, Menlo, monospace;
+}
+
+body.main .ms-code-input.link { opacity: 1; }
+
+body.main .ms-boxes:focus-within .ms-box.next {
+  border-color: rgba(51, 140, 255, 0.8);
+  box-shadow: 0 0 0 0.5px rgba(51, 140, 255, 0.8);
+}
+
+body.main .ms-dash {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+body.main .ms-go-row {
+  display: flex;
+  justify-content: center;
+}
+
+/* Pulsante Scarica: pillola verde con padding 16 30, testo 14 semibold. */
+body.main .ms-go {
+  padding: 16px 30px;
+  border: 1px solid color-mix(in srgb, var(--green) 40%, transparent);
+  border-radius: 30px;
+  background: color-mix(in srgb, var(--green) 30%, transparent);
+  box-shadow: 0 4px 8px color-mix(in srgb, var(--green) 30%, transparent), 0 2px 4px rgba(0, 0, 0, 0.2);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+body.main .ms-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+  font-family: ui-rounded, -apple-system, system-ui, sans-serif;
+}
+
+/* GlassButtonStyle disabilitato: Theme.cardBackground al 75%, bordo grigio al 30%, opacità 0.5. */
+body.main .ms-go:disabled {
+  opacity: 0.5;
+  background: rgba(31, 31, 46, 0.75);
+  border-color: rgba(128, 128, 128, 0.3);
+  box-shadow: none;
+  cursor: default;
+}
+
+/* Annulla: come CardButtonStyle, card con raggio 14 e testo al 50%. */
+body.main .ms-cancel {
+  padding: 6px 20px;
+  border-radius: 14px;
+  font: inherit;
+  font-family: ui-rounded, -apple-system, system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+}
+
+body.main .ms-foot {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: auto;
+}
+
+/* APisolationInfoBanner: triangolo arancione, titolo 13 pt semibold e sottotitolo 11 pt. */
+body.main .ms-ap { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 14px; }
+body.main .ms-ap .m-warn { width: 16px; height: 16px; }
+body.main .ms-ap b { display: block; font-size: 13px; font-weight: 600; color: rgba(255, 255, 255, 0.8); }
+body.main .ms-ap small { display: block; margin-top: 2px; font-size: 11px; color: rgba(255, 255, 255, 0.5); }
+
+/* NoNetworkView: wifi.slash 44 pt, titolo, testo e capsula "Verifica rete in corso...". */
+body.main .ms-nonet { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 30px 20px; text-align: center; }
+body.main .ms-nonet-icon { width: 44px; height: 44px; stroke-width: 1.2; color: rgba(255, 255, 255, 0.4); }
+body.main .ms-nonet b { font-size: 18px; font-weight: 600; color: rgba(255, 255, 255, 0.8); }
+body.main .ms-nonet p { margin: 0; font-size: 13px; color: rgba(255, 255, 255, 0.45); }
+body.main .ms-nonet span { padding: 8px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); font-size: 12px; font-weight: 500; color: rgba(255, 255, 255, 0.45); }
+
+/* Il codice è un pulsante: un clic lo copia (UnifiedRemoteCard). */
+body.main button.ms-code {
+  width: 100%;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Richiesta password del remoto, come PasswordRequiredSheetContent di iOS. */
+body.main .ms-pass { width: 340px; margin: auto; display: flex; flex-direction: column; gap: 14px; padding: 20px; }
+body.main .ms-pass-chip { display: flex; align-items: center; gap: 8px; font: 700 10.5px ui-monospace, Menlo, monospace; letter-spacing: 1.4px; color: #6bd1ed; }
+body.main .ms-pass-lock { width: 14px; height: 14px; stroke-width: 1.8; }
+body.main .ms-pass-text { margin: 0; font-size: 14px; line-height: 1.4; color: rgba(255, 255, 255, 0.6); }
+body.main .ms-pass-label { margin-bottom: -6px; font: 700 10px ui-monospace, Menlo, monospace; letter-spacing: 1.2px; color: rgba(255, 255, 255, 0.6); }
+body.main .ms-pass-field { margin-top: 0; padding: 6px 8px 6px 14px; border-radius: 12px; border-color: rgba(107, 209, 237, 0.25); }
+body.main .ms-pass-field > .m-ico { width: 14px; height: 14px; flex: none; color: rgba(255, 255, 255, 0.6); }
+body.main .ms-pass-field .m-pw-input { font-family: ui-monospace, Menlo, monospace; }
+body.main .ms-pass .ms-error { margin-top: -6px; font-family: ui-monospace, Menlo, monospace; font-size: 11px; }
+body.main .ms-pass .mr-accept:disabled { background: rgba(255, 255, 255, 0.08); box-shadow: none; color: rgba(255, 255, 255, 0.4); cursor: default; }

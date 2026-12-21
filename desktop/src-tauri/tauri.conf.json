@@ -1,0 +1,25 @@
+{
+  "productName": "DropLink",
+  "version": "3.0.0",
+  "identifier": "it.mabba.DropLink",
+  "build": {
+    "frontendDist": "../ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "category": "Utility",
+    "icon": [
+      "icons/icon.png"
+    ],
+    "resources": {
+      "../../web": "web"
+    }
+  }
+}

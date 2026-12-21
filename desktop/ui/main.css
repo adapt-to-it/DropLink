@@ -1,0 +1,637 @@
+/* Finestra principale: ogni regola sta sotto body.main, il pannello resta invariato. */
+
+/* Sfondo come ContentView: base scura 135 gradi, poi i tre bagliori di BackgroundLayer. */
+body.main #panel {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: auto;
+  height: auto;
+  padding: 0 40px;
+  border-radius: 0;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+}
+
+/* Tre cerchi sfocati come i Circle().blur() di BackgroundLayer: filter: blur dà la stessa caduta gaussiana,
+   che i radial-gradient non hanno. Posizione = centro finestra + offset nativo; il colore segue la modalità. */
+/* Solo finestra principale. */
+.m-bg { display: none; }
+body.main .m-bg {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  /* Base come BackgroundLayer: gradiente lineare dall'alto a sinistra al basso a destra. */
+  background: linear-gradient(to bottom right, rgb(26, 26, 46), rgb(15, 15, 26));
+  overflow: hidden;
+  pointer-events: none;
+}
+body.main .m-bg i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  transition: all 0.6s ease-in-out;
+}
+body.main .m-bg i:nth-child(1) { width: 250px; height: 250px; margin: -125px 0 0 -125px; translate: -100px -100px; filter: blur(80px); background: rgba(51, 140, 255, 0.3); }
+body.main .m-bg i:nth-child(2) { width: 300px; height: 300px; margin: -150px 0 0 -150px; translate: 150px 0; filter: blur(90px); background: rgba(51, 230, 128, 0.35); }
+body.main .m-bg i:nth-child(3) { width: 200px; height: 200px; margin: -100px 0 0 -100px; translate: 120px -150px; filter: blur(70px); background: rgba(89, 209, 250, 0.25); }
+body.main[data-mode="share"] .m-bg i:nth-child(1) { width: 520px; height: 520px; margin: -260px 0 0 -260px; translate: -100px -50px; filter: blur(120px); background: rgba(51, 140, 255, 0.45); }
+body.main[data-mode="receive"] .m-bg i:nth-child(2) { width: 560px; height: 560px; margin: -280px 0 0 -280px; translate: 150px -80px; filter: blur(110px); background: rgba(51, 230, 128, 0.6); }
+body.main[data-mode="share"] .m-bg i:nth-child(3), body.main[data-mode="receive"] .m-bg i:nth-child(3) { background: rgba(89, 209, 250, 0.05); }
+/* Grana leggerissima: rompe le bande dei gradienti a 8 bit, come il dithering del render nativo. */
+body.main .m-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  /* overlay: il grigio medio della grana non schiarisce lo sfondo, rompe solo le bande. */
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+body.main #content {
+  /* Spazio della barra del titolo nativa: il contenuto passa sotto i semafori, il testo no. */
+  padding-top: 38px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+body.main .footer {
+  display: none;
+}
+
+/* Striscia alta di 20 px (padding superiore dell'header nativo), trascinabile. */
+
+body.main .m-strip {
+  flex: none;
+  height: 20px;
+  margin: 0 -40px;
+}
+
+body.main .m-home {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+body.main .m-ico {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+/* Header: logo 28 px e titolo 22 pt bold arrotondato, come appHeader. */
+body.main .m-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 0;
+  font-family: ui-rounded, -apple-system, system-ui, sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+}
+
+body.main .m-logo {
+  width: auto;
+  height: 28px;
+}
+
+/* Riga rete: wifi verde 14 pt, testo 13 pt regular, padding 4. */
+body.main .m-net {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 25px;
+  padding: 4px;
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+body.main .m-net .m-ico {
+  color: #30d158;
+  stroke-width: 2.6;
+}
+
+/* Zona di drop come FileDropArea: min 140, max 220, raggio 20, padding 15/20. */
+/* Bordo come cardStyle(strokeStyle: lineWidth 2, dash [8, 5], Theme.accent): un rect SVG grosso 4
+   a filo del box mostra 2 px dentro, con il tratteggio esatto che il bordo CSS non sa fare. */
+body.main .drop-zone.m-drop {
+  border: 0;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='20' fill='none' stroke='%2359D1FA' stroke-width='4' stroke-dasharray='8 5'/%3E%3C/svg%3E"),
+    linear-gradient(to top right, rgba(51, 51, 51, 0.05), rgba(0, 0, 0, 0.05));
+}
+body.main .drop-zone.m-drop.compact { min-height: 110px; max-height: 150px; }
+body.main .drop-zone.m-drop .m-drop-text {
+  font: 500 16px/1.3 ui-rounded, -apple-system, system-ui, sans-serif;
+  color: rgba(255, 255, 255, 0.55);
+  text-align: center;
+  padding: 0 20px;
+}
+
+body.main .m-drop {
+  flex: 1 1 auto;
+  /* FileDropArea: .spring(response: 0.35, dampingFraction: 0.85) sul passaggio a compatta. */
+  transition: min-height 0.45s cubic-bezier(0.25, 1, 0.4, 1), max-height 0.45s cubic-bezier(0.25, 1, 0.4, 1);
+  /* FileDropArea: frame 140…220 più 15 pt di padding verticale per lato, dentro il bordo. */
+  min-height: 170px;
+  max-height: 250px;
+  margin-top: 15px;
+  padding: 15px 20px;
+  border-width: 2px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.15s ease;
+}
+
+body.main .m-drop .m-ico {
+  width: 30px;
+  height: 30px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+body.main .m-drop .m-drop-text {
+  font-family: ui-rounded, -apple-system, system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+body.main .m-drop .m-drop-over {
+  display: none;
+  font-family: ui-rounded, -apple-system, system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: #fff;
+}
+
+/* Durante il trascinamento: bordo pieno (scelta di e60f9d2), icona 26 pt bianca, testo "Rilascia". */
+body.main .drop-target {
+  border-style: solid;
+  box-shadow: none;
+}
+
+body.main .m-drop.drop-target {
+  transform: scale(1.01);
+}
+
+body.main .m-drop.drop-target .m-ico {
+  width: 26px;
+  height: 26px;
+  color: #fff;
+}
+
+body.main .m-drop.drop-target .m-drop-text {
+  display: none;
+}
+
+body.main .m-drop.drop-target .m-drop-over {
+  display: block;
+}
+
+/* Toggle password: etichetta 13 pt medium, chiave 13 pt, accent quando attivo. */
+body.main .m-pw-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 15px;
+  padding: 0 8px;
+  font-family: ui-rounded, -apple-system, system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+body.main .m-pw-toggle.on {
+  color: #fff;
+}
+
+body.main .m-pw-toggle > .m-ico {
+  width: 13px;
+  height: 13px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+body.main .m-pw-toggle.on > .m-ico {
+  color: #59d1fa;
+}
+
+body.main .m-pw-label {
+  margin-inline-end: 4px;
+}
+
+/* Interruttore: 38 x 22, accent pieno quando attivo. */
+body.main .m-switch {
+  position: relative;
+  flex: none;
+  width: 38px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+body.main .m-switch.on {
+  background: #59d1fa;
+}
+
+body.main .m-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  /* NSSwitch scuro: pomello grigio chiaro da spento, bianco da acceso. */
+  background: #d9d9d9;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+body.main .m-switch.on .m-knob { background: #fff; }
+
+body.main .m-switch.on .m-knob {
+  transform: translateX(16px);
+}
+
+/* Campo password: capsula 14 pt, bordo grigio 1 px, riempimento bianco 5%. */
+body.main .m-pw-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  padding: 5.5px 14px;
+  border: 1px solid rgba(142, 142, 142, 0.3);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+body.main .m-pw-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  color: #fff;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+body.main .m-pw-input::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* Occhio e conferma: 30 x 30, icona 14 pt. Conferma accent quando c'e' una password. */
+body.main .m-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+}
+
+body.main .m-icon-btn .m-ico {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.6;
+}
+
+body.main .m-icon-btn:hover {
+  color: #fff;
+}
+
+body.main .m-icon-btn.m-ok.on {
+  color: #59d1fa;
+}
+
+/* Sezione vicini come ExpandableSection: intestazione 18 pt semibold, corpo con righe. */
+body.main .m-devices {
+  margin-top: 15px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  background: rgba(38, 38, 51, 0.7);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+body.main .m-devices.open { border-radius: 10px; background: rgba(31, 31, 46, 0.7); }
+/* ExpandableSection: chevron.up ruotato di 180° da aperta, chevron.down da chiusa: punta sempre in giù. */
+body.main .m-chev { transform: rotate(180deg); }
+body.main .m-dev-empty {
+  display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 0;
+  font-size: 12px; color: rgba(255, 255, 255, 0.45);
+}
+body.main .m-dev-empty .m-ico { width: 24px; height: 24px; color: rgba(255, 255, 255, 0.25); }
+body.main .m-dev-empty small { font-size: 10px; color: rgba(255, 255, 255, 0.3); }
+
+body.main .m-devices-head {
+  width: 100%;
+  border: 0;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 15px;
+  background: rgba(38, 38, 51, 0.7);
+  font-family: ui-rounded, -apple-system, system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+}
+
+body.main .m-devices-head > .m-ico {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.5;
+  color: #59d1fa;
+}
+
+body.main .m-devices-head > .m-chev {
+  margin-inline-start: auto;
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.6;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* Contenuto con padding 15; massimo due righe da 44 visibili, poi scorre. */
+body.main .m-devices-body { padding: 15px; }
+body.main .m-dev-list { overflow-y: scroll; }
+/* Scroller legacy di AppKit: binario scuro e cursore grigio arrotondato, sempre visibili. */
+body.main .m-dev-list::-webkit-scrollbar { width: 11px; }
+body.main .m-dev-list::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.25); border-radius: 6px; }
+body.main .m-dev-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.45) padding-box;
+  border: 3px solid transparent;
+  border-radius: 6px;
+}
+body.main .m-devices .row + .row { border-top: 1px solid rgba(255, 255, 255, 0.08); border-radius: 0; }
+body.main .m-devices .row-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; text-align: start; }
+body.main .m-devices .row-top { display: flex; align-items: center; gap: 6px; }
+body.main .m-devices .row-text small { font-size: 11px; color: rgba(255, 255, 255, 0.45); }
+body.main .m-devices .row > .m-trail { margin-inline-start: auto; }
+
+body.main .m-devices .row {
+  /* Altezza fissa (bordo compreso): la lista è alta un numero intero di righe e l'evidenza
+     del drop non viene tagliata dallo scorrimento. */
+  height: 52px;
+  gap: 12px;
+  margin-top: 0;
+  padding: 8px;
+  border-color: transparent;
+  background: transparent;
+}
+
+body.main .m-devices .row:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+body.main .m-devices .row > .m-ico:first-child {
+  flex: none;
+  width: 28px;
+  height: 24px;
+  color: #59d1fa;
+}
+
+body.main .m-devices .row.busy > .m-ico:first-child {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+body.main .m-devices .row-name {
+  font-family: ui-rounded, -apple-system, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+}
+
+body.main .m-badge {
+  flex: none;
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-size: 9px;
+  font-weight: 500;
+}
+
+body.main .m-badge.available {
+  color: rgba(51, 230, 128, 1);
+  background: rgba(51, 230, 128, 0.15);
+}
+
+body.main .m-badge.busy {
+  color: rgb(255, 149, 0);
+  background: rgba(255, 149, 0, 0.15);
+}
+
+body.main .m-trail {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: rgba(89, 209, 250, 0.7);
+}
+
+body.main .m-devices .row.busy .m-trail {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* Barra bassa: filetto a tutta larghezza come la barra nativa (padding 40 / 14). */
+body.main .m-bottom {
+  display: flex;
+  align-items: center;
+  margin: auto -40px 0;
+  padding: 14px 40px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Impostazioni: ingranaggio a destra della barra in basso, colore del testo secondario. */
+body.main .m-gear {
+  margin-inline-start: auto;
+  display: flex;
+  padding: 6px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+}
+
+body.main .m-gear:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+body.main .m-gear .m-ico { width: 18px; height: 18px; }
+
+/* Ricevi file: testo 14 pt semibold, icona 16 pt, nessun bordo ne' riempimento. */
+body.main .m-bottom .m-btn-ghost {
+  gap: 6px;
+  padding: 8px 12px;
+  border-color: transparent;
+  background: none;
+  font-family: ui-rounded, -apple-system, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+  transition: transform 0.2s ease, opacity 0.2s ease, filter 0.2s ease;
+}
+
+body.main .m-bottom .m-btn-ghost:hover {
+  filter: none;
+  background: none;
+}
+
+body.main .m-bottom .m-btn-ghost:active {
+  transform: scale(0.95);
+  opacity: 0.9;
+  filter: brightness(0.95);
+}
+
+body.main .m-bottom .m-btn-ghost .m-ico {
+  width: 16px;
+  height: 16px;
+}
+
+/* Etichetta di sezione: maiuscoletto grigio con icona. */
+body.main .m-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Card: riempimento leggero e bordo da 1 pt. */
+body.main .m-card {
+  background: var(--card-fill);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+/* Titolo centrato, con eventuale bottone info a destra. */
+body.main .m-title {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Pillola come i bottoni del pannello; la variante ghost non ha bordo ne' riempimento. */
+body.main .m-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+}
+
+body.main .m-btn:hover {
+  filter: brightness(1.12);
+}
+
+body.main .m-btn-ghost {
+  border-color: transparent;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+body.main .m-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Bottone copia quadrato. */
+body.main .m-copy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+  cursor: pointer;
+}
+
+body.main .m-copy:hover {
+  filter: brightness(1.12);
+}
+
+/* Testo come AppKit: smoothing di sistema (antialiased lo assottiglia) e metriche di SF. */
+body.main {
+  -webkit-font-smoothing: auto;
+  text-rendering: optimizeLegibility;
+}
+
+/* La finestra si trascina dallo sfondo come la nativa: niente cursore di testo fuori dai campi. */
+body.main #panel { cursor: default; }
+body.main input, body.main textarea { cursor: text; }
+
+/* DeviceRow con un file sopra (isTargeted): accent 0.18 di fondo e bordo 1.5 pt a 0.9, raggio 8. */
+body.main .m-devices .row.drop-target {
+  background: rgba(89, 209, 250, 0.18);
+  box-shadow: inset 0 0 0 1.5px rgba(89, 209, 250, 0.9);
+  border-radius: 8px;
+}
+
+/* Arabo: spaziatura tra lettere e caratteri a passo fisso spezzano la scrittura legata. */
+html[lang="ar"] * { letter-spacing: 0 !important; font-family: -apple-system, system-ui, sans-serif !important; }
+
+/* Avviso isolamento AP sotto i vicini vuoti (ShareHomeView): cardStyle da 12 pt, triangolo arancione. */
+body.main .m-warn { color: #ff9f0a; flex-shrink: 0; }
+body.main .m-ap-hint {
+  display: flex; align-items: center; gap: 8px; margin-top: 15px; padding: 8px 14px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--card-fill);
+  font-size: 11px; color: rgba(255, 255, 255, 0.5);
+}
+body.main .m-ap-hint .m-warn { width: 12px; height: 12px; opacity: 0.8; }
+
+/* Windows e Linux (window.js): minimizza e chiudi a destra al posto dei semafori del Mac. */
+.win-ctl { display: none; }
+body.main .win-ctl { display: flex; position: fixed; top: 0; right: 0; z-index: 1000; }
+.win-ctl button { display: grid; place-items: center; width: 46px; height: 32px; border: 0; background: none; color: rgba(255, 255, 255, 0.8); }
+.win-ctl button:hover { background: rgba(255, 255, 255, 0.1); }
+.win-ctl button[data-win="close"]:hover { background: #c42b1c; color: #fff; }

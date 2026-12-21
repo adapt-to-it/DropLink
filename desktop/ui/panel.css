@@ -1,0 +1,306 @@
+:root {
+  color-scheme: dark;
+  --muted: rgba(255, 255, 255, 0.55);
+  --line: rgba(255, 255, 255, 0.09);
+  --card-fill: rgba(255, 255, 255, 0.05);
+  --dark-text: #06121c;
+  --accent: #59d1fa;
+  --accent-end: #338cff;
+  --destructive: #ff4240;
+}
+
+html,
+body {
+  margin: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+body {
+  font-family: -apple-system, ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+  font-size: 13px;
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Sfondo come MenuBarBackground: base scura, globo blu in alto a sinistra, verde in basso a destra, velo scuro. */
+#panel {
+  box-sizing: border-box;
+  width: 288px;
+  padding: 12px;
+  border-radius: 12px;
+  background:
+    linear-gradient(rgba(8, 8, 14, 0.55), rgba(8, 8, 14, 0.55)),
+    radial-gradient(circle at 88% 52%, rgba(51, 230, 128, 0.5), transparent 45%),
+    radial-gradient(circle at 30% 22%, rgba(51, 140, 255, 0.55), transparent 45%),
+    linear-gradient(135deg, #1a1a2e, #0f0f1a);
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    0 8px 16px rgba(0, 0, 0, 0.45);
+  transform-origin: top center;
+}
+
+#panel.enter {
+  animation: panel-enter 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes panel-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+#content > * + * {
+  margin-top: 8px;
+}
+
+.title {
+  margin: 0 4px 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Etichetta di sezione come MenuBarMetrics.muted: maiuscoletto, spaziato, grigio. */
+.label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.notice {
+  margin-bottom: 8px;
+  text-align: center;
+  font-size: 12px;
+  color: #59d1fa;
+}
+
+/* Card come MenuBarTransferCard: riempimento leggero e bordo da 1 pt. */
+.card {
+  background: var(--card-fill);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.t-title {
+  margin-bottom: 4px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.t-name {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.t-pct {
+  margin-top: 6px;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.bar {
+  height: 6px;
+  margin: 8px 0;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.2s linear;
+}
+
+.muted {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.stats {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.stat {
+  flex: 1;
+}
+
+.stat span {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.stat b {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.btn-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* Pillola come MenuBarPillStyle neutral: vetro scuro, bordo da 1 pt, testo bianco semibold. */
+.btn {
+  flex: 1;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 12px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.07);
+  cursor: pointer;
+}
+
+.btn:hover {
+  filter: brightness(1.12);
+}
+
+/* Gradiente Condividi: Theme.accent → Theme.secondaryAccent, testo scuro. */
+.btn.primary {
+  border-color: transparent;
+  color: var(--dark-text);
+  background: linear-gradient(90deg, var(--accent), var(--accent-end));
+}
+
+.list {
+  padding: 4px;
+}
+
+/* Riga dispositivo come MenuBarDeviceRow: riempimento e bordo sempre visibili, evidenza accent al passaggio. */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.row:hover:not(:disabled) {
+  background: rgba(89, 209, 250, 0.12);
+}
+
+.row.busy {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.row-icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: #59d1fa;
+}
+
+.row-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.empty {
+  padding: 16px 12px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Footer come MenuBarPanelView: filetto a tutta larghezza, poi una riga con i link ai lati. */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 12px -12px 0;
+  padding: 10px 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+/* Voce di testo come MenuBarLinkStyle: grigia, bianca al passaggio. */
+.link {
+  padding: 4px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.link:hover {
+  color: #fff;
+}
+
+/* Voce distruttiva: Theme.destructive, più chiara al passaggio. */
+.link.destructive {
+  color: var(--destructive);
+}
+
+.link.destructive:hover {
+  color: var(--destructive);
+  filter: brightness(1.2);
+}
+
+/* Fase 2: entrata scaglionata, bersaglio di drop, riga compressa dei vicini. */
+.enter {
+  animation: block-enter 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 40ms);
+}
+
+@keyframes block-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #panel.enter,
+  .enter {
+    animation: none;
+  }
+}
+
+.row-chev {
+  margin-inline-start: auto;
+  color: var(--muted);
+}
+
+.drop-target {
+  background-color: rgba(89, 209, 250, 0.12);
+  box-shadow: inset 0 0 0 1.5px #59d1fa;
+}
+
+/* Windows: la tray è in basso e il pannello si apre sopra l'icona. */
+html.windows #panel { transform-origin: bottom center; }
+/* Su macOS Impostazioni sta nel menu della barra dei menu. */
+html.macos .footer .no-mac { display: none; }

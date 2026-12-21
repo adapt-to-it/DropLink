@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+    Aggiungi queste chiavi all'Info.plist del target DropLinkiOS in Xcode.
+    File → Open → DropLinkiOS/Info.plist → aggiungi le chiavi seguenti
+-->
+<plist version="1.0">
+<dict>
+    <!-- Local network privacy (iOS 14+) -->
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>DropLink usa la rete locale per scoprire e connettersi ad altri dispositivi DropLink nelle vicinanze.</string>
+
+    <key>NSBonjourServices</key>
+    <array>
+        <string>_droplink._udp</string>
+    </array>
+
+    <!-- File condivisi visibili in Files.app -->
+    <key>UIFileSharingEnabled</key>
+    <true/>
+    <key>LSSupportsOpeningDocumentsInPlace</key>
+    <true/>
+</dict>
+</plist>

@@ -1,0 +1,296 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSCameraUsageDescription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DropLink needs access to the camera to take a photo and share it directly with nearby devices."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DropLink ha bisogno di accedere alla fotocamera per scattare una foto e condividerla direttamente con i dispositivi vicini."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DropLink a besoin d'accéder à l'appareil photo pour prendre une photo et la partager directement avec les appareils à proximité."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DropLink benötigt Zugriff auf die Kamera, um ein Foto aufzunehmen und es direkt mit Geräten in der Nähe zu teilen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DropLink necesita acceder a la cámara para tomar una foto y compartirla directamente con los dispositivos cercanos."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DropLink требуется доступ к камере, чтобы сделать снимок и поделиться им напрямую с ближайшими устройствами."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يحتاج DropLink إلى الوصول إلى الكاميرا لالتقاط صورة ومشاركتها مباشرة مع الأجهزة القريبة."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το DropLink χρειάζεται πρόσβαση στην κάμερα για να τραβήξει μια φωτογραφία και να την μοιραστεί απευθείας με κοντινές συσκευές."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DropLink 需要访问相机以拍摄照片，并直接与附近的设备分享。"
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryUsageDescription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DropLink needs access to your photo library to let you pick photos and videos to send to nearby devices."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DropLink ha bisogno di accedere alla libreria foto per permetterti di scegliere foto e video da inviare ai dispositivi vicini."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DropLink a besoin d'accéder à votre photothèque pour vous permettre de choisir des photos et des vidéos à envoyer aux appareils à proximité."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DropLink benötigt Zugriff auf deine Fotomediathek, damit du Fotos und Videos auswählen kannst, die du an Geräte in der Nähe senden möchtest."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DropLink necesita acceder a tu fototeca para permitirte elegir fotos y vídeos para enviar a los dispositivos cercanos."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DropLink требуется доступ к вашей медиатеке, чтобы вы могли выбирать фото и видео для отправки на ближайшие устройства."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يحتاج DropLink إلى الوصول إلى مكتبة الصور للسماح لك باختيار الصور ومقاطع الفيديو لإرسالها إلى الأجهزة القريبة."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το DropLink χρειάζεται πρόσβαση στη βιβλιοθήκη φωτογραφιών σου για να μπορείς να επιλέγεις φωτογραφίες και βίντεο για αποστολή σε κοντινές συσκευές."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DropLink 需要访问您的照片图库，以便您选择照片和视频发送给附近的设备。"
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryAddUsageDescription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DropLink saves received photos and videos to your photo library."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DropLink salva le foto e i video ricevuti nella tua libreria foto."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DropLink enregistre les photos et les vidéos reçues dans votre photothèque."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DropLink speichert empfangene Fotos und Videos in deiner Fotomediathek."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DropLink guarda las fotos y los vídeos recibidos en tu fototeca."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DropLink сохраняет полученные фото и видео в вашей медиатеке."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يحفظ DropLink الصور ومقاطع الفيديو المستلمة في مكتبة الصور الخاصة بك."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το DropLink αποθηκεύει τις φωτογραφίες και τα βίντεο που λαμβάνεις στη βιβλιοθήκη φωτογραφιών σου."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DropLink 将接收到的照片和视频保存到您的照片图库。"
+          }
+        }
+      }
+    },
+    "NSLocalNetworkUsageDescription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DropLink scans the local Wi-Fi network to discover nearby DropLink devices and to detect Access Point isolation, which prevents direct file transfer. No data is collected or sent outside your network."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DropLink analizza la rete Wi-Fi locale per scoprire i dispositivi DropLink vicini e rilevare l'isolamento del punto di accesso, che impedisce il trasferimento diretto dei file. Non vengono raccolti né inviati dati al di fuori della tua rete."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DropLink analyse le réseau Wi-Fi local pour découvrir les appareils DropLink à proximité et détecter l'isolation du point d'accès, qui empêche le transfert direct de fichiers. Aucune donnée n'est collectée ni envoyée en dehors de votre réseau."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DropLink durchsucht das lokale WLAN, um DropLink-Geräte in der Nähe zu finden und die Access-Point-Isolation zu erkennen, die direkte Dateiübertragungen verhindert. Es werden keine Daten erfasst oder außerhalb Ihres Netzwerks gesendet."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DropLink analiza la red Wi-Fi local para descubrir dispositivos DropLink cercanos y detectar el aislamiento del punto de acceso, que impide la transferencia directa de archivos. No se recopilan ni envían datos fuera de tu red."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DropLink сканирует локальную сеть Wi-Fi, чтобы обнаружить ближайшие устройства DropLink и выявить изоляцию точки доступа, которая препятствует прямой передаче файлов. Никакие данные не собираются и не отправляются за пределы вашей сети."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يفحص DropLink شبكة Wi-Fi المحلية لاكتشاف أجهزة DropLink القريبة وللكشف عن عزل نقطة الوصول الذي يمنع نقل الملفات مباشرة. لا يتم جمع أي بيانات أو إرسالها خارج شبكتك."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το DropLink σαρώνει το τοπικό δίκτυο Wi-Fi για να εντοπίσει κοντινές συσκευές DropLink και να ανιχνεύσει την απομόνωση σημείου πρόσβασης, η οποία εμποδίζει την άμεση μεταφορά αρχείων. Δεν συλλέγονται ούτε αποστέλλονται δεδομένα εκτός του δικτύου σας."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DropLink 扫描本地 Wi-Fi 网络以发现附近的 DropLink 设备，并检测阻止直接文件传输的接入点隔离。不会收集或发送任何数据到您的网络之外。"
+          }
+        }
+      }
+    },
+    "NSUserNotificationsUsageDescription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DropLink sends notifications to let you know when you receive or complete a file transfer."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DropLink invia notifiche per avvisarti quando ricevi o completi un trasferimento di file."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يرسل DropLink إشعارات لإخطارك عند استقبال أو إكمال نقل ملف."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DropLink sendet Benachrichtigungen, um dich zu informieren, wenn du eine Dateiübertragung erhältst oder abschließt."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το DropLink στέλνει ειδοποιήσεις για να σε ενημερώσει όταν λαμβάνεις ή ολοκληρώνεις μια μεταφορά αρχείου."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DropLink envía notificaciones para informarte cuando recibes o completas una transferencia de archivos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DropLink envoie des notifications pour vous informer lorsque vous recevez ou terminez un transfert de fichiers."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DropLink отправляет уведомления, чтобы сообщить вам о получении или завершении передачи файла."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DropLink 发送通知以告知您何时接收或完成文件传输。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

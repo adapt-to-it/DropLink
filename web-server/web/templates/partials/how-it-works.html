@@ -1,0 +1,323 @@
+<section class="how" id="how-it-works">
+  <div class="container">
+    <div class="section__header section__header--ruled">
+      <span class="section__eyebrow section__eyebrow--blue">
+        <span class="section__eyebrow-dot"></span>
+        <span data-i18n="HIW_TITLE"></span>
+      </span>
+      <p class="section__subtitle" data-i18n="HIW_SUBTITLE"></p>
+    </div>
+
+    <div class="how__tabs" role="tablist">
+      <button class="how__tab how__tab--cyan is-active" data-mode="lan" id="tab-lan" role="tab" aria-selected="true" aria-controls="mode-lan" tabindex="0" data-i18n="HIW_LAN_TAB"></button>
+      <button class="how__tab how__tab--purple" data-mode="internet" id="tab-internet" role="tab" aria-selected="false" aria-controls="mode-internet" tabindex="-1" data-i18n="HIW_INTERNET_TAB"></button>
+      <button class="how__tab how__tab--green" data-mode="browser" id="tab-browser" role="tab" aria-selected="false" aria-controls="mode-browser" tabindex="-1" data-i18n="HIW_BROWSER_TAB"></button>
+    </div>
+
+    <div class="how__gallery" data-active-index="0">
+      <div class="how__track">
+        <div class="how__panel is-active" id="mode-lan" role="tabpanel" aria-labelledby="tab-lan" data-mode="lan" data-index="0" style="--mode-accent: var(--accent-cyan);">
+          <div class="how__panel-grid">
+            <div class="how__panel-text">
+              <div class="how__eyebrows">
+                <span class="how__eyebrow" data-i18n="HIW_LAN_EYEBROW"></span>
+              </div>
+              <h3 class="how__panel-title" data-i18n="HIW_LAN_TITLE"></h3>
+              <p class="how__panel-desc" data-i18n="HIW_LAN_DESCRIPTION"></p>
+              <ol class="how__steps">
+                <li class="how__step">
+                  <div class="how__step-number">1</div>
+                  <div class="how__step-body">
+                    <h4 class="how__step-title" data-i18n="HIW_LAN_STEP1_TITLE"></h4>
+                    <p class="how__step-desc" data-i18n="HIW_LAN_STEP1_DESCRIPTION"></p>
+                  </div>
+                </li>
+                <li class="how__step">
+                  <div class="how__step-number">2</div>
+                  <div class="how__step-body">
+                    <h4 class="how__step-title" data-i18n="HIW_LAN_STEP2_TITLE"></h4>
+                    <p class="how__step-desc" data-i18n="HIW_LAN_STEP2_DESCRIPTION"></p>
+                  </div>
+                </li>
+                <li class="how__step">
+                  <div class="how__step-number">3</div>
+                  <div class="how__step-body">
+                    <h4 class="how__step-title" data-i18n="HIW_LAN_STEP3_TITLE"></h4>
+                    <p class="how__step-desc" data-i18n="HIW_LAN_STEP3_DESCRIPTION"></p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+            <div class="how__demo-wrap">
+              <div class="how__demo" data-demo="lan">
+                <div class="demo-lan">
+                  <div class="demo-device demo-device--sender">
+                    <div class="demo-device__chrome">
+                      <span class="demo-device__dot" style="background:#ff5f57"></span>
+                      <span class="demo-device__dot" style="background:#febc2e"></span>
+                      <span class="demo-device__dot" style="background:#28c840"></span>
+                    </div>
+                    <div class="demo-device__body">
+                      <div class="demo-lan__title">DropLink</div>
+                      <div class="demo-lan__peers-label" data-i18n="HIW_LAN_PEERS"></div>
+                      <div class="demo-lan__peer" data-anim="peer-appear">
+                        <div class="demo-lan__peer-avatar">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="12" height="12"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        </div>
+                        <div class="demo-lan__peer-info">
+                          <div class="demo-lan__peer-name" data-i18n="HIW_LAN_PEER_DEVICE"></div>
+                          <div class="demo-lan__peer-status">● <span data-i18n="HIW_LAN_PEER_AVAILABLE"></span></div>
+                        </div>
+                        <div class="demo-cursor" data-anim="cursor-click"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="demo-arrow demo-arrow--right" data-anim="lan-flow">
+                    <div class="demo-arrow__line"></div>
+                    <div class="demo-arrow__packet"></div>
+                  </div>
+                  <div class="demo-device demo-device--receiver demo-device--phone">
+                    <div class="demo-device__phone-notch"></div>
+                    <div class="demo-device__body">
+                      <div class="demo-lan__title">DropLink</div>
+                      <div class="demo-lan__recv-peers" data-anim="recv-peers">
+                        <div class="demo-lan__peers-label" data-i18n="HIW_LAN_PEERS"></div>
+                        <div class="demo-lan__peer demo-lan__peer--static demo-lan__peer--compact">
+                          <div class="demo-lan__peer-avatar demo-lan__peer-avatar--sm">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="10" height="10"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                          </div>
+                          <div class="demo-lan__peer-info">
+                            <div class="demo-lan__peer-name" data-i18n="HIW_LAN_PEER_SENDER"></div>
+                            <div class="demo-lan__peer-status">● <span data-i18n="HIW_LAN_PEER_AVAILABLE"></span></div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="demo-lan__prompt" data-anim="prompt-show">
+                        <div class="demo-lan__prompt-title" data-i18n="HIW_LAN_TRANSFER_INCOMING"></div>
+                        <div class="demo-lan__prompt-file">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="8" height="8"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
+                          <span data-i18n="HIW_LAN_FILE_NAME"></span>
+                        </div>
+                        <div class="demo-lan__prompt-btns">
+                          <button class="demo-btn demo-btn--accept" data-anim="accept-click" data-i18n="HIW_LAN_ACCEPT"></button>
+                          <button class="demo-btn demo-btn--reject" data-i18n="HIW_LAN_REJECT"></button>
+                        </div>
+                      </div>
+                      <div class="demo-lan__progress" data-anim="progress-show">
+                        <div class="demo-lan__progress-label" data-i18n="HIW_LAN_FILE_NAME"></div>
+                        <div class="demo-lan__progress-bar">
+                          <div class="demo-lan__progress-fill" data-anim="progress-fill"></div>
+                        </div>
+                        <div class="demo-lan__progress-speed" data-i18n="HIW_LAN_SPEED"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="how__panel" id="mode-internet" role="tabpanel" aria-labelledby="tab-internet" data-mode="internet" data-index="1" style="--mode-accent: var(--accent-purple);">
+          <div class="how__panel-grid">
+            <div class="how__panel-text">
+              <div class="how__eyebrows">
+                <span class="how__eyebrow" data-i18n="HIW_INTERNET_EYEBROW"></span>
+              </div>
+              <h3 class="how__panel-title" data-i18n="HIW_INTERNET_TITLE"></h3>
+              <p class="how__panel-desc" data-i18n="HIW_INTERNET_DESCRIPTION"></p>
+              <ol class="how__steps">
+                <li class="how__step">
+                  <div class="how__step-number">1</div>
+                  <div class="how__step-body">
+                    <h4 class="how__step-title" data-i18n="HIW_INTERNET_STEP1_TITLE"></h4>
+                    <p class="how__step-desc" data-i18n="HIW_INTERNET_STEP1_DESCRIPTION"></p>
+                  </div>
+                </li>
+                <li class="how__step">
+                  <div class="how__step-number">2</div>
+                  <div class="how__step-body">
+                    <h4 class="how__step-title" data-i18n="HIW_INTERNET_STEP2_TITLE"></h4>
+                    <p class="how__step-desc" data-i18n="HIW_INTERNET_STEP2_DESCRIPTION"></p>
+                  </div>
+                </li>
+                <li class="how__step">
+                  <div class="how__step-number">3</div>
+                  <div class="how__step-body">
+                    <h4 class="how__step-title" data-i18n="HIW_INTERNET_STEP3_TITLE"></h4>
+                    <p class="how__step-desc" data-i18n="HIW_INTERNET_STEP3_DESCRIPTION"></p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+            <div class="how__demo-wrap">
+              <div class="how__demo" data-demo="internet">
+                <div class="demo-net">
+                  <div class="demo-device demo-device--sender">
+                    <div class="demo-device__chrome">
+                      <span class="demo-device__dot" style="background:#ff5f57"></span>
+                      <span class="demo-device__dot" style="background:#febc2e"></span>
+                      <span class="demo-device__dot" style="background:#28c840"></span>
+                    </div>
+                    <div class="demo-device__body">
+                      <div class="demo-lan__title">DropLink</div>
+                      <div class="demo-net__dropzone">
+                        <div class="demo-net__dragfile" data-anim="file-drag">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="10" height="10"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
+                          <span data-i18n="HIW_INTERNET_FILE_NAME"></span>
+                        </div>
+                        <div class="demo-net__dropzone-text" data-i18n="HIW_INTERNET_DROP"></div>
+                      </div>
+                      <div class="demo-net__code-label" data-anim="code-label" data-i18n="HIW_INTERNET_CODE_LABEL"></div>
+                      <div class="demo-net__code" data-anim="code-show">
+                        <span class="demo-net__code-char" data-char="A">A</span>
+                        <span class="demo-net__code-char" data-char="7">7</span>
+                        <span class="demo-net__code-char" data-char="K">K</span>
+                        <span class="demo-net__code-dash">-</span>
+                        <span class="demo-net__code-char" data-char="2">2</span>
+                        <span class="demo-net__code-char" data-char="M">M</span>
+                        <span class="demo-net__code-char" data-char="9">9</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="demo-cloud" data-anim="cloud-pulse">
+                    <svg viewBox="0 0 80 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M20 30 Q 10 30 10 22 Q 10 15 17 14 Q 18 7 26 7 Q 34 7 36 14 Q 42 12 46 18 Q 54 16 58 22 Q 65 23 65 30 Z" stroke="currentColor" stroke-width="1.5" fill="rgba(192,132,252,0.08)" stroke-linejoin="round"/>
+                    </svg>
+                    <div class="demo-cloud__label" data-i18n="HIW_INTERNET_CLOUD"></div>
+                  </div>
+                  <div class="demo-device demo-device--receiver">
+                    <div class="demo-device__chrome">
+                      <span class="demo-device__dot" style="background:#ff5f57"></span>
+                      <span class="demo-device__dot" style="background:#febc2e"></span>
+                      <span class="demo-device__dot" style="background:#28c840"></span>
+                    </div>
+                    <div class="demo-device__body">
+                      <div class="demo-lan__title">DropLink</div>
+                      <div class="demo-net__recv-label" data-i18n="HIW_INTERNET_RECV_LABEL"></div>
+                      <div class="demo-net__pills" data-anim="pills-type">
+                        <div class="demo-net__pill" data-slot="0"></div>
+                        <div class="demo-net__pill" data-slot="1"></div>
+                        <div class="demo-net__pill" data-slot="2"></div>
+                        <span class="demo-net__pill-dash">-</span>
+                        <div class="demo-net__pill" data-slot="3"></div>
+                        <div class="demo-net__pill" data-slot="4"></div>
+                        <div class="demo-net__pill" data-slot="5"></div>
+                      </div>
+                      <button class="demo-net__btn" data-anim="download-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="10" height="10"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        <span data-i18n="HIW_INTERNET_DOWNLOAD"></span>
+                      </button>
+                      <div class="demo-net__progress" data-anim="net-progress">
+                        <div class="demo-lan__progress-bar">
+                          <div class="demo-lan__progress-fill" data-anim="progress-fill"></div>
+                        </div>
+                        <div class="demo-net__progress-speed" data-i18n="HIW_INTERNET_SPEED"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="how__panel" id="mode-browser" role="tabpanel" aria-labelledby="tab-browser" data-mode="browser" data-index="2" style="--mode-accent: var(--accent-green);">
+          <div class="how__panel-grid">
+            <div class="how__panel-text">
+              <div class="how__eyebrows">
+                <span class="how__eyebrow" data-i18n="HIW_BROWSER_EYEBROW"></span>
+                <span class="how__eyebrow how__eyebrow--muted">LAN</span>
+              </div>
+              <h3 class="how__panel-title" data-i18n="HIW_BROWSER_TITLE"></h3>
+              <p class="how__panel-desc" data-i18n="HIW_BROWSER_DESCRIPTION"></p>
+              <ol class="how__steps">
+                <li class="how__step">
+                  <div class="how__step-number">1</div>
+                  <div class="how__step-body">
+                    <h4 class="how__step-title" data-i18n="HIW_BROWSER_STEP1_TITLE"></h4>
+                    <p class="how__step-desc" data-i18n="HIW_BROWSER_STEP1_DESCRIPTION"></p>
+                  </div>
+                </li>
+                <li class="how__step">
+                  <div class="how__step-number">2</div>
+                  <div class="how__step-body">
+                    <h4 class="how__step-title" data-i18n="HIW_BROWSER_STEP2_TITLE"></h4>
+                    <p class="how__step-desc" data-i18n="HIW_BROWSER_STEP2_DESCRIPTION"></p>
+                  </div>
+                </li>
+                <li class="how__step">
+                  <div class="how__step-number">3</div>
+                  <div class="how__step-body">
+                    <h4 class="how__step-title" data-i18n="HIW_BROWSER_STEP3_TITLE"></h4>
+                    <p class="how__step-desc" data-i18n="HIW_BROWSER_STEP3_DESCRIPTION"></p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+            <div class="how__demo-wrap">
+              <div class="how__demo" data-demo="browser">
+                <div class="demo-browser">
+                  <div class="demo-device demo-device--sender">
+                    <div class="demo-device__chrome">
+                      <span class="demo-device__dot" style="background:#ff5f57"></span>
+                      <span class="demo-device__dot" style="background:#febc2e"></span>
+                      <span class="demo-device__dot" style="background:#28c840"></span>
+                    </div>
+                    <div class="demo-device__body">
+                      <div class="demo-lan__title">DropLink</div>
+                      <div class="demo-net__dropzone">
+                        <div class="demo-net__dragfile" data-anim="file-drag">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="10" height="10"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
+                          <span data-i18n="HIW_BROWSER_FILE_NAME"></span>
+                        </div>
+                        <div class="demo-net__dropzone-text" data-i18n="HIW_BROWSER_DROP"></div>
+                      </div>
+                      <div class="demo-net__code-label" data-anim="code-label" data-i18n="HIW_BROWSER_CODE_LABEL"></div>
+                      <div class="demo-browser__link" data-anim="code-show">
+                        <span class="demo-browser__link-text" data-i18n="HIW_BROWSER_LINK"></span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="demo-browser-window">
+                    <div class="demo-browser-window__chrome">
+                      <span class="demo-device__dot" style="background:#ff5f57"></span>
+                      <span class="demo-device__dot" style="background:#febc2e"></span>
+                      <span class="demo-device__dot" style="background:#28c840"></span>
+                      <div class="demo-browser-window__addressbar">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="10" height="10"><path d="M12 22C6.477 22 2 17.523 2 12s4.477-10 10-10 10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 100-16 8 8 0 000 16z"/></svg>
+                        <span class="demo-browser-window__url" data-anim="url-type"></span>
+                        <span class="demo-browser-window__caret" data-anim="url-caret">|</span>
+                      </div>
+                    </div>
+                    <div class="demo-browser-window__body">
+                      <div class="demo-browser-window__content" data-anim="web-ui-show">
+                        <div class="demo-browser-window__title">DropLink</div>
+                        <div class="demo-browser-window__file">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
+                          <div>
+                            <div class="demo-browser-window__fname" data-i18n="HIW_BROWSER_FILE_NAME"></div>
+                            <div class="demo-browser-window__fsize" data-i18n="HIW_BROWSER_FILE_SIZE"></div>
+                          </div>
+                          <button type="button" class="demo-browser-window__dl" data-anim="browser-dl" aria-label="Download file" tabindex="-1">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="11" height="11"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                          </button>
+                        </div>
+                        <div class="demo-browser-window__progress" data-anim="browser-progress">
+                          <div class="demo-lan__progress-bar">
+                            <div class="demo-lan__progress-fill" data-anim="progress-fill"></div>
+                          </div>
+                          <div class="demo-browser-window__speed" data-i18n="HIW_BROWSER_SPEED"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

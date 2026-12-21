@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    DropLink — sourceLanguage: it
+    Le altre lingue (en, es, fr, de, el, ru, ar, zh-Hans) vivono in
+    res/values-<lang>/strings.xml e seguono Play Store auto-locale switch.
+-->
+<resources>
+    <!-- App identity -->
+    <string name="app_name">DropLink</string>
+
+    <!-- Common buttons -->
+    <string name="button_back">Retour</string>
+    <string name="button_cancel">Annuler</string>
+    <string name="button_confirm">Confirmer</string>
+    <string name="button_close">Fermer</string>
+    <string name="button_done">Terminé</string>
+    <string name="button_retry">Réessayer</string>
+    <string name="button_continue">Continuer</string>
+    <string name="button_settings">Paramètres</string>
+    <string name="button_copy">COPIER</string>
+    <string name="button_copied">COPIÉ</string>
+    <string name="button_show_password">Afficher</string>
+    <string name="button_hide_password">Masquer</string>
+    <string name="button_dont_show_again">Ne plus afficher</string>
+
+    <!-- Common labels -->
+    <string name="label_or">OU</string>
+    <string name="label_default_peer_name">Appareil</string>
+    <string name="error_unknown">Erreur inconnue</string>
+
+    <!-- Notifications -->
+    <string name="notification_request_title_template">%1$s veut t\'envoyer des fichiers</string>
+    <string name="notification_action_accept">Accepter</string>
+    <string name="notification_action_reject">Refuser</string>
+    <string name="notification_progress_upload">Envoi en cours</string>
+    <string name="notification_progress_download">Réception en cours</string>
+    <string name="notification_progress_generic">Transfert en cours</string>
+    <string name="notification_completed_upload">Envoi terminé</string>
+    <string name="notification_completed_download">Réception terminée</string>
+    <string name="notification_failed_title">Échec du transfert</string>
+    <string name="notification_channel_request_title">Demandes de transfert</string>
+    <string name="notification_channel_request_desc">Notification avec boutons Accepter/Refuser quand un pair t\'envoie des fichiers.</string>
+    <string name="notification_channel_progress_title">Transferts en cours</string>
+    <string name="notification_channel_progress_desc">État en direct des envois/réceptions et des fins de transfert.</string>
+
+    <!-- Splash / Boot -->
+    <!-- (nessuna stringa visibile durante lo splash oltre a app_name) -->
+
+    <!-- Home -->
+    <string name="home_hero_title">Partage tout ce que tu veux</string>
+    <string name="home_hero_subtitle">Fichiers, photos, vidéos ou un dossier entier — même hors ligne.</string>
+    <string name="home_section_nearby_peers">DROPLINK À PROXIMITÉ · %1$d</string>
+    <string name="home_button_scan">SCAN</string>
+    <string name="home_button_scanning">SCAN EN COURS…</string>
+    <string name="home_empty_no_peers">Aucun appareil. Ouvre DropLink sur l\'autre appareil connecté au même WiFi.</string>
+    <string name="home_empty_ap_isolation">Ce réseau bloque la communication entre appareils — utilise le partage à distance.</string>
+    <string name="home_button_receive">Recevoir des fichiers</string>
+    <string name="home_button_send">Envoyer</string>
+    <string name="home_button_sent">Envoyé</string>
+    <string name="home_sheet_send_to">Envoyer à %1$s</string>
+    <string name="home_sheet_send_instructions">Choisis ce que tu veux envoyer — le fichier est chiffré de bout en bout et la demande arrive au destinataire.</string>
+    <string name="home_source_file">Fichier</string>
+    <string name="home_source_photo">Photo</string>
+    <string name="home_source_camera">Prendre</string>
+
+    <!-- Share -->
+    <string name="share_title">Partager</string>
+    <string name="share_banner_password_required">Mot de passe obligatoire — définis un mot de passe dans les paramètres pour envoyer des fichiers via lien ou code.</string>
+    <string name="share_banner_ap_isolation">Ce réseau bloque la communication entre appareils.</string>
+    <string name="share_banner_ap_isolation_remote">Ce réseau bloque la communication entre appareils — touche pour utiliser le partage à distance.</string>
+    <string name="share_placeholder_select_file">Sélectionne un fichier</string>
+    <string name="share_section_local">RÉSEAU LOCAL</string>
+    <string name="share_hint_local_qr">Sur le même WiFi · télécharge via QR ou lien</string>
+    <string name="share_button_share">Partager</string>
+    <string name="share_section_remote">À DISTANCE</string>
+    <string name="share_status_connected">CONNECTÉ</string>
+    <string name="share_status_offline">HORS LIGNE</string>
+    <string name="share_hint_remote_code">Code ou lien — fonctionne depuis n\'importe quel réseau</string>
+
+    <!-- Share intent (schermata-ponte dallo share sheet di sistema) -->
+    <string name="share_intent_title">Envoyer avec DropLink</string>
+    <string name="share_intent_items_ready">%1$d éléments prêts</string>
+    <string name="share_intent_subtitle">Choisis un appareil ou partage via lien</string>
+    <string name="share_intent_share_directly">Partager directement</string>
+    <string name="share_intent_share_directly_hint">QR, lien LAN et code distant</string>
+
+    <!-- Receive -->
+    <string name="receive_title">Recevoir</string>
+    <string name="receive_banner_password_required">Mot de passe obligatoire — définis un mot de passe dans les paramètres pour recevoir des fichiers via QR sur le réseau local.</string>
+    <string name="receive_section_insert_code">SAISIS LE CODE</string>
+    <string name="receive_hint_code_format">6 CARACTÈRES · A-Z 0-9</string>
+    <string name="receive_section_your_qr">TON QR · RECEVOIR</string>
+    <string name="receive_hint_show_qr_to_sender">Montre ce QR à l\'expéditeur pour recevoir sur le réseau local.</string>
+    <string name="receive_section_password">MOT DE PASSE REQUIS</string>
+    <string name="receive_password_hint">Ce partage est protégé par mot de passe.</string>
+    <string name="receive_error_invalid_code">Code non valide</string>
+    <string name="receive_error_not_found">Code non valide ou expiré</string>
+    <string name="receive_error_gone">Partage annulé par l\'expéditeur</string>
+    <string name="receive_error_wrong_password">Mot de passe incorrect</string>
+    <string name="receive_error_network">Impossible de contacter le relay</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Paramètres</string>
+    <string name="settings_section_device">CET APPAREIL</string>
+    <string name="settings_label_device_name">NOM</string>
+    <string name="settings_section_security">SÉCURITÉ</string>
+    <string name="settings_password_default">Mot de passe par défaut</string>
+    <string name="settings_password_active">Actif · touche pour modifier</string>
+    <string name="settings_password_missing">Mot de passe manquant</string>
+    <string name="settings_password_inactive">Inactif</string>
+    <string name="settings_discoverable">Visible sur le réseau</string>
+    <string name="settings_discoverable_on">Les autres appareils peuvent te trouver</string>
+    <string name="settings_discoverable_off">Annonce mDNS désactivée</string>
+    <string name="settings_section_info">INFOS &amp; DIAGNOSTIC</string>
+    <string name="settings_send_feedback">Envoyer un avis</string>
+    <string name="settings_report_bug">Signaler un bug</string>
+    <string name="settings_privacy_policy">Politique de confidentialité</string>
+    <string name="settings_support_email">info@droplnk.app</string>
+    <string name="settings_privacy_url">droplnk.app/privacy</string>
+
+    <!-- Sheets -->
+    <string name="sheet_password_title">Mot de passe par défaut</string>
+    <string name="sheet_password_desc">Il sera demandé pour recevoir des fichiers et pour les envois via lien.</string>
+    <string name="sheet_password_field_label">Mot de passe</string>
+    <string name="sheet_device_name_title">Nom de l\'appareil</string>
+    <string name="sheet_device_name_desc">C\'est ainsi que les autres te voient sur le réseau local.</string>
+    <string name="sheet_device_name_field_label">Nom visible</string>
+    <string name="sheet_dont_ask_again">Ne plus demander au démarrage</string>
+
+    <!-- ProtectCard -->
+    <string name="protect_card_title">Protéger par mot de passe</string>
+    <string name="protect_card_status_active">AES-256-GCM · demandé au destinataire</string>
+    <string name="protect_card_status_optional">Optionnel · niveau supplémentaire</string>
+
+    <!-- Transfer Progress -->
+    <string name="transfer_title_send">Envoi</string>
+    <string name="transfer_title_receive">Réception</string>
+    <string name="transfer_status_sending">ENVOI EN COURS</string>
+    <string name="transfer_status_receiving">RÉCEPTION EN COURS</string>
+    <string name="transfer_peer_role_receives">REÇOIT</string>
+    <string name="transfer_peer_role_sends">ENVOIE</string>
+    <string name="transfer_network_lan">Réseau local</string>
+    <string name="transfer_network_p2p">P2P direct</string>
+    <string name="transfer_network_relay">Relay</string>
+    <string name="transfer_stat_speed">VITESSE</string>
+    <string name="transfer_stat_remaining">RESTANT</string>
+    <string name="transfer_stat_time">TEMPS</string>
+    <string name="transfer_stat_file">FICHIER</string>
+    <string name="transfer_file_count">FICHIER %1$d/%2$d</string>
+    <string name="transfer_button_cancel">Annuler le transfert</string>
+    <string name="transfer_failed">Échec du transfert</string>
+
+    <!-- Transfer Completed -->
+    <string name="completed_title">Terminé</string>
+    <string name="completed_message">Transfert terminé</string>
+    <string name="completed_default_file_name">Fichier reçu</string>
+    <string name="completed_button_open">Ouvrir</string>
+    <string name="completed_chooser_open_with">Ouvrir avec</string>
+    <string name="completed_peer_status_delivered">Livré</string>
+    <string name="completed_error_file_not_found">Fichier introuvable</string>
+    <string name="completed_error_unable_to_open">Impossible d\'ouvrir le fichier</string>
+    <string name="completed_error_no_app">Aucune application disponible</string>
+
+    <!-- Waiting -->
+    <string name="waiting_status_preparing">Préparation du fichier…</string>
+    <string name="waiting_status_waiting_accept">En attente d\'acceptation…</string>
+    <string name="waiting_hint_encrypting">Chiffrement et enregistrement du fichier…</string>
+    <string name="waiting_hint_waiting_response">En attente de la réponse du destinataire…</string>
+
+    <!-- No Network -->
+    <string name="no_network_title">Aucun réseau</string>
+    <string name="no_network_message">Connecte-toi à un réseau WiFi pour découvrir et recevoir des fichiers.</string>
+
+    <!-- Codici d'errore del core -->
+    <string name="error_cancelled_by_sender">L\'expéditeur a annulé le transfert.</string>
+    <string name="error_cancelled_by_receiver">Le destinataire a annulé le transfert.</string>
+    <string name="error_cancelled_by_user">Vous avez annulé le transfert.</string>
+    <string name="error_connection_lost">Connexion perdue avec l\'autre appareil.</string>
+    <string name="error_disk_full">L\'espace de stockage est épuisé.</string>
+    <string name="error_write_failed">Impossible d\'enregistrer le fichier.</string>
+    <string name="error_file_unavailable">Le fichier n\'est plus disponible.</string>
+    <string name="error_peer_unreachable">L\'autre appareil est injoignable.</string>
+    <string name="error_incomplete">Le fichier est arrivé incomplet.</string>
+    <string name="error_no_files">Aucun fichier à partager.</string>
+    <string name="error_password_required">Mot de passe requis : définissez un mot de passe pour partager ou recevoir sur le réseau local.</string>
+    <string name="error_closed_by_local_transfer">Lien distant fermé après le transfert local.</string>
+    <string name="error_relay_unreachable">Serveur injoignable. Si vous utilisez un bloqueur de publicités ou un VPN, essayez de le désactiver.</string>
+    <string name="error_network">Erreur réseau. Vérifiez la connexion.</string>
+    <string name="error_network_error">Erreur réseau. Vérifiez la connexion.</string>
+    <string name="error_too_many_files">Trop de fichiers pour un lien : maximum 500.</string>
+    <string name="error_relay_busy">Le serveur est complet. Réessayez dans un instant.</string>
+    <string name="error_rate_limited">Trop de requêtes. Réessayez dans un instant.</string>
+    <string name="error_sender_mismatch">Le lien ne correspond pas à l\'expéditeur. Demandez un nouveau lien.</string>
+    <string name="error_unsupported_version">Cette version n\'est plus prise en charge. Mettez à jour DropLink.</string>
+    <string name="error_password_not_applied">Mot de passe non appliqué : lien fermé par sécurité.</string>
+    <string name="error_connection">Erreur de connexion. Réessayez.</string>
+    <string name="error_invalid_code">Code non valide.</string>
+    <string name="error_not_found">Code introuvable.</string>
+    <string name="error_gone">Le lien n\'est plus actif.</string>
+    <string name="error_wrong_password">Mot de passe incorrect.</string>
+    <string name="error_relay_unconfigured">Serveur non configuré.</string>
+    <string name="error_invalid_response">Réponse non valide du serveur.</string>
+    <string name="error_busy">L\'appareil est occupé. Réessayez dans un instant.</string>
+    <string name="error_unreachable">Appareil injoignable.</string>
+    <string name="error_not_connected">Le destinataire a accepté mais n\'a pas pu se connecter.</string>
+    <string name="error_not_running">DropLink n\'est pas lancé.</string>
+    <string name="error_rejected">Le destinataire a refusé le transfert.</string>
+    <string name="error_request_expired">La demande a expiré.</string>
+    <string name="error_file_not_found">Fichier introuvable.</string>
+    <string name="error_invalid_setting">Paramètre non valide.</string>
+    <string name="error_compression_failed">Impossible de préparer l\'archive.</string>
+    <string name="error_receiving_disabled">La réception est désactivée sur cet appareil.</string>
+    <string name="error_too_large">Fichier trop volumineux.</string>
+    <string name="error_error">Une erreur s\'est produite. Réessayez.</string>
+</resources>

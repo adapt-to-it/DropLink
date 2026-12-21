@@ -1,0 +1,277 @@
+/* Gerarchia del testo come DLColor e DLFont di iOS: tre livelli di bianco e due famiglie
+   (SF Pro per i testi, SF Mono per sezioni, valori tecnici e versione). */
+body.main {
+  --st-text: #fff;
+  --st-dim: rgba(255, 255, 255, 0.56);
+  --st-muted: rgba(255, 255, 255, 0.34);
+  --st-sans: -apple-system, system-ui, sans-serif;
+  --st-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  --st-danger: #ff8080;
+}
+
+/* Finestra Impostazioni: schede in alto, pagina scorrevole. Ogni regola sta sotto body.main (main.css). */
+
+body.main {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Barra alta: 38 px di titolo trasparente, poi le schede con filetto in basso come la barra nativa. */
+body.main .st-bar {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  padding-top: 38px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.12);
+}
+
+body.main .st-tabs {
+  display: flex;
+}
+
+/* Icona 20 px sopra etichetta 11 px; attiva in accent con filetto di 2 px. */
+body.main .st-tab {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 64px;
+  padding: 0 0 2px;
+  margin: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--st-dim);
+  font-family: var(--st-sans);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+body.main .st-tab.on {
+  color: #59d1fa;
+  border-bottom-color: #59d1fa;
+}
+
+body.main .st-tab .st-ico,
+body.main .st-tab-ico {
+  width: 20px;
+  height: 20px;
+  color: inherit;
+}
+
+/* Pagina: padding 16/20, schede di 14 px di distanza. */
+body.main .st-page {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Card come le sezioni iOS: padding 16, righe e filetti distanziati di 14. */
+body.main .st-card {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+}
+
+/* Intestazione: icona 14 px e maiuscoletto mono grigio. */
+body.main .st-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--st-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--st-dim);
+}
+
+body.main .st-head .st-ico {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2;
+}
+
+body.main .st-div {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Icone di riga: 18 px in accent. */
+body.main .st-ico {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: #59d1fa;
+}
+
+body.main .st-chev {
+  width: 16px;
+  height: 16px;
+  color: var(--st-dim);
+}
+
+body.main .st-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+}
+
+body.main .st-link {
+  cursor: pointer;
+}
+
+body.main .st-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+
+body.main .st-title {
+  font-family: var(--st-sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--st-text);
+}
+
+body.main .st-sub {
+  font-family: var(--st-sans);
+  font-size: 11.5px;
+  color: var(--st-dim);
+  font-weight: 400;
+}
+
+body.main .st-mono {
+  font-family: var(--st-mono);
+  font-size: 10.5px;
+  color: var(--st-dim);
+}
+
+/* Valore di sola lettura: mono 13 px, selezionabile. */
+body.main .st-val {
+  flex: none;
+  max-width: 60%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--st-mono);
+  font-size: 12px;
+  color: var(--st-dim);
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* Campi: capsula con bordo grigio, accent a fuoco, rosso se non valido. */
+body.main .st-input {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 7px 12px;
+  border: 1px solid rgba(142, 142, 142, 0.3);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  outline: none;
+  font-family: var(--st-sans);
+  font-size: 15px;
+  color: var(--st-text);
+  user-select: text;
+  -webkit-user-select: text;
+  font-weight: 600;
+}
+
+body.main .st-input:focus {
+  border-color: #59d1fa;
+}
+
+body.main .st-input.st-invalid {
+  border-color: var(--st-danger);
+}
+
+body.main .st-name {
+  width: 100%;
+}
+
+body.main .st-port,
+body.main .st-port-in {
+  flex: none;
+  width: 96px;
+  font-family: var(--st-mono);
+  font-size: 13px;
+  font-weight: 400;
+  text-align: right;
+  -webkit-appearance: none;
+}
+
+/* Niente frecce del campo numerico: la porta si scrive. */
+body.main .st-port-in::-webkit-inner-spin-button,
+body.main .st-port-in::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+body.main .st-saved {
+  flex: none;
+  font-family: var(--st-sans);
+  font-size: 11px;
+  color: var(--st-dim);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+body.main .st-saved.on {
+  opacity: 1;
+}
+
+body.main .st-err,
+body.main .st-port-err {
+  margin-top: -8px;
+  font-family: var(--st-sans);
+  font-size: 11px;
+  color: var(--st-danger);
+}
+
+/* Piè di pagina: nome e versione centrati. */
+body.main .st-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 0 8px;
+}
+
+body.main .st-foot-name {
+  font-family: var(--st-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--st-dim);
+}
+
+body.main .st-foot-ver {
+  font-family: var(--st-mono);
+  font-size: 10px;
+  color: var(--st-muted);
+}

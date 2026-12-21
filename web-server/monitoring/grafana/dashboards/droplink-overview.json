@@ -1,0 +1,456 @@
+{
+  "annotations": { "list": [] },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "links": [],
+  "panels": [
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 0 },
+      "id": 100,
+      "title": "Server Overview",
+      "type": "row"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "fieldConfig": {
+        "defaults": { "unit": "s", "thresholds": { "steps": [{ "color": "green", "value": null }] } }
+      },
+      "gridPos": { "h": 4, "w": 4, "x": 0, "y": 1 },
+      "id": 1,
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "title": "Uptime",
+      "type": "stat",
+      "targets": [{ "expr": "droplink_server_uptime_seconds", "legendFormat": "" }]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "fieldConfig": { "defaults": { "thresholds": { "steps": [{ "color": "green", "value": null }, { "color": "yellow", "value": 50 }, { "color": "red", "value": 100 }] } } },
+      "gridPos": { "h": 4, "w": 4, "x": 4, "y": 1 },
+      "id": 2,
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "title": "Active Sessions",
+      "type": "stat",
+      "targets": [{ "expr": "droplink_sessions_active", "legendFormat": "" }]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "fieldConfig": { "defaults": { "thresholds": { "steps": [{ "color": "blue", "value": null }] } } },
+      "gridPos": { "h": 4, "w": 4, "x": 8, "y": 1 },
+      "id": 3,
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "title": "WS Connections Active",
+      "type": "stat",
+      "targets": [{ "expr": "droplink_ws_connections_active", "legendFormat": "" }]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "fieldConfig": { "defaults": { "thresholds": { "steps": [{ "color": "purple", "value": null }] } } },
+      "gridPos": { "h": 4, "w": 4, "x": 12, "y": 1 },
+      "id": 4,
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "title": "Downloads Active",
+      "type": "stat",
+      "targets": [{ "expr": "droplink_downloads_active", "legendFormat": "" }]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "fieldConfig": { "defaults": { "thresholds": { "steps": [{ "color": "orange", "value": null }] } } },
+      "gridPos": { "h": 4, "w": 4, "x": 16, "y": 1 },
+      "id": 5,
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "title": "Auth Tokens Active",
+      "type": "stat",
+      "targets": [{ "expr": "droplink_auth_tokens_active", "legendFormat": "" }]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "fieldConfig": { "defaults": { "thresholds": { "steps": [{ "color": "green", "value": null }] } } },
+      "gridPos": { "h": 4, "w": 4, "x": 20, "y": 1 },
+      "id": 6,
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "title": "Password Protected Sessions",
+      "type": "stat",
+      "targets": [{ "expr": "droplink_sessions_password_protected_active", "legendFormat": "" }]
+    },
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 5 },
+      "id": 200,
+      "title": "WebSocket Signaling",
+      "type": "row"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 6 },
+      "id": 10,
+      "title": "WS Connection Rate",
+      "type": "timeseries",
+      "targets": [
+        { "expr": "rate(droplink_ws_connections_total[5m])", "legendFormat": "{{result}}" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "reqps", "custom": { "fillOpacity": 10 } } }
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "gridPos": { "h": 8, "w": 8, "x": 8, "y": 6 },
+      "id": 11,
+      "title": "WS Messages Rate",
+      "type": "timeseries",
+      "targets": [
+        { "expr": "rate(droplink_ws_messages_total[5m])", "legendFormat": "{{type}}" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "reqps", "custom": { "fillOpacity": 10 } } }
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 6 },
+      "id": 12,
+      "title": "WS Auth Duration",
+      "type": "heatmap",
+      "targets": [
+        { "expr": "rate(droplink_ws_auth_duration_seconds_bucket[5m])", "legendFormat": "{{le}}", "format": "heatmap" }
+      ]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 14 },
+      "id": 13,
+      "title": "Register Outcomes",
+      "type": "timeseries",
+      "targets": [
+        { "expr": "rate(droplink_ws_register_total[5m])", "legendFormat": "{{result}}" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "reqps", "custom": { "fillOpacity": 10 } } }
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "gridPos": { "h": 8, "w": 8, "x": 8, "y": 14 },
+      "id": 14,
+      "title": "Resolve Outcomes",
+      "type": "timeseries",
+      "targets": [
+        { "expr": "rate(droplink_ws_resolve_total[5m])", "legendFormat": "{{result}}" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "reqps", "custom": { "fillOpacity": 10 } } }
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 14 },
+      "id": 15,
+      "title": "Session Files & Size Distribution",
+      "type": "timeseries",
+      "targets": [
+        { "expr": "rate(droplink_session_files_count_bucket[5m])", "legendFormat": "files le={{le}}", "format": "heatmap" },
+        { "expr": "histogram_quantile(0.5, rate(droplink_session_total_size_bytes_bucket[5m]))", "legendFormat": "p50 size" },
+        { "expr": "histogram_quantile(0.95, rate(droplink_session_total_size_bytes_bucket[5m]))", "legendFormat": "p95 size" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "bytes" } }
+    },
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 22 },
+      "id": 300,
+      "title": "Downloads",
+      "type": "row"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 23 },
+      "id": 20,
+      "title": "Download Rate by Transport",
+      "type": "timeseries",
+      "targets": [
+        { "expr": "rate(droplink_downloads_total{result=\"success\"}[5m])", "legendFormat": "{{transport}}" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "reqps", "custom": { "fillOpacity": 20, "stacking": { "mode": "normal" } } } }
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "gridPos": { "h": 8, "w": 8, "x": 8, "y": 23 },
+      "id": 21,
+      "title": "Bandwidth (Bytes Proxied)",
+      "type": "timeseries",
+      "targets": [
+        { "expr": "rate(droplink_download_bytes_total[5m])", "legendFormat": "{{transport}}" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "Bps", "custom": { "fillOpacity": 20, "stacking": { "mode": "normal" } } } }
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 23 },
+      "id": 22,
+      "title": "Download Duration Heatmap",
+      "type": "heatmap",
+      "targets": [
+        { "expr": "rate(droplink_download_duration_seconds_bucket{result=\"success\"}[5m])", "legendFormat": "{{le}}", "format": "heatmap" }
+      ]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 31 },
+      "id": 23,
+      "title": "Download Throughput (p50, p95, p99)",
+      "type": "timeseries",
+      "targets": [
+        { "expr": "histogram_quantile(0.5, rate(droplink_download_throughput_bytes_per_second_bucket[5m]))", "legendFormat": "p50" },
+        { "expr": "histogram_quantile(0.95, rate(droplink_download_throughput_bytes_per_second_bucket[5m]))", "legendFormat": "p95" },
+        { "expr": "histogram_quantile(0.99, rate(droplink_download_throughput_bytes_per_second_bucket[5m]))", "legendFormat": "p99" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "Bps" } }
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "gridPos": { "h": 8, "w": 8, "x": 8, "y": 31 },
+      "id": 24,
+      "title": "Connection Latency (p50, p95)",
+      "type": "timeseries",
+      "targets": [
+        { "expr": "histogram_quantile(0.5, rate(droplink_download_connection_duration_seconds_bucket[5m]))", "legendFormat": "p50" },
+        { "expr": "histogram_quantile(0.95, rate(droplink_download_connection_duration_seconds_bucket[5m]))", "legendFormat": "p95" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "s" } }
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 31 },
+      "id": 25,
+      "title": "Transport Split (P2P vs Relay)",
+      "type": "piechart",
+      "targets": [
+        { "expr": "sum(increase(droplink_downloads_total{result=\"success\"}[1h])) by (transport)", "legendFormat": "{{transport}}" }
+      ]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 39 },
+      "id": 26,
+      "title": "File Size Distribution",
+      "type": "heatmap",
+      "targets": [
+        { "expr": "rate(droplink_download_file_size_bytes_bucket[5m])", "legendFormat": "{{le}}", "format": "heatmap" }
+      ]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 39 },
+      "id": 27,
+      "title": "FSM Setup Duration (p50, p95)",
+      "type": "timeseries",
+      "targets": [
+        { "expr": "histogram_quantile(0.5, rate(droplink_download_fsm_setup_duration_seconds_bucket[5m]))", "legendFormat": "p50" },
+        { "expr": "histogram_quantile(0.95, rate(droplink_download_fsm_setup_duration_seconds_bucket[5m]))", "legendFormat": "p95" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "s" } }
+    },
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 47 },
+      "id": 400,
+      "title": "HTTP Gateway",
+      "type": "row"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 48 },
+      "id": 30,
+      "title": "Landing Page Requests",
+      "type": "timeseries",
+      "targets": [
+        { "expr": "rate(droplink_landing_requests_total[5m])", "legendFormat": "{{result}} ({{lang}})" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "reqps", "custom": { "fillOpacity": 10 } } }
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 48 },
+      "id": 31,
+      "title": "Password Auth Rate",
+      "type": "timeseries",
+      "targets": [
+        { "expr": "rate(droplink_share_auth_total[5m])", "legendFormat": "share_auth: {{result}}" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "reqps", "custom": { "fillOpacity": 10 } } }
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 56 },
+      "id": 33,
+      "title": "HTTP Status Codes",
+      "type": "timeseries",
+      "targets": [
+        { "expr": "sum(rate(axum_http_requests_total[5m])) by (status)", "legendFormat": "{{status}}" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "reqps", "custom": { "fillOpacity": 10, "stacking": { "mode": "normal" } } } }
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 56 },
+      "id": 34,
+      "title": "HTTP Latency per Endpoint (p95)",
+      "type": "timeseries",
+      "targets": [
+        { "expr": "histogram_quantile(0.95, sum(rate(axum_http_requests_duration_seconds_bucket[5m])) by (endpoint, le))", "legendFormat": "{{endpoint}}" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "s" } }
+    },
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 64 },
+      "id": 500,
+      "title": "Errors & Security",
+      "type": "row"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 65 },
+      "id": 40,
+      "title": "Auth Failures",
+      "type": "timeseries",
+      "targets": [
+        { "expr": "rate(droplink_ws_connections_total{result=~\"auth_failed.*|auth_timeout\"}[5m])", "legendFormat": "WS: {{result}}" },
+        { "expr": "rate(droplink_share_auth_total{result=\"incorrect_password\"}[5m])", "legendFormat": "Share Auth: incorrect" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "reqps", "custom": { "fillOpacity": 10 } } }
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "gridPos": { "h": 8, "w": 8, "x": 8, "y": 65 },
+      "id": 41,
+      "title": "Download Failures",
+      "type": "timeseries",
+      "targets": [
+        { "expr": "rate(droplink_download_sender_connect_failures_total[5m])", "legendFormat": "Sender connect failures" },
+        { "expr": "rate(droplink_download_receiver_disconnects_total[5m])", "legendFormat": "Receiver disconnects" },
+        { "expr": "rate(droplink_downloads_total{result=~\"transfer_error|sender_unreachable\"}[5m])", "legendFormat": "{{result}}" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "reqps", "custom": { "fillOpacity": 10 } } }
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 65 },
+      "id": 42,
+      "title": "Security — Brute Force",
+      "type": "timeseries",
+      "targets": [
+        { "expr": "sum(rate(droplink_password_brute_force_attempts[5m])) by (share_id_prefix)", "legendFormat": "Brute force: {{share_id_prefix}}" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "reqps", "custom": { "fillOpacity": 10 } } }
+    },
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 73 },
+      "id": 600,
+      "title": "System",
+      "type": "row"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 74 },
+      "id": 50,
+      "title": "CPU Usage",
+      "type": "timeseries",
+      "targets": [
+        { "expr": "rate(process_cpu_seconds_total[5m])", "legendFormat": "CPU" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "percentunit" } }
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "gridPos": { "h": 8, "w": 8, "x": 8, "y": 74 },
+      "id": 51,
+      "title": "Memory",
+      "type": "timeseries",
+      "targets": [
+        { "expr": "process_resident_memory_bytes", "legendFormat": "RSS" },
+        { "expr": "process_virtual_memory_bytes", "legendFormat": "Virtual" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "bytes" } }
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 74 },
+      "id": 52,
+      "title": "Open FDs & Threads",
+      "type": "timeseries",
+      "targets": [
+        { "expr": "process_open_fds", "legendFormat": "Open FDs" },
+        { "expr": "process_threads", "legendFormat": "Threads" }
+      ]
+    },
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 82 },
+      "id": 700,
+      "title": "Multi-Region Planning",
+      "type": "row"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 83 },
+      "id": 60,
+      "title": "Bandwidth Cost (Relay Bytes/h)",
+      "type": "timeseries",
+      "targets": [
+        { "expr": "increase(droplink_download_bytes_total{transport=\"relay\"}[1h])", "legendFormat": "Relay bytes/h" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "bytes" } }
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "gridPos": { "h": 8, "w": 8, "x": 8, "y": 83 },
+      "id": 61,
+      "title": "Session Concurrency Trend",
+      "type": "timeseries",
+      "targets": [
+        { "expr": "droplink_sessions_active", "legendFormat": "Active sessions" },
+        { "expr": "droplink_ws_connections_active", "legendFormat": "WS connections" }
+      ]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 83 },
+      "id": 62,
+      "title": "P2P vs Relay Ratio Trend",
+      "type": "timeseries",
+      "targets": [
+        { "expr": "sum(rate(droplink_downloads_total{result=\"success\",transport=\"p2p\"}[1h])) / sum(rate(droplink_downloads_total{result=\"success\"}[1h]))", "legendFormat": "P2P ratio" },
+        { "expr": "sum(rate(droplink_downloads_total{result=\"success\",transport=\"relay\"}[1h])) / sum(rate(droplink_downloads_total{result=\"success\"}[1h]))", "legendFormat": "Relay ratio" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "percentunit", "max": 1, "min": 0 } }
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 91 },
+      "id": 63,
+      "title": "Failure Rate Trend",
+      "type": "timeseries",
+      "targets": [
+        { "expr": "sum(rate(droplink_downloads_total{result!=\"success\"}[1h])) / sum(rate(droplink_downloads_total[1h]))", "legendFormat": "Download failure rate" },
+        { "expr": "sum(rate(droplink_ws_connections_total{result!=\"success\"}[1h])) / sum(rate(droplink_ws_connections_total[1h]))", "legendFormat": "WS auth failure rate" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "percentunit", "max": 1, "min": 0 } }
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 91 },
+      "id": 64,
+      "title": "Peak Hour Heatmap (Downloads)",
+      "type": "heatmap",
+      "targets": [
+        { "expr": "increase(droplink_downloads_total{result=\"success\"}[1h])", "legendFormat": "downloads" }
+      ]
+    }
+  ],
+  "refresh": "30s",
+  "schemaVersion": 39,
+  "tags": ["droplink"],
+  "templating": { "list": [] },
+  "time": { "from": "now-6h", "to": "now" },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "DropLink Overview",
+  "uid": "droplink-overview",
+  "version": 1
+}

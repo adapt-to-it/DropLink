@@ -1,0 +1,203 @@
+# Release: parte solo da un tag e compila tutte le piattaforme.
+# vX.Y.Z-qualcosa (per esempio v3.0.0-rc1): canali di test di tutti gli store e pre-release GitHub per Linux.
+# vX.Y.Z: Windows sul canale pubblico e release Linux normale; Apple e Android restano da pubblicare dalle console.
+# La cache Rust e Gradle viene dalla build completa su main (workflow Build, stesse shared-key):
+# se il commit del tag è stato appena compilato su main la release la riusa, altrimenti compila da zero.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency: release
+
+env:
+  VERSION: ${{ github.ref_name }}
+  # Un tag con il trattino (v3.0.0-rc1) va sui canali di test.
+  PUBLIC: ${{ !contains(github.ref_name, '-') }}
+
+jobs:
+  apple:
+    # Firma: certificati dal secret APPLE_CERTS_P12, profili e upload con la chiave API di App Store Connect.
+    runs-on: macos-26
+    # Secret di firma solo nell'environment release, che chiede l'approvazione del proprietario.
+    environment: release
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { platform: iOS, script: scripts/build-ios.sh, workspace: core }
+          - { platform: macOS, script: desktop/build-mac.sh, workspace: desktop/src-tauri }
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # La versione del core conta i commit.
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 11
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: ${{ matrix.workspace }}
+          shared-key: apple-${{ matrix.platform }}
+          save-if: false
+      - run: rustup target add aarch64-apple-ios aarch64-apple-darwin x86_64-apple-darwin
+      - name: Portachiavi temporaneo e chiave API
+        env:
+          P12: ${{ secrets.APPLE_CERTS_P12 }}
+          P12_PASSWORD: ${{ secrets.APPLE_CERTS_PASSWORD }}
+          ASC_KEY: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          KC="$RUNNER_TEMP/build.keychain-db"
+          security create-keychain -p "" "$KC"
+          security set-keychain-settings -lut 21600 "$KC"
+          security unlock-keychain -p "" "$KC"
+          echo "$P12" | base64 --decode > "$RUNNER_TEMP/certs.p12"
+          security import "$RUNNER_TEMP/certs.p12" -k "$KC" -P "$P12_PASSWORD" -T /usr/bin/codesign -T /usr/bin/productbuild
+          security set-key-partition-list -S apple-tool:,apple: -k "" "$KC" > /dev/null
+          security list-keychains -d user -s "$KC"
+          echo "$ASC_KEY" > "$RUNNER_TEMP/asc.p8"
+          echo "ASC_AUTH=-allowProvisioningUpdates -authenticationKeyPath $RUNNER_TEMP/asc.p8 -authenticationKeyID ${{ vars.ASC_KEY_ID }} -authenticationKeyIssuerID ${{ vars.ASC_ISSUER_ID }}" >> "$GITHUB_ENV"
+      # Gli store accettano solo versioni numeriche: v3.0.2-rc1 diventa 3.0.2.
+      - run: |
+          V="${VERSION#v}"
+          echo "NUMERIC=${V%%-*}" >> "$GITHUB_ENV"
+      - if: matrix.platform == 'macOS'
+        run: VERSION="$NUMERIC" ./${{ matrix.script }} "$RUNNER_TEMP/app.xcarchive"
+        env:
+          APPLE_SIGNING_IDENTITY: Apple Distribution
+      - if: matrix.platform == 'iOS'
+        run: ./${{ matrix.script }}
+      - if: matrix.platform == 'iOS'
+        run: >
+          xcodebuild archive
+          -project ios/DropLinkiOS.xcodeproj
+          -scheme DropLinkiOS
+          -configuration Release
+          -destination generic/platform=iOS
+          -archivePath "$RUNNER_TEMP/app.xcarchive"
+          $ASC_AUTH
+          MARKETING_VERSION="$NUMERIC"
+      - run: >
+          xcodebuild -exportArchive
+          -archivePath "$RUNNER_TEMP/app.xcarchive"
+          -exportPath "$RUNNER_TEMP/export"
+          -exportOptionsPlist ios/ExportOptions.plist
+          $ASC_AUTH
+
+  windows:
+    runs-on: windows-latest
+    environment: release
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 11
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: desktop/src-tauri
+          shared-key: windows
+          save-if: false
+      # build_version.rs è escluso da git: gli script Apple lo generano, build-msix.sh no.
+      - run: source scripts/version.sh && droplink_write_rust_version_file
+      - run: pnpm install --frozen-lockfile
+        working-directory: desktop
+      # Il manifest MSIX accetta solo versioni numeriche.
+      - run: V="${VERSION#v}" && VERSION="${V%%-*}" desktop/build-msix.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: msix
+          path: desktop/msix-output/*.msix
+      # Parte quando esiste la variabile del client ID, l'ultima da configurare insieme al secret.
+      # Il commit invia la submission alla certificazione: il Partner Center applica i pacchetti caricati via API solo al commit.
+      - uses: microsoft/microsoft-store-apppublisher@v1.4
+        if: vars.AZURE_AD_CLIENT_ID != ''
+      - if: vars.AZURE_AD_CLIENT_ID != ''
+        run: |
+          msstore reconfigure --tenantId "${{ vars.AZURE_AD_TENANT_ID }}" --sellerId "${{ vars.MSSTORE_SELLER_ID }}" --clientId "${{ vars.AZURE_AD_CLIENT_ID }}" --clientSecret "$SECRET"
+          msstore publish desktop/msix-output/*.msix -id "${{ vars.MSSTORE_PRODUCT_ID }}" ${FLIGHT:+-f "$FLIGHT"}
+        env:
+          FLIGHT: ${{ env.PUBLIC != 'true' && vars.MSSTORE_FLIGHT_ID || '' }}
+          SECRET: ${{ secrets.AZURE_AD_CLIENT_SECRET }}
+
+  android:
+    runs-on: ubuntu-latest
+    environment: release
+    steps:
+      # Core per tre ABI + .so.dbg da ~250 MB l'uno riempiono il disco del runner.
+      - run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/local/share/boost && df -h /
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v6
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: core
+          shared-key: android
+          save-if: false
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-ndk
+      - run: rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
+      # Lo script di deploy legge i secret da file: li scrive qui, fuori dal checkout.
+      - env:
+          PLAY_SA_JSON: ${{ secrets.PLAY_SA_JSON }}
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          echo "$PLAY_SA_JSON" > "$RUNNER_TEMP/play-sa.json"
+          echo "$KEYSTORE" | base64 --decode > "$RUNNER_TEMP/upload.jks"
+      # Upload sul track internal come bozza: la promozione si fa dalla Play Console.
+      - run: ./scripts/deploy-android-internal.sh
+        env:
+          DROPLINK_PLAY_SA_JSON: ${{ runner.temp }}/play-sa.json
+          DROPLINK_KEYSTORE_PATH: ${{ runner.temp }}/upload.jks
+          DROPLINK_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          DROPLINK_KEY_ALIAS: ${{ vars.ANDROID_KEY_ALIAS }}
+          DROPLINK_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+
+  linux:
+    # 22.04: la glibc più vecchia rende deb e AppImage compatibili con più distribuzioni.
+    runs-on: ubuntu-22.04
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 11
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: desktop/src-tauri
+          shared-key: linux
+          save-if: false
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libdbus-1-dev patchelf rpm
+      - run: |
+          jq --arg v "${VERSION#v}" '.version = $v' desktop/src-tauri/tauri.conf.json > "$RUNNER_TEMP/tauri.conf.json"
+          mv "$RUNNER_TEMP/tauri.conf.json" desktop/src-tauri/tauri.conf.json
+      - run: ./scripts/build-linux.sh
+      # I pacchetti Linux si distribuiscono dalle release del repository.
+      - run: >
+          gh release create "v${VERSION#v}" --target "$GITHUB_SHA" --title "DropLink ${VERSION#v}" --generate-notes $PRERELEASE
+          desktop/src-tauri/target/release/bundle/deb/*.deb
+          desktop/src-tauri/target/release/bundle/rpm/*.rpm
+          desktop/src-tauri/target/release/bundle/appimage/*.AppImage
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRERELEASE: ${{ env.PUBLIC != 'true' && '--prerelease' || '' }}

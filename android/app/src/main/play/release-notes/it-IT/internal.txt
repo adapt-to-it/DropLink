@@ -1,0 +1,1 @@
+Compatibilità con Android 16. Trasferimenti lunghi più stabili grazie al servizio in primo piano. Ricezione da remoto più affidabile. Nuovo avviso quando la rete Wi-Fi isola i dispositivi. Aggiornamento automatico dell'interfaccia web all'avvio.

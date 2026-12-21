@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    DropLink — sourceLanguage: it
+    Le altre lingue (en, es, fr, de, el, ru, ar, zh-Hans) vivono in
+    res/values-<lang>/strings.xml e seguono Play Store auto-locale switch.
+-->
+<resources>
+    <!-- App identity -->
+    <string name="app_name">DropLink</string>
+
+    <!-- Common buttons -->
+    <string name="button_back">رجوع</string>
+    <string name="button_cancel">إلغاء</string>
+    <string name="button_confirm">تأكيد</string>
+    <string name="button_close">إغلاق</string>
+    <string name="button_done">تم</string>
+    <string name="button_retry">إعادة المحاولة</string>
+    <string name="button_continue">متابعة</string>
+    <string name="button_settings">الإعدادات</string>
+    <string name="button_copy">نسخ</string>
+    <string name="button_copied">تم النسخ</string>
+    <string name="button_show_password">إظهار</string>
+    <string name="button_hide_password">إخفاء</string>
+    <string name="button_dont_show_again">عدم الإظهار مرة أخرى</string>
+
+    <!-- Common labels -->
+    <string name="label_or">أو</string>
+    <string name="label_default_peer_name">جهاز</string>
+    <string name="error_unknown">خطأ غير معروف</string>
+
+    <!-- Notifications -->
+    <string name="notification_request_title_template">يريد %1$s إرسال ملفات إليك</string>
+    <string name="notification_action_accept">قبول</string>
+    <string name="notification_action_reject">رفض</string>
+    <string name="notification_progress_upload">جارٍ الإرسال</string>
+    <string name="notification_progress_download">جارٍ الاستلام</string>
+    <string name="notification_progress_generic">جارٍ النقل</string>
+    <string name="notification_completed_upload">اكتمل الإرسال</string>
+    <string name="notification_completed_download">اكتمل الاستلام</string>
+    <string name="notification_failed_title">فشل النقل</string>
+    <string name="notification_channel_request_title">طلبات النقل</string>
+    <string name="notification_channel_request_desc">إشعار بأزرار قبول/رفض عندما يرسل لك جهاز قريب ملفات.</string>
+    <string name="notification_channel_progress_title">عمليات النقل الجارية</string>
+    <string name="notification_channel_progress_desc">حالة مباشرة للإرسال/الاستلام والاكتمال.</string>
+
+    <!-- Splash / Boot -->
+    <!-- (nessuna stringa visibile durante lo splash oltre a app_name) -->
+
+    <!-- Home -->
+    <string name="home_hero_title">شارك أي شيء</string>
+    <string name="home_hero_subtitle">ملفات أو صور أو فيديو أو مجلد كامل — حتى دون اتصال بالإنترنت.</string>
+    <string name="home_section_nearby_peers">أجهزة DropLink القريبة · %1$d</string>
+    <string name="home_button_scan">بحث</string>
+    <string name="home_button_scanning">جارٍ البحث…</string>
+    <string name="home_empty_no_peers">لا توجد أجهزة. افتح DropLink على الجهاز الآخر ضمن نفس شبكة WiFi.</string>
+    <string name="home_empty_ap_isolation">تمنع هذه الشبكة الاتصال بين الأجهزة — استخدم المشاركة عن بُعد.</string>
+    <string name="home_button_receive">استلام ملفات</string>
+    <string name="home_button_send">إرسال</string>
+    <string name="home_button_sent">تم الإرسال</string>
+    <string name="home_sheet_send_to">إرسال إلى %1$s</string>
+    <string name="home_sheet_send_instructions">اختر ما تريد إرساله — يُشفَّر الملف من طرف إلى طرف ويصل الطلب إلى المستلم.</string>
+    <string name="home_source_file">ملف</string>
+    <string name="home_source_photo">صورة</string>
+    <string name="home_source_camera">التقاط</string>
+
+    <!-- Share -->
+    <string name="share_title">مشاركة</string>
+    <string name="share_banner_password_required">كلمة المرور مطلوبة — اضبط كلمة مرور في الإعدادات لإرسال الملفات عبر رابط أو رمز.</string>
+    <string name="share_banner_ap_isolation">تمنع هذه الشبكة الاتصال بين الأجهزة.</string>
+    <string name="share_banner_ap_isolation_remote">تمنع هذه الشبكة الاتصال بين الأجهزة — انقر لاستخدام المشاركة عن بُعد.</string>
+    <string name="share_placeholder_select_file">اختر ملفًا</string>
+    <string name="share_section_local">الشبكة المحلية</string>
+    <string name="share_hint_local_qr">على نفس شبكة WiFi · التنزيل عبر QR أو رابط</string>
+    <string name="share_button_share">مشاركة</string>
+    <string name="share_section_remote">عن بُعد</string>
+    <string name="share_status_connected">متصل</string>
+    <string name="share_status_offline">غير متصل</string>
+    <string name="share_hint_remote_code">رمز أو رابط — يعمل من أي شبكة</string>
+
+    <!-- Share intent (schermata-ponte dallo share sheet di sistema) -->
+    <string name="share_intent_title">الإرسال عبر DropLink</string>
+    <string name="share_intent_items_ready">عناصر جاهزة: %1$d</string>
+    <string name="share_intent_subtitle">اختر جهازًا أو شارك عبر رابط</string>
+    <string name="share_intent_share_directly">مشاركة مباشرة</string>
+    <string name="share_intent_share_directly_hint">رمز QR ورابط محلي ورمز عن بُعد</string>
+
+    <!-- Receive -->
+    <string name="receive_title">استلام</string>
+    <string name="receive_banner_password_required">كلمة المرور مطلوبة — اضبط كلمة مرور في الإعدادات لاستلام الملفات عبر QR على الشبكة المحلية.</string>
+    <string name="receive_section_insert_code">أدخل الرمز</string>
+    <string name="receive_hint_code_format">6 أحرف · A-Z 0-9</string>
+    <string name="receive_section_your_qr">رمز QR الخاص بك · استلام</string>
+    <string name="receive_hint_show_qr_to_sender">اعرض رمز QR هذا للمرسل لاستلام الملفات على الشبكة المحلية.</string>
+    <string name="receive_section_password">كلمة المرور مطلوبة</string>
+    <string name="receive_password_hint">هذه المشاركة محمية بكلمة مرور.</string>
+    <string name="receive_error_invalid_code">رمز غير صالح</string>
+    <string name="receive_error_not_found">رمز غير صالح أو منتهي الصلاحية</string>
+    <string name="receive_error_gone">ألغى المرسل المشاركة</string>
+    <string name="receive_error_wrong_password">كلمة المرور غير صحيحة</string>
+    <string name="receive_error_network">تعذَّر الاتصال بخادم Relay</string>
+
+    <!-- Settings -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_section_device">هذا الجهاز</string>
+    <string name="settings_label_device_name">الاسم</string>
+    <string name="settings_section_security">الأمان</string>
+    <string name="settings_password_default">كلمة المرور الافتراضية</string>
+    <string name="settings_password_active">مفعَّلة · انقر للتعديل</string>
+    <string name="settings_password_missing">كلمة المرور غير مضبوطة</string>
+    <string name="settings_password_inactive">غير مفعَّلة</string>
+    <string name="settings_discoverable">مرئي على الشبكة</string>
+    <string name="settings_discoverable_on">يمكن للأجهزة الأخرى العثور عليك</string>
+    <string name="settings_discoverable_off">إعلان mDNS متوقف</string>
+    <string name="settings_section_info">معلومات وتشخيص</string>
+    <string name="settings_send_feedback">إرسال ملاحظات</string>
+    <string name="settings_report_bug">الإبلاغ عن خلل</string>
+    <string name="settings_privacy_policy">سياسة الخصوصية</string>
+    <string name="settings_support_email">info@droplnk.app</string>
+    <string name="settings_privacy_url">droplnk.app/privacy</string>
+
+    <!-- Sheets -->
+    <string name="sheet_password_title">كلمة المرور الافتراضية</string>
+    <string name="sheet_password_desc">ستُطلب لاستلام الملفات وللإرسال عبر رابط.</string>
+    <string name="sheet_password_field_label">كلمة المرور</string>
+    <string name="sheet_device_name_title">اسم الجهاز</string>
+    <string name="sheet_device_name_desc">هكذا يراك الآخرون على الشبكة المحلية.</string>
+    <string name="sheet_device_name_field_label">الاسم الظاهر</string>
+    <string name="sheet_dont_ask_again">عدم السؤال مرة أخرى عند بدء التشغيل</string>
+
+    <!-- ProtectCard -->
+    <string name="protect_card_title">الحماية بكلمة مرور</string>
+    <string name="protect_card_status_active">AES-256-GCM · مطلوبة من المستلم</string>
+    <string name="protect_card_status_optional">اختياري · طبقة حماية إضافية</string>
+
+    <!-- Transfer Progress -->
+    <string name="transfer_title_send">إرسال</string>
+    <string name="transfer_title_receive">استلام</string>
+    <string name="transfer_status_sending">جارٍ الإرسال</string>
+    <string name="transfer_status_receiving">جارٍ الاستلام</string>
+    <string name="transfer_peer_role_receives">يستلم</string>
+    <string name="transfer_peer_role_sends">يرسل</string>
+    <string name="transfer_network_lan">شبكة محلية</string>
+    <string name="transfer_network_p2p">P2P مباشر</string>
+    <string name="transfer_network_relay">Relay</string>
+    <string name="transfer_stat_speed">السرعة</string>
+    <string name="transfer_stat_remaining">المتبقي</string>
+    <string name="transfer_stat_time">الوقت</string>
+    <string name="transfer_stat_file">ملف</string>
+    <string name="transfer_file_count">ملف %1$d/%2$d</string>
+    <string name="transfer_button_cancel">إلغاء النقل</string>
+    <string name="transfer_failed">فشل النقل</string>
+
+    <!-- Transfer Completed -->
+    <string name="completed_title">اكتمل</string>
+    <string name="completed_message">اكتمل النقل</string>
+    <string name="completed_default_file_name">ملف مستلَم</string>
+    <string name="completed_button_open">فتح</string>
+    <string name="completed_chooser_open_with">فتح باستخدام</string>
+    <string name="completed_peer_status_delivered">تم التسليم</string>
+    <string name="completed_error_file_not_found">الملف غير موجود</string>
+    <string name="completed_error_unable_to_open">تعذَّر فتح الملف</string>
+    <string name="completed_error_no_app">لا يوجد تطبيق متاح</string>
+
+    <!-- Waiting -->
+    <string name="waiting_status_preparing">جارٍ تحضير الملف…</string>
+    <string name="waiting_status_waiting_accept">في انتظار القبول…</string>
+    <string name="waiting_hint_encrypting">جارٍ تشفير الملف وتسجيله…</string>
+    <string name="waiting_hint_waiting_response">في انتظار رد المستلم…</string>
+
+    <!-- No Network -->
+    <string name="no_network_title">لا توجد شبكة</string>
+    <string name="no_network_message">اتصل بشبكة WiFi لاكتشاف الأجهزة واستلام الملفات.</string>
+
+    <!-- Codici d'errore del core -->
+    <string name="error_cancelled_by_sender">ألغى المُرسِل النقل.</string>
+    <string name="error_cancelled_by_receiver">ألغى المستلم النقل.</string>
+    <string name="error_cancelled_by_user">لقد ألغيت النقل.</string>
+    <string name="error_connection_lost">انقطع الاتصال بالجهاز الآخر.</string>
+    <string name="error_disk_full">امتلأت مساحة التخزين.</string>
+    <string name="error_write_failed">تعذّر حفظ الملف.</string>
+    <string name="error_file_unavailable">الملف لم يعد متاحًا.</string>
+    <string name="error_peer_unreachable">الجهاز الآخر غير قابل للوصول.</string>
+    <string name="error_incomplete">وصل الملف غير مكتمل.</string>
+    <string name="error_no_files">لا توجد ملفات للمشاركة.</string>
+    <string name="error_password_required">كلمة المرور مطلوبة: عيّن كلمة مرور للمشاركة أو الاستقبال عبر الشبكة المحلية.</string>
+    <string name="error_closed_by_local_transfer">أُغلق الرابط البعيد بعد النقل المحلي.</string>
+    <string name="error_relay_unreachable">الخادم غير قابل للوصول. إذا كنت تستخدم حاجب إعلانات أو VPN، فجرّب إيقافه.</string>
+    <string name="error_network">خطأ في الشبكة. تحقّق من الاتصال.</string>
+    <string name="error_network_error">خطأ في الشبكة. تحقّق من الاتصال.</string>
+    <string name="error_too_many_files">عدد الملفات كبير جدًا لرابط واحد: الحد الأقصى 500.</string>
+    <string name="error_relay_busy">الخادم ممتلئ. أعد المحاولة بعد قليل.</string>
+    <string name="error_rate_limited">طلبات كثيرة جدًا. أعد المحاولة بعد قليل.</string>
+    <string name="error_sender_mismatch">الرابط لا يطابق المرسل. اطلب رابطًا جديدًا.</string>
+    <string name="error_unsupported_version">لم يعد هذا الإصدار مدعومًا. حدّث DropLink.</string>
+    <string name="error_password_not_applied">لم تُطبَّق كلمة المرور: أُغلق الرابط لأسباب أمنية.</string>
+    <string name="error_connection">خطأ في الاتصال. أعد المحاولة.</string>
+    <string name="error_invalid_code">الرمز غير صالح.</string>
+    <string name="error_not_found">لم يُعثر على الرمز.</string>
+    <string name="error_gone">الرابط لم يعد نشطًا.</string>
+    <string name="error_wrong_password">كلمة المرور غير صحيحة.</string>
+    <string name="error_relay_unconfigured">الخادم غير مُعدّ.</string>
+    <string name="error_invalid_response">استجابة غير صالحة من الخادم.</string>
+    <string name="error_busy">الجهاز مشغول. أعد المحاولة بعد قليل.</string>
+    <string name="error_unreachable">الجهاز غير قابل للوصول.</string>
+    <string name="error_not_connected">قبل المستلم، لكنه لم يتمكن من الاتصال.</string>
+    <string name="error_not_running">DropLink غير قيد التشغيل.</string>
+    <string name="error_rejected">رفض المستلم النقل.</string>
+    <string name="error_request_expired">انتهت صلاحية الطلب.</string>
+    <string name="error_file_not_found">لم يُعثر على الملف.</string>
+    <string name="error_invalid_setting">إعداد غير صالح.</string>
+    <string name="error_compression_failed">تعذّر تجهيز الأرشيف.</string>
+    <string name="error_receiving_disabled">الاستقبال معطّل على هذا الجهاز.</string>
+    <string name="error_too_large">الملف كبير جدًا.</string>
+    <string name="error_error">حدث خطأ. أعد المحاولة.</string>
+</resources>
