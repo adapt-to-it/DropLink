@@ -1,6 +1,6 @@
 # Build e rilascio sugli store
 
-Procedura per pubblicare una versione di DropLink su App Store, Microsoft Store, Google Play e nelle release GitHub (Linux).
+Procedura per pubblicare una versione di DropLink su App Store, Microsoft Store, Google Play e nelle release GitHub (Linux e APK Android).
 Stato verificato con la 3.0.0, novembre 2026.
 
 ## Riepilogo
@@ -9,7 +9,7 @@ Stato verificato con la 3.0.0, novembre 2026.
 |---|---|---|---|
 | iOS e macOS | runner GitHub `macos-26` | TestFlight | TestFlight |
 | Windows | runner GitHub `windows-latest` | package flight dei tester | canale pubblico |
-| Android | runner GitHub `ubuntu-latest` | test interno, bozza | test interno, bozza |
+| Android | runner GitHub `ubuntu-latest` | test interno in bozza, APK nella pre-release GitHub | test interno in bozza, APK nella release GitHub |
 | Linux | runner GitHub `ubuntu-22.04` | pre-release GitHub | release GitHub |
 
 Il workflow è `.github/workflows/release.yml` e parte solo da un tag `v*`, sempre per tutte le
@@ -126,16 +126,19 @@ Secret e variabili dell'environment `release`:
 | `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_PASSWORD` | secret | password del keystore e della chiave |
 | `ANDROID_KEY_ALIAS` | variabile | alias della chiave |
 
-- `versionName` sta in `android/app/build.gradle.kts`. Il plugin legge l'ultimo `versionCode`
+- `versionName` viene dal tag; senza tag vale quello in `android/app/build.gradle.kts`. Il plugin legge l'ultimo `versionCode`
   da Play e aggiunge 1.
+- `scripts/download-play-apk.sh` scarica da Play l'APK universale della build appena caricata, che va
+  nella release GitHub. È firmato da Play: chi lo installa può aggiornare dallo store e viceversa.
+  Non pubblicare un APK firmato con la upload key: avrebbe un'altra firma.
 - La bozza eredita le note di rilascio precedenti. Aggiornale e promuovi la bozza dalla
   Play Console: i tester la ricevono solo dopo la promozione.
 - Lo script funziona anche dal Mac, con i secret in `~/.config/droplink-deploy/deploy.env`.
 
 ## Linux
 
-Il job compila con `scripts/build-linux.sh` i pacchetti deb, rpm e AppImage e li allega alla
-release GitHub `v<versione>`, creata dal job. Con un tag con trattino è una pre-release. La versione
+Il job compila con `scripts/build-linux.sh` i pacchetti deb, rpm e AppImage. Il job `github`,
+quando Linux e Android sono riusciti, crea la release `v<versione>` e li allega insieme all'APK. Con un tag con trattino è una pre-release. La versione
 dei pacchetti viene dal tag, scritta in `tauri.conf.json` prima della build.
 Se la release esiste già, il job fallisce: eliminala o usa un'altra versione.
 
@@ -145,4 +148,4 @@ Se la release esiste già, il job fallisce: eliminala o usa un'altra versione.
 - Apple: le build compaiono in TestFlight con stato valido dopo l'elaborazione.
 - Windows: `msstore flights list` o il Partner Center riportano la submission in certificazione.
 - Android: la Play Console riporta la bozza sul test interno con il `versionCode` nuovo.
-- Linux: la release `v<versione>` su GitHub contiene i file deb, rpm e AppImage.
+- Linux: la release `v<versione>` su GitHub contiene i file deb, rpm, AppImage e APK.

@@ -43,7 +43,8 @@ android {
         minSdk = 26
         targetSdk = 36
         versionCode = 2
-        versionName = "3.0.1"
+        // Nella release VERSION è il tag, per esempio v3.0.2.
+        versionName = System.getenv("VERSION")?.removePrefix("v") ?: "3.0.1"
 
         vectorDrawables { useSupportLibrary = true }
 

@@ -10,7 +10,7 @@ link that opens in any browser.
 |---|---|
 | macOS | [App Store](https://apps.apple.com/app/droplink/id6744749117?mt=12) |
 | iOS, iPadOS | [App Store](https://apps.apple.com/app/droplink/id6744749117) |
-| Android | in testing on Google Play |
+| Android | `.apk` on [Releases](../../releases); in testing on Google Play |
 | Windows | [Microsoft Store](https://apps.microsoft.com/detail/9ndjb6t120sd) |
 | Linux | `.deb`, `.rpm` and AppImage on [Releases](../../releases) |
 
