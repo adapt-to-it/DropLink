@@ -66,7 +66,7 @@ struct SettingsView: View {
                                        subtitle: String(localized: "Visibile ai dispositivi vicini"), bind: $settings.discoverable)
                             DLDivider()
                             settingRow(icon: .check, title: String(localized: "Accetta automaticamente"),
-                                       subtitle: String(localized: "Solo dai dispositivi fidati"), bind: $settings.autoAccept)
+                                       subtitle: String(localized: "Da chiunque nella stessa rete"), bind: $settings.autoAccept)
                             DLDivider()
                             settingRow(icon: .lock, title: String(localized: "Password obbligatoria"),
                                        subtitle: String(localized: "Sempre quando condividi via link"), bind: $settings.requirePassword)

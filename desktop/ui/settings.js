@@ -110,7 +110,7 @@
         ${head('shield', 'PRIVACY')}
         ${toggleRow('radio', 'Rilevabile', 'Visibile ai dispositivi vicini', 'discoverable')}
         ${divider}
-        ${toggleRow('check', 'Accetta automaticamente', 'Solo dai dispositivi fidati', 'autoAccept')}
+        ${toggleRow('check', 'Accetta automaticamente', 'Da chiunque nella stessa rete', 'autoAccept')}
         ${divider}
         ${toggleRow('lock', 'Password obbligatoria', 'Sempre quando condividi via link', 'requirePassword')}
       </section>`;

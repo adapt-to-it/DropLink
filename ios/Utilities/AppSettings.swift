@@ -65,7 +65,7 @@ class AppSettings: ObservableObject {
         didSet { defaults.set(discoverable, forKey: Keys.discoverable) }
     }
 
-    /// Accetta automaticamente trasferimenti dai dispositivi fidati.
+    /// Accetta automaticamente i trasferimenti di chiunque nella stessa rete.
     @Published var autoAccept: Bool {
         didSet { defaults.set(autoAccept, forKey: Keys.autoAccept) }
     }
