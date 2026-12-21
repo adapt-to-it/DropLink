@@ -198,7 +198,8 @@
         }
 
         let key = 'ERR_ERROR';
-        if (res.status === 401 && data.code === 'wrong_password') key = 'PW_ERROR';
+        // Le app fino alla 3.0.1 non inviano data.code.
+        if (res.status === 401 && data.code !== 'password_required') key = 'PW_ERROR';
         else if (res.status === 429) key = 'ERR_RATE_LIMITED';
         showAuthError(key);
         input.value = '';
