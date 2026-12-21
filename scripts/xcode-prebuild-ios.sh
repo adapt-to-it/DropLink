@@ -122,7 +122,7 @@ echo "▶  Compilazione device (aarch64-apple-ios) [$PROFILE]..."
     cd "$CORE_DIR"
     SDKROOT=$(xcrun -sdk iphoneos --show-sdk-path)
     export SDKROOT
-    cargo build "${CARGO_FLAGS[@]}" --target aarch64-apple-ios 2>&1
+    cargo rustc --crate-type staticlib "${CARGO_FLAGS[@]}" --target aarch64-apple-ios 2>&1
 )
 
 echo "▶  Compilazione simulator (aarch64-apple-ios-sim) [$PROFILE]..."
@@ -130,7 +130,7 @@ echo "▶  Compilazione simulator (aarch64-apple-ios-sim) [$PROFILE]..."
     cd "$CORE_DIR"
     SDKROOT=$(xcrun -sdk iphonesimulator --show-sdk-path)
     export SDKROOT
-    cargo build "${CARGO_FLAGS[@]}" --target aarch64-apple-ios-sim 2>&1
+    cargo rustc --crate-type staticlib "${CARGO_FLAGS[@]}" --target aarch64-apple-ios-sim 2>&1
 )
 
 [[ -f "$DEVICE_LIB" ]] || { echo "❌ Device lib non trovata: $DEVICE_LIB"; exit 1; }

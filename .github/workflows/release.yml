@@ -132,8 +132,6 @@ jobs:
     runs-on: ubuntu-latest
     environment: release
     steps:
-      # Core per tre ABI + .so.dbg da ~250 MB l'uno riempiono il disco del runner.
-      - run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/local/share/boost && df -h /
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0

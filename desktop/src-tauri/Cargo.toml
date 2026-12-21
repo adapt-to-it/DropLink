@@ -43,6 +43,6 @@ dev-tuning = ["desktop-backend/dev-tuning"]
 tauri-build = { version = "2", features = [] }
 
 [profile.release]
-lto = true
+lto = "thin"
 codegen-units = 1
 strip = true
