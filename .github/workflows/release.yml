@@ -1,6 +1,6 @@
 # Release: parte solo da un tag e compila tutte le piattaforme.
-# vX.Y.Z-qualcosa (per esempio v3.0.0-rc1): canali di test di tutti gli store e pre-release GitHub per Linux.
-# vX.Y.Z: Windows sul canale pubblico e release Linux normale; Apple e Android restano da pubblicare dalle console.
+# vX.Y.Z-qualcosa (per esempio v3.0.0-rc1): canali di test di tutti gli store e pre-release GitHub per Linux e APK Android.
+# vX.Y.Z: Windows sul canale pubblico e release GitHub normale; Apple e Android restano da pubblicare dalle console.
 # La cache Rust e Gradle viene dalla build completa su main (workflow Build, stesse shared-key):
 # se il commit del tag è stato appena compilato su main la release la riusa, altrimenti compila da zero.
 name: Release
@@ -164,13 +164,18 @@ jobs:
           DROPLINK_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           DROPLINK_KEY_ALIAS: ${{ vars.ANDROID_KEY_ALIAS }}
           DROPLINK_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      - run: ./scripts/download-play-apk.sh "DropLink_${VERSION#v}.apk"
+        env:
+          DROPLINK_PLAY_SA_JSON: ${{ runner.temp }}/play-sa.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: github-android
+          path: "*.apk"
 
   linux:
     # 22.04: la glibc più vecchia rende deb e AppImage compatibili con più distribuzioni.
     runs-on: ubuntu-22.04
     environment: release
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -190,12 +195,28 @@ jobs:
           jq --arg v "${VERSION#v}" '.version = $v' desktop/src-tauri/tauri.conf.json > "$RUNNER_TEMP/tauri.conf.json"
           mv "$RUNNER_TEMP/tauri.conf.json" desktop/src-tauri/tauri.conf.json
       - run: ./scripts/build-linux.sh
-      # I pacchetti Linux si distribuiscono dalle release del repository.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: github-linux
+          path: |
+            desktop/src-tauri/target/release/bundle/deb/*.deb
+            desktop/src-tauri/target/release/bundle/rpm/*.rpm
+            desktop/src-tauri/target/release/bundle/appimage/*.AppImage
+
+  # Pacchetti Linux e APK Android si scaricano dalle release del repository.
+  github:
+    needs: [linux, android]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: github-*
       - run: >
-          gh release create "v${VERSION#v}" --target "$GITHUB_SHA" --title "DropLink ${VERSION#v}" --generate-notes $PRERELEASE
-          desktop/src-tauri/target/release/bundle/deb/*.deb
-          desktop/src-tauri/target/release/bundle/rpm/*.rpm
-          desktop/src-tauri/target/release/bundle/appimage/*.AppImage
+          gh release create "$VERSION" --title "DropLink ${VERSION#v}" --generate-notes $PRERELEASE
+          $(find . -type f)
         env:
+          GH_REPO: ${{ github.repository }}
           GH_TOKEN: ${{ github.token }}
           PRERELEASE: ${{ env.PUBLIC != 'true' && '--prerelease' || '' }}
