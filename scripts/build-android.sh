@@ -48,11 +48,6 @@ if ! command -v cargo-ndk >/dev/null 2>&1; then
   exit 1
 fi
 
-ABI_ARGS=()
-for abi in "${ABIS[@]}"; do
-  ABI_ARGS+=(-t "$abi")
-done
-
 PROFILE_FLAG=""
 RUST_TARGET_SUBDIR="$PROFILE"
 if [[ "$PROFILE" == "release" ]]; then
@@ -71,11 +66,13 @@ echo "[android] DropLink core version: $DROPLINK_VERSION ($DROPLINK_BRANCH_NAME 
 echo "[android] building core ($PROFILE) for: ${ABIS[*]}"
 cd "$CORE_DIR"
 
-# Output cargo-ndk: target/<rust-triple>/<profile>/libdroplink_core.so per ABI
+# Un cargo per ABI in parallelo, ognuno con il suo target dir: su quello comune si bloccano a vicenda.
+# Output cargo-ndk: target/<abi>/<rust-triple>/<profile>/libdroplink_core.so
 # `cargo-ndk -o <dir>` copia automaticamente i .so in <dir>/<abi>/libdroplink_core.so
 mkdir -p "$OUT_DIR"
 
-cargo ndk "${ABI_ARGS[@]}" -o "$OUT_DIR" build $PROFILE_FLAG --no-default-features
+printf '%s\n' "${ABIS[@]}" | xargs -P0 -I{} \
+  cargo ndk -t {} -o "$OUT_DIR" rustc --crate-type cdylib $PROFILE_FLAG --no-default-features --target-dir target/{}
 
 # Split debug symbols → .so.dbg, poi strip .so. AGP rileva i .so.dbg
 # accanto alle .so e li impacchetta in BUNDLE-METADATA dell'AAB

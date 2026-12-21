@@ -17,8 +17,10 @@ export APPLE_SIGNING_IDENTITY="${APPLE_SIGNING_IDENTITY:--}"
 source ../scripts/version.sh
 droplink_write_rust_version_file
 pnpm install --frozen-lockfile
+# I due --target finali fanno compilare a cargo le due architetture insieme, non in sequenza.
 pnpm tauri build --target universal-apple-darwin --bundles app \
-  --config "{\"version\":\"$VERSION\",\"bundle\":{\"macOS\":{\"bundleVersion\":\"$BUILD\"}}}"
+  --config "{\"version\":\"$VERSION\",\"bundle\":{\"macOS\":{\"bundleVersion\":\"$BUILD\"}}}" \
+  -- --target aarch64-apple-darwin --target x86_64-apple-darwin
 
 rm -rf "$ARCHIVE"
 mkdir -p "$ARCHIVE/Products/Applications"

@@ -25,7 +25,9 @@ unimplemented = "warn"
 
 [lib]
 name = "droplink_core"
-crate-type = ["staticlib", "cdylib", "lib"]
+# Solo lib: per il desktop le altre due allungano la build. Gli script iOS e Android
+# chiedono staticlib e cdylib con `cargo rustc --crate-type`.
+crate-type = ["lib"]
 
 [features]
 default = []
@@ -157,7 +159,8 @@ serial_test = "3"
 
 [profile.release]
 opt-level = 3
-lto = true
+# Usato solo da iOS e Android: il desktop ha il suo profilo. Con LTO il core iOS passa da 57 a 134 s.
+lto = "off"
 codegen-units = 1
 strip = true
 

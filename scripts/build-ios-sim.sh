@@ -48,15 +48,15 @@ echo "▶  DropLink core version: $DROPLINK_VERSION ($DROPLINK_BRANCH_NAME @ $DR
 
 echo "▶  Compilazione device (aarch64-apple-ios)..."
 (cd "$CORE_DIR" && SDKROOT=$(xcrun -sdk iphoneos --show-sdk-path) \
-    cargo build "${CARGO_FLAGS[@]}" --features local-network --target aarch64-apple-ios 2>&1)
+    cargo rustc --crate-type staticlib "${CARGO_FLAGS[@]}" --features local-network --target aarch64-apple-ios 2>&1)
 
 echo "▶  Compilazione simulator arm64 (aarch64-apple-ios-sim)..."
 (cd "$CORE_DIR" && SDKROOT=$(xcrun -sdk iphonesimulator --show-sdk-path) \
-    cargo build "${CARGO_FLAGS[@]}" --features local-network --target aarch64-apple-ios-sim 2>&1)
+    cargo rustc --crate-type staticlib "${CARGO_FLAGS[@]}" --features local-network --target aarch64-apple-ios-sim 2>&1)
 
 echo "▶  Compilazione simulator x86_64 (x86_64-apple-ios)..."
 (cd "$CORE_DIR" && SDKROOT=$(xcrun -sdk iphonesimulator --show-sdk-path) \
-    cargo build "${CARGO_FLAGS[@]}" --features local-network --target x86_64-apple-ios 2>&1)
+    cargo rustc --crate-type staticlib "${CARGO_FLAGS[@]}" --features local-network --target x86_64-apple-ios 2>&1)
 
 DEVICE_LIB="$CORE_DIR/target/aarch64-apple-ios/$PROFILE/libdroplink_core.a"
 SIM_ARM64_LIB="$CORE_DIR/target/aarch64-apple-ios-sim/$PROFILE/libdroplink_core.a"

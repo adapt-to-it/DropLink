@@ -50,7 +50,7 @@ droplink_write_rust_version_file
 echo "▶  DropLink core version: $DROPLINK_VERSION ($DROPLINK_BRANCH_NAME @ $DROPLINK_COMMIT_SHA)"
 
 echo "▶  Compilazione device (aarch64-apple-ios)..."
-(cd "$CORE_DIR" && SDKROOT=$(xcrun -sdk iphoneos --show-sdk-path) cargo build "${CARGO_FLAGS[@]}" --features "local-network${DROPLINK_FEATURES:+,$DROPLINK_FEATURES}" --target aarch64-apple-ios 2>&1)
+(cd "$CORE_DIR" && SDKROOT=$(xcrun -sdk iphoneos --show-sdk-path) cargo rustc --crate-type staticlib "${CARGO_FLAGS[@]}" --features "local-network${DROPLINK_FEATURES:+,$DROPLINK_FEATURES}" --target aarch64-apple-ios 2>&1)
 
 DEVICE_LIB="$CORE_DIR/target/aarch64-apple-ios/$PROFILE/libdroplink_core.a"
 
