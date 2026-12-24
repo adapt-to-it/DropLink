@@ -1,5 +1,8 @@
 // Guscio desktop: app di barra dei menu/tray con pannello a discesa dall'icona. Le differenze per sistema stanno in platform/.
 
+// Senza, Windows apre una console accanto all'app. In debug resta, per i log.
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+
 mod icon;
 mod platform;
 
