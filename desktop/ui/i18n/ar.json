@@ -267,6 +267,7 @@
 "fallito": "فشل",
 "in attesa": "قيد الانتظار",
 "in corso": "قيد التنفيذ",
+"macOS dà il nome della rete Wi-Fi solo alle app con il permesso di posizione. DropLink lo usa per mostrarti su quale rete sei, e nient'altro.": "لا يتيح macOS اسم شبكة Wi-Fi إلا للتطبيقات التي لديها إذن الموقع. يستخدمه DropLink ليعرض لك الشبكة التي تتصل بها، ولا شيء غير ذلك.",
 "o fai clic per sceglierlo": "أو انقر لاختياره",
 "per il link": "للرابط",
 "vuole inviarti %lld file": {

@@ -260,6 +260,7 @@
 "fallito": "failed",
 "in attesa": "pending",
 "in corso": "in progress",
+"macOS dà il nome della rete Wi-Fi solo alle app con il permesso di posizione. DropLink lo usa per mostrarti su quale rete sei, e nient'altro.": "macOS only shares the Wi-Fi network name with apps that have location permission. DropLink uses it to show you which network you're on, and nothing else.",
 "o fai clic per sceglierlo": "or click to choose one",
 "per il link": "for the link",
 "vuole inviarti %lld file": {
