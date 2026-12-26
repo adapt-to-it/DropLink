@@ -30,7 +30,6 @@ import javax.inject.Singleton
  */
 data class PreparingState(
     val active: Boolean = false,
-    val title: String = "Preparando il file",
     val currentFile: String = "",
     val progress: Float = 0f, // 0..1
     val processed: Int = 0,
@@ -54,7 +53,6 @@ class PreparingRepository @Inject constructor(
                 when (e) {
                     is CoreEvent.CompressionProgress -> _state.value = PreparingState(
                         active = true,
-                        title = "Preparando il file",
                         currentFile = e.currentFile,
                         progress = e.percent.coerceIn(0f, 1f),
                         processed = e.processed,
@@ -83,7 +81,6 @@ class PreparingRepository @Inject constructor(
     fun beginCopying(fileName: String, totalBytes: Long, fileCount: Int = 1) {
         _state.value = PreparingState(
             active = true,
-            title = "Preparando il file",
             currentFile = fileName,
             progress = 0f,
             processed = 0,

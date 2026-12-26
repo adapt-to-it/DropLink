@@ -267,6 +267,7 @@
 "fallito": "не удалось",
 "in attesa": "ожидание",
 "in corso": "выполняется",
+"macOS dà il nome della rete Wi-Fi solo alle app con il permesso di posizione. DropLink lo usa per mostrarti su quale rete sei, e nient'altro.": "macOS сообщает имя сети Wi-Fi только приложениям с доступом к геопозиции. DropLink использует его, чтобы показать, в какой сети вы находитесь, и ни для чего больше.",
 "o fai clic per sceglierlo": "или нажмите, чтобы выбрать",
 "per il link": "для ссылки",
 "vuole inviarti %lld file": {

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     Per-app language picker (Android 13+, AndroidManifest android:localeConfig).
-    Source language: it. Le altre lingue seguono la lingua di sistema in modo
+    Lingua di ripiego: en. Le altre lingue seguono la lingua di sistema in modo
     automatico secondo le linee guida Play Store.
 -->
 <locale-config xmlns:android="http://schemas.android.com/apk/res/android">

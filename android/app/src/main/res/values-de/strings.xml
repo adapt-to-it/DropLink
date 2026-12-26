@@ -212,4 +212,26 @@
     <string name="error_receiving_disabled">Der Empfang ist auf diesem Gerät deaktiviert.</string>
     <string name="error_too_large">Datei zu groß.</string>
     <string name="error_error">Ein Fehler ist aufgetreten. Erneut versuchen.</string>
+
+    <!-- Avvio, preparazione, richiesta in arrivo -->
+    <string name="splash_cert">Sicherheitszertifikat</string>
+    <string name="splash_perms">Berechtigungen</string>
+    <string name="splash_server">Server gestartet</string>
+    <string name="splash_radio">Netzwerkbekanntgabe</string>
+    <string name="splash_events">Ereignisse werden verbunden</string>
+    <string name="splash_search">Geräte werden gesucht</string>
+    <string name="splash_keyboard">Tastatur wird vorbereitet</string>
+    <string name="preparing_title">Datei wird vorbereitet</string>
+    <string name="preparing_count">%1$d von %2$d Dateien</string>
+    <string name="request_title">Übertragungsanfrage</string>
+    <string name="request_size">GRÖSSE</string>
+    <string name="share_copy_link">Link kopieren</string>
+    <string name="partial">%1$d von %2$d Dateien übertragen</string>
+    <string name="request_one_file">möchte dir 1 Datei senden</string>
+    <string name="request_many_files">möchte dir Dateien senden</string>
+    <string name="home_receive_hint">CODE · QR</string>
+    <plurals name="files">
+        <item quantity="one">%1$d Datei</item>
+        <item quantity="other">%1$d Dateien</item>
+    </plurals>
 </resources>

@@ -28,6 +28,7 @@ import androidx.compose.material.icons.outlined.VerifiedUser
 import androidx.compose.material.icons.outlined.WifiTethering
 import androidx.compose.foundation.Image
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import it.adaptit.droplink.R
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -149,7 +150,7 @@ private fun BootChecklistRow(step: SplashStep, running: Boolean) {
         )
 
         Text(
-            text = step.label,
+            text = stringResource(step.label),
             fontSize = 14.5.sp,
             fontWeight = FontWeight.Medium,
             color = if (step.done || running) DLColors.OnSurface else Color.White.copy(alpha = 0.34f),

@@ -64,9 +64,9 @@ fun TransferFailedScreen(
                 onClick = onRetry,
                 modifier = Modifier.fillMaxWidth(),
                 colors = ButtonDefaults.buttonColors(containerColor = DLColors.Accent, contentColor = Color.Black),
-            ) { Text("Riprova") }
+            ) { Text(stringResource(R.string.button_retry)) }
             Spacer(Modifier.height(8.dp))
-            OutlinedButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth()) { Text("Chiudi") }
+            OutlinedButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.button_close)) }
         }
     }
 }

@@ -267,6 +267,7 @@
 "fallito": "失败",
 "in attesa": "等待中",
 "in corso": "进行中",
+"macOS dà il nome della rete Wi-Fi solo alle app con il permesso di posizione. DropLink lo usa per mostrarti su quale rete sei, e nient'altro.": "macOS 仅向拥有定位权限的应用提供 Wi-Fi 网络名称。DropLink 仅用它来显示你所在的网络，别无他用。",
 "o fai clic per sceglierlo": "或点击选择",
 "per il link": "用于链接",
 "vuole inviarti %lld file": "想向你发送 %lld 个文件"

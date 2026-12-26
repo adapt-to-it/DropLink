@@ -270,6 +270,7 @@
 "fallito": "απέτυχε",
 "in attesa": "σε αναμονή",
 "in corso": "σε εξέλιξη",
+"macOS dà il nome della rete Wi-Fi solo alle app con il permesso di posizione. DropLink lo usa per mostrarti su quale rete sei, e nient'altro.": "Το macOS δίνει το όνομα του δικτύου Wi-Fi μόνο σε εφαρμογές με άδεια τοποθεσίας. Το DropLink τη χρησιμοποιεί για να σου δείχνει σε ποιο δίκτυο βρίσκεσαι, και για τίποτα άλλο.",
 "o fai clic per sceglierlo": "ή κάντε κλικ για επιλογή",
 "per il link": "για τον σύνδεσμο",
 "vuole inviarti %lld file": {

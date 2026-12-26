@@ -212,4 +212,27 @@
     <string name="error_receiving_disabled">La réception est désactivée sur cet appareil.</string>
     <string name="error_too_large">Fichier trop volumineux.</string>
     <string name="error_error">Une erreur s\'est produite. Réessayez.</string>
+
+    <!-- Avvio, preparazione, richiesta in arrivo -->
+    <string name="splash_cert">Certificat de sécurité</string>
+    <string name="splash_perms">Autorisations</string>
+    <string name="splash_server">Serveur démarré</string>
+    <string name="splash_radio">Annonce sur le réseau</string>
+    <string name="splash_events">Connexion des événements</string>
+    <string name="splash_search">Recherche d\'appareils</string>
+    <string name="splash_keyboard">Préparation du clavier</string>
+    <string name="preparing_title">Préparation du fichier</string>
+    <string name="preparing_count">%1$d sur %2$d fichiers</string>
+    <string name="request_title">Demande de transfert</string>
+    <string name="request_size">TAILLE</string>
+    <string name="share_copy_link">Copier le lien</string>
+    <string name="partial">%1$d fichiers sur %2$d transférés</string>
+    <string name="request_one_file">veut t\'envoyer 1 fichier</string>
+    <string name="request_many_files">veut t\'envoyer des fichiers</string>
+    <string name="home_receive_hint">CODE · QR</string>
+    <plurals name="files">
+        <item quantity="one">%1$d fichier</item>
+        <item quantity="many">%1$d fichiers</item>
+        <item quantity="other">%1$d fichiers</item>
+    </plurals>
 </resources>
