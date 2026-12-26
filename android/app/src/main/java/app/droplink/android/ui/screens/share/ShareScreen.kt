@@ -699,7 +699,7 @@ private fun ActionRow(
     ) {
         ActionButton(
             icon = Icons.Outlined.ContentCopy,
-            label = "Copia link",
+            label = stringResource(R.string.share_copy_link),
             modifier = Modifier.weight(1f),
             accent = false,
             onClick = {

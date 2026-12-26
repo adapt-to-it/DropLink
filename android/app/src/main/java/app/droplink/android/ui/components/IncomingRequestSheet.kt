@@ -24,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -31,6 +32,7 @@ import androidx.compose.ui.unit.sp
 import app.droplink.android.ui.theme.DLColors
 import app.droplink.android.util.formatBytes
 import app.droplink.corebridge.TransferRequest
+import it.adaptit.droplink.R
 
 /**
  * Sheet di richiesta trasferimento in arrivo.
@@ -56,7 +58,7 @@ fun IncomingRequestSheet(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                "Richiesta trasferimento",
+                stringResource(R.string.request_title),
                 color = DLColors.OnSurface,
                 fontSize = 17.sp,
                 fontWeight = FontWeight.SemiBold,
@@ -72,7 +74,7 @@ fun IncomingRequestSheet(
             ) {
                 Icon(
                     Icons.Outlined.Close,
-                    contentDescription = "Chiudi",
+                    contentDescription = stringResource(R.string.button_close),
                     tint = DLColors.OnSurfaceMuted,
                     modifier = Modifier.size(14.dp),
                 )
@@ -105,16 +107,15 @@ fun IncomingRequestSheet(
             }
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    request.peerName.ifEmpty { "Sconosciuto" },
+                    request.peerName.ifEmpty { stringResource(R.string.label_default_peer_name) },
                     color = DLColors.OnSurface,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
                 )
                 Spacer(Modifier.height(2.dp))
-                val countLabel = if (request.isMultiFile) "più file" else "1 file"
                 Text(
-                    "vuole inviarti $countLabel",
+                    stringResource(if (request.isMultiFile) R.string.request_many_files else R.string.request_one_file),
                     color = DLColors.OnSurfaceMuted,
                     fontSize = 10.5.sp,
                     fontFamily = FontFamily.Monospace,
@@ -137,11 +138,11 @@ fun IncomingRequestSheet(
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             MetaRow(
-                key = "DIMENSIONE",
+                key = stringResource(R.string.request_size),
                 value = if (request.totalBytes > 0) formatBytes(request.totalBytes) else "—",
             )
             MetaRow(
-                key = "FILE",
+                key = stringResource(R.string.transfer_stat_file),
                 value = guessTypeFromName(request.fileName),
             )
             MetaRow(
@@ -157,7 +158,7 @@ fun IncomingRequestSheet(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             ActionButton(
-                label = "Rifiuta",
+                label = stringResource(R.string.notification_action_reject),
                 modifier = Modifier.weight(1f),
                 onClick = onReject,
                 bg = Brush.linearGradient(
@@ -170,7 +171,7 @@ fun IncomingRequestSheet(
                 textColor = DLColors.Danger,
             )
             ActionButton(
-                label = "Accetta",
+                label = stringResource(R.string.notification_action_accept),
                 modifier = Modifier.weight(1f),
                 onClick = onAccept,
                 bg = Brush.linearGradient(

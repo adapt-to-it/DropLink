@@ -224,7 +224,7 @@ class SharePublisher @Inject constructor(
      */
     private suspend fun publishMulti(uris: List<Uri>, job: Job) {
         // Fase 1: copia/espansione delle sorgenti (file + cartelle).
-        preparing.beginCopying(fileName = "Copia file...", totalBytes = 0L, fileCount = uris.size)
+        preparing.beginCopying(fileName = "", totalBytes = 0L, fileCount = uris.size)
         val resolvedFiles = FileResolver.resolveSendUris(
             context = ctx,
             uris = uris,

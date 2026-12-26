@@ -212,4 +212,26 @@
     <string name="error_receiving_disabled">Η λήψη είναι απενεργοποιημένη σε αυτή τη συσκευή.</string>
     <string name="error_too_large">Το αρχείο είναι πολύ μεγάλο.</string>
     <string name="error_error">Παρουσιάστηκε σφάλμα. Δοκιμάστε ξανά.</string>
+
+    <!-- Avvio, preparazione, richiesta in arrivo -->
+    <string name="splash_cert">Πιστοποιητικό ασφαλείας</string>
+    <string name="splash_perms">Δικαιώματα</string>
+    <string name="splash_server">Ο διακομιστής ξεκίνησε</string>
+    <string name="splash_radio">Ανακοίνωση στο δίκτυο</string>
+    <string name="splash_events">Σύνδεση συμβάντων</string>
+    <string name="splash_search">Αναζήτηση συσκευών</string>
+    <string name="splash_keyboard">Προετοιμασία πληκτρολογίου</string>
+    <string name="preparing_title">Προετοιμασία αρχείου</string>
+    <string name="preparing_count">%1$d από %2$d αρχεία</string>
+    <string name="request_title">Αίτημα μεταφοράς</string>
+    <string name="request_size">ΜΕΓΕΘΟΣ</string>
+    <string name="share_copy_link">Αντιγραφή συνδέσμου</string>
+    <string name="partial">Μεταφέρθηκαν %1$d από %2$d αρχεία</string>
+    <string name="request_one_file">θέλει να σου στείλει 1 αρχείο</string>
+    <string name="request_many_files">θέλει να σου στείλει αρχεία</string>
+    <string name="home_receive_hint">ΚΩΔΙΚΟΣ · QR</string>
+    <plurals name="files">
+        <item quantity="one">%1$d αρχείο</item>
+        <item quantity="other">%1$d αρχεία</item>
+    </plurals>
 </resources>

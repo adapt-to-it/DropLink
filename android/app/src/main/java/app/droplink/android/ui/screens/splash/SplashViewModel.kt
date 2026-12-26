@@ -1,5 +1,6 @@
 package app.droplink.android.ui.screens.splash
 
+import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.droplink.android.data.BootProgress
@@ -9,20 +10,21 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import it.adaptit.droplink.R
 import javax.inject.Inject
 
-data class SplashStep(val id: String, val label: String, val done: Boolean = false)
+data class SplashStep(val id: String, @StringRes val label: Int, val done: Boolean = false)
 
 data class SplashUiState(
     val steps: List<SplashStep> = listOf(
-        SplashStep("cert", "Certificato di sicurezza"),
-        SplashStep("perms", "Permessi"),
-        SplashStep("settings", "Impostazioni"),
-        SplashStep("server", "Server avviato"),
-        SplashStep("radio", "Annuncio sulla rete"),
-        SplashStep("events", "Collegamento eventi"),
-        SplashStep("search", "Ricerca dispositivi"),
-        SplashStep("keyboard", "Preparazione tastiera"),
+        SplashStep("cert", R.string.splash_cert),
+        SplashStep("perms", R.string.splash_perms),
+        SplashStep("settings", R.string.button_settings),
+        SplashStep("server", R.string.splash_server),
+        SplashStep("radio", R.string.splash_radio),
+        SplashStep("events", R.string.splash_events),
+        SplashStep("search", R.string.splash_search),
+        SplashStep("keyboard", R.string.splash_keyboard),
     ),
     val complete: Boolean = false,
 )

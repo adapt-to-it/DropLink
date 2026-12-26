@@ -212,4 +212,28 @@
     <string name="error_receiving_disabled">Приём отключён на этом устройстве.</string>
     <string name="error_too_large">Файл слишком большой.</string>
     <string name="error_error">Произошла ошибка. Повторите попытку.</string>
+
+    <!-- Avvio, preparazione, richiesta in arrivo -->
+    <string name="splash_cert">Сертификат безопасности</string>
+    <string name="splash_perms">Разрешения</string>
+    <string name="splash_server">Сервер запущен</string>
+    <string name="splash_radio">Объявление в сети</string>
+    <string name="splash_events">Подключение событий</string>
+    <string name="splash_search">Поиск устройств</string>
+    <string name="splash_keyboard">Подготовка клавиатуры</string>
+    <string name="preparing_title">Подготовка файла</string>
+    <string name="preparing_count">%1$d из %2$d файлов</string>
+    <string name="request_title">Запрос на передачу</string>
+    <string name="request_size">РАЗМЕР</string>
+    <string name="share_copy_link">Копировать ссылку</string>
+    <string name="partial">Передано файлов: %1$d из %2$d</string>
+    <string name="request_one_file">хочет отправить вам 1 файл</string>
+    <string name="request_many_files">хочет отправить вам файлы</string>
+    <string name="home_receive_hint">КОД · QR</string>
+    <plurals name="files">
+        <item quantity="one">%1$d файл</item>
+        <item quantity="few">%1$d файла</item>
+        <item quantity="many">%1$d файлов</item>
+        <item quantity="other">%1$d файла</item>
+    </plurals>
 </resources>

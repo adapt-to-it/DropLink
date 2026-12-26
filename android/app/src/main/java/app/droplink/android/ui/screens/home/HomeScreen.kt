@@ -738,7 +738,7 @@ private fun ReceiveCta(onClick: () -> Unit) {
             fontWeight = FontWeight.SemiBold,
         )
         Spacer(Modifier.width(4.dp))
-        MonoLabel("CODICE · QR")
+        MonoLabel(stringResource(R.string.home_receive_hint))
         Spacer(Modifier.weight(1f))
     }
 }

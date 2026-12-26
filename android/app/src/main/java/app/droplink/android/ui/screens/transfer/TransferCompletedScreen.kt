@@ -42,6 +42,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import it.adaptit.droplink.R
 import androidx.core.content.FileProvider
@@ -310,12 +311,12 @@ private fun CompletedHero(title: String, fileCount: Int, totalBytes: Long, elaps
     }
 }
 
-private fun subtitle(fileCount: Int, totalBytes: Long, elapsedSecs: Long): String {
-    val sizeStr = if (totalBytes > 0) formatBytes(totalBytes) else null
-    val verb = if (fileCount == 1) "consegnato" else "consegnati"
-    val base = if (sizeStr != null) "$fileCount file · $sizeStr $verb" else "$fileCount file $verb"
-    return if (elapsedSecs > 0) "$base in ${elapsedSecs}s" else base
-}
+@Composable
+private fun subtitle(fileCount: Int, totalBytes: Long, elapsedSecs: Long): String = listOfNotNull(
+    pluralStringResource(R.plurals.files, fileCount, fileCount),
+    if (totalBytes > 0) formatBytes(totalBytes) else null,
+    if (elapsedSecs > 0) "${elapsedSecs}s" else null,
+).joinToString(" · ")
 
 @Composable
 private fun StatsRow(filesDone: Int, filesTotal: Int, avgBps: Long, elapsedSecs: Long) {

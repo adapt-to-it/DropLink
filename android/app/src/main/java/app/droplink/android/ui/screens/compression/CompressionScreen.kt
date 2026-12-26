@@ -24,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -34,6 +35,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.droplink.android.ui.components.AmbientBackground
 import app.droplink.android.ui.theme.DLColors
+import it.adaptit.droplink.R
 
 /**
  * Schermata "Preparando il file" — porting di
@@ -77,7 +79,7 @@ fun CompressionScreen(
             // Title gradient
             Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                 Text(
-                    text = state.title.ifBlank { "Preparando il file" },
+                    text = stringResource(R.string.preparing_title),
                     fontSize = 32.sp,
                     fontWeight = FontWeight.ExtraBold,
                     letterSpacing = (-0.8).sp,
@@ -111,7 +113,7 @@ fun CompressionScreen(
 
                 if (state.total > 0) {
                     Text(
-                        text = "${state.processed.coerceAtLeast(1)} di ${state.total} file",
+                        text = stringResource(R.string.preparing_count, state.processed.coerceAtLeast(1), state.total),
                         color = DLColors.OnSurface,
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Medium,
@@ -140,7 +142,7 @@ fun CompressionScreen(
                     .padding(horizontal = 20.dp, vertical = 12.dp),
             ) {
                 Text(
-                    text = "Annulla",
+                    text = stringResource(R.string.button_cancel),
                     color = DLColors.Danger,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.SemiBold,
