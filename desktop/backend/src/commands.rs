@@ -343,7 +343,8 @@ pub fn reveal_in_explorer(path: String) -> Result<(), String> {
         const CREATE_NO_WINDOW: u32 = 0x08000000;
         if p.is_file() {
             std::process::Command::new("explorer")
-                .args(["/select,", &path])
+                // Con «/» nel percorso, o virgole senza virgolette, explorer apre un'altra cartella.
+                .raw_arg(format!("/select,\"{}\"", path.replace('/', "\\")))
                 .creation_flags(CREATE_NO_WINDOW)
                 .spawn()
                 .map_err(|e| format!("Cannot open explorer: {}", e))?;
