@@ -234,4 +234,30 @@
         <item quantity="many">%1$d file</item>
         <item quantity="other">%1$d file</item>
     </plurals>
+
+    <!-- Appunti condivisi -->
+    <string name="clip_section">APPUNTI CONDIVISI</string>
+    <string name="clip_title">Appunti condivisi</string>
+    <string name="clip_subtitle">Ciò che copi sugli altri dispositivi arriva quando apri DropLink</string>
+    <string name="clip_devices">DISPOSITIVI ABBINATI</string>
+    <string name="clip_no_devices">Nessun dispositivo abbinato</string>
+    <string name="clip_nearby">VICINI</string>
+    <string name="clip_nearby_hint">Apri Impostazioni → Appunti sull\'altro dispositivo</string>
+    <string name="clip_pairing">ABBINAMENTO</string>
+    <string name="clip_pair">Abbina</string>
+    <string name="clip_remove">Rimuovi</string>
+    <string name="clip_code_hint">Conferma solo se il codice è uguale sui due dispositivi</string>
+    <string name="clip_waiting">In attesa dell\'altro dispositivo…</string>
+    <string name="clip_send">Invia appunti</string>
+    <string name="clip_sent">Appunti inviati</string>
+    <string name="clip_send_failed">Appunti non inviati</string>
+    <string name="clip_copied">Copiato negli appunti</string>
+    <string name="clip_err_not_ready">Sull\'altro dispositivo apri Impostazioni → Appunti oppure premi Riprova</string>
+    <string name="clip_err_busy">L\'altro dispositivo sta già abbinando un altro computer</string>
+    <string name="clip_err_rejected">L\'altro dispositivo ha rifiutato l\'abbinamento</string>
+    <string name="clip_err_cancelled">Annullato</string>
+    <string name="clip_err_timeout">Tempo scaduto: abbinamento non confermato</string>
+    <string name="clip_err_unreachable">L\'altro dispositivo non è raggiungibile</string>
+    <string name="clip_err_unsupported">L\'altro dispositivo usa una versione vecchia di DropLink che non supporta gli appunti condivisi</string>
+    <string name="clip_err_other">Operazione non riuscita</string>
 </resources>

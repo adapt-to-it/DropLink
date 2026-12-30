@@ -11,6 +11,7 @@
 		0B256F844D30A986D9FEFE33 /* LiveDot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F22383792DBFDA9CA611084 /* LiveDot.swift */; };
 		0CB9EEC2AB7080717F9864A2 /* RemoteReceiveSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 643A3797A1A5EE3756743D71 /* RemoteReceiveSection.swift */; };
 		0D04FEAA6EA6E6655AD0F2F8 /* CoreManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E73ED81FA02CD1C55B4F46B6 /* CoreManager.swift */; };
+		E805BF0835A6B1881CA68961 /* ClipboardManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28767BF6EFF3F66749737097 /* ClipboardManager.swift */; };
 		0D04FEAA6EA6E6655AD0F2F9 /* ActionState.swift in Sources */ = {isa = PBXBuildFile; fileRef = E73ED81FA02CD1C55B4F46B7 /* ActionState.swift */; };
 		127EA1CBC0A9F4F5A675BC15 /* GlassCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B3719CBF2B4F57DDF8FF78C /* GlassCard.swift */; };
 		12C0FEAA6E0F87FACC32EBF5 /* AppHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEBF2C2F4F472948974C4848 /* AppHeader.swift */; };
@@ -89,6 +90,7 @@
 		D9A2B27374918B50F684A338 /* DiscoveryManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89C945622908C988E8B62FF7 /* DiscoveryManager.swift */; };
 		DA17703374D60D28FC753B72 /* ProgressRing.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEA238E1C1C9F82C631628BA /* ProgressRing.swift */; };
 		DEF286159C6F1F22D3CCB935 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14B43728846D38449FD04C83 /* SettingsView.swift */; };
+		ED6606A11B4754D2BBAC5A26 /* ClipboardCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F5B1FEE47EFA2FDA191AFFC /* ClipboardCard.swift */; };
 		DF3B57D6CA6425AFD5711BE9 /* ContentViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADBB1C4067287E4BCDA8C6AB /* ContentViewModel.swift */; };
 		E409CC96285422CE9A04A8D0 /* TransferFailedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2524A471275D282839DEC051 /* TransferFailedView.swift */; };
 		EBF06B34E4F1B43C327212ED /* LiveActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD8234128B4A22ED095537B2 /* LiveActivityManager.swift */; };
@@ -154,6 +156,7 @@
 		0B3719CBF2B4F57DDF8FF78C /* GlassCard.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GlassCard.swift; sourceTree = "<group>"; };
 		1050DC76FE9C4864B48944B1 /* BitBuffer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = BitBuffer.swift; path = Views/Helpers/QRCodeGenerator/BitBuffer.swift; sourceTree = SOURCE_ROOT; };
 		14B43728846D38449FD04C83 /* SettingsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SettingsView.swift; path = Views/Settings/SettingsView.swift; sourceTree = SOURCE_ROOT; };
+		4F5B1FEE47EFA2FDA191AFFC /* ClipboardCard.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ClipboardCard.swift; path = Views/Settings/ClipboardCard.swift; sourceTree = SOURCE_ROOT; };
 		15FCB4E50A0D247F787754DB /* DLFont.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DLFont.swift; path = Views/DesignSystem/DLFont.swift; sourceTree = "<group>"; };
 		182A8B380BB83E71D76F4570 /* APisolationInfoBanner.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = APisolationInfoBanner.swift; path = Views/Share/APisolationInfoBanner.swift; sourceTree = SOURCE_ROOT; };
 		1CC2072F5841D6FA6F934CED /* TransferLiveActivityWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TransferLiveActivityWidget.swift; path = TransferWidget/TransferLiveActivityWidget.swift; sourceTree = SOURCE_ROOT; };
@@ -234,6 +237,7 @@
 		DD8234128B4A22ED095537B2 /* LiveActivityManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LiveActivityManager.swift; path = Utilities/LiveActivityManager.swift; sourceTree = SOURCE_ROOT; };
 		E1F20304A7B8C9D0A5B6C7D8 /* WaitingAcceptView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = WaitingAcceptView.swift; path = Views/Share/WaitingAcceptView.swift; sourceTree = SOURCE_ROOT; };
 		E73ED81FA02CD1C55B4F46B6 /* CoreManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = CoreManager.swift; path = Core/CoreManager.swift; sourceTree = SOURCE_ROOT; };
+		28767BF6EFF3F66749737097 /* ClipboardManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ClipboardManager.swift; path = Core/ClipboardManager.swift; sourceTree = SOURCE_ROOT; };
 		E73ED81FA02CD1C55B4F46B7 /* ActionState.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ActionState.swift; path = Core/ActionState.swift; sourceTree = SOURCE_ROOT; };
 		EC6B92D34170451696373833 /* QuickLookPreview.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = QuickLookPreview.swift; path = Views/Helpers/QuickLookPreview.swift; sourceTree = SOURCE_ROOT; };
 		ED8381B39E62B334B26943BC /* AppLogger.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AppLogger.swift; path = Shared/AppLogger.swift; sourceTree = SOURCE_ROOT; };
@@ -335,6 +339,7 @@
 			isa = PBXGroup;
 			children = (
 				14B43728846D38449FD04C83 /* SettingsView.swift */,
+				4F5B1FEE47EFA2FDA191AFFC /* ClipboardCard.swift */,
 			);
 			name = Settings;
 			path = Views/Settings;
@@ -540,6 +545,7 @@
 			isa = PBXGroup;
 			children = (
 				E73ED81FA02CD1C55B4F46B6 /* CoreManager.swift */,
+				28767BF6EFF3F66749737097 /* ClipboardManager.swift */,
 				E73ED81FA02CD1C55B4F46B7 /* ActionState.swift */,
 			);
 			name = Core;
@@ -757,6 +763,7 @@
 				C1896787FA8488591D6DC814 /* AppDelegate.swift in Sources */,
 				5A11AA06A0338FB1B63580E1 /* DropLinkiOSApp.swift in Sources */,
 				0D04FEAA6EA6E6655AD0F2F8 /* CoreManager.swift in Sources */,
+				E805BF0835A6B1881CA68961 /* ClipboardManager.swift in Sources */,
 				0D04FEAA6EA6E6655AD0F2F9 /* ActionState.swift in Sources */,
 				D9A2B27374918B50F684A338 /* DiscoveryManager.swift in Sources */,
 				560902569E3E731F73173684 /* FilePickerManager.swift in Sources */,
@@ -832,6 +839,7 @@
 				FADA8982EBF1712F0EBE8DB1 /* ShareModeCardDL.swift in Sources */,
 				E409CC96285422CE9A04A8D0 /* TransferFailedView.swift in Sources */,
 				DEF286159C6F1F22D3CCB935 /* SettingsView.swift in Sources */,
+				ED6606A11B4754D2BBAC5A26 /* ClipboardCard.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

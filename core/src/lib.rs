@@ -1070,6 +1070,16 @@ pub extern "C" fn droplink_resume_heartbeat() {
     std::thread::spawn(server::reopen_closed_sockets);
 }
 
+/// Appunti condivisi: esegue il comando JSON e ritorna lo stato (vedi `clipboard::command`).
+/// Il chiamante deve liberare la stringa con `droplink_free_string()`.
+///
+/// # Safety
+/// `json` deve essere null oppure un puntatore valido a una stringa C terminata da NUL.
+#[no_mangle]
+pub unsafe extern "C" fn droplink_clipboard(json: *const c_char) -> *mut c_char {
+    string_to_c(&clipboard::command(unsafe { cstr_to_str(json) }.unwrap_or("")))
+}
+
 // ─── Network orchestrator FFI ────────────────────────────────────────────────
 
 /// Notifica il NetworkOrchestrator di un cambiamento di rete.

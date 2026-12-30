@@ -234,4 +234,30 @@
         <item quantity="one">%1$d file</item>
         <item quantity="other">%1$d files</item>
     </plurals>
+
+    <!-- Appunti condivisi -->
+    <string name="clip_section">SHARED CLIPBOARD</string>
+    <string name="clip_title">Shared clipboard</string>
+    <string name="clip_subtitle">What you copy on your other devices arrives when you open DropLink</string>
+    <string name="clip_devices">PAIRED DEVICES</string>
+    <string name="clip_no_devices">No paired devices</string>
+    <string name="clip_nearby">NEARBY</string>
+    <string name="clip_nearby_hint">Open Settings → Clipboard on the other device</string>
+    <string name="clip_pairing">PAIRING</string>
+    <string name="clip_pair">Pair</string>
+    <string name="clip_remove">Remove</string>
+    <string name="clip_code_hint">Confirm only if the code is the same on both devices</string>
+    <string name="clip_waiting">Waiting for the other device…</string>
+    <string name="clip_send">Send clipboard</string>
+    <string name="clip_sent">Clipboard sent</string>
+    <string name="clip_send_failed">Clipboard not sent</string>
+    <string name="clip_copied">Copied to clipboard</string>
+    <string name="clip_err_not_ready">On the other device, open Settings → Clipboard or press Retry</string>
+    <string name="clip_err_busy">The other device is already pairing with another computer</string>
+    <string name="clip_err_rejected">The other device declined the pairing</string>
+    <string name="clip_err_cancelled">Cancelled</string>
+    <string name="clip_err_timeout">Timed out: pairing not confirmed</string>
+    <string name="clip_err_unreachable">The other device can\'t be reached</string>
+    <string name="clip_err_unsupported">The other device has an old version of DropLink without shared clipboard</string>
+    <string name="clip_err_other">Operation failed</string>
 </resources>

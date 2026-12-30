@@ -292,6 +292,16 @@ pub enum DropLinkEvent {
         /// Con `error`: `not_ready` | `busy` | `rejected` | `cancelled` | `timeout` | `unreachable` | `unsupported`.
         error: Option<String>,
     },
+    /// Esito di un invio, uno per dispositivo. `peer_name` vuoto: non è partito verso nessuno.
+    #[serde(rename = "clipboard_sent")]
+    ClipboardSent { peer_name: String, ok: bool },
+    /// Solo app mobili: contenuto ricevuto, nel file `path`. L'app lo mette negli appunti.
+    #[serde(rename = "clipboard_received")]
+    ClipboardReceived {
+        /// `text` | `png`.
+        kind: String,
+        path: String,
+    },
 }
 
 // ── Callback Registration ───────────────────────────────────

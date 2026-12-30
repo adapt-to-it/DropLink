@@ -234,4 +234,30 @@
         <item quantity="one">%1$d αρχείο</item>
         <item quantity="other">%1$d αρχεία</item>
     </plurals>
+
+    <!-- Appunti condivisi -->
+    <string name="clip_section">ΚΟΙΝΟ ΠΡΟΧΕΙΡΟ</string>
+    <string name="clip_title">Κοινό πρόχειρο</string>
+    <string name="clip_subtitle">Ό,τι αντιγράφετε στις άλλες συσκευές έρχεται όταν ανοίγετε το DropLink</string>
+    <string name="clip_devices">ΣΥΖΕΥΓΜΕΝΕΣ ΣΥΣΚΕΥΕΣ</string>
+    <string name="clip_no_devices">Καμία συζευγμένη συσκευή</string>
+    <string name="clip_nearby">ΚΟΝΤΑ</string>
+    <string name="clip_nearby_hint">Άνοιξε Ρυθμίσεις → Πρόχειρο στην άλλη συσκευή</string>
+    <string name="clip_pairing">ΣΥΖΕΥΞΗ</string>
+    <string name="clip_pair">Σύζευξη</string>
+    <string name="clip_remove">Αφαίρεση</string>
+    <string name="clip_code_hint">Επιβεβαίωσε μόνο αν ο κωδικός είναι ίδιος και στις δύο συσκευές</string>
+    <string name="clip_waiting">Αναμονή για την άλλη συσκευή…</string>
+    <string name="clip_send">Αποστολή προχείρου</string>
+    <string name="clip_sent">Το πρόχειρο στάλθηκε</string>
+    <string name="clip_send_failed">Το πρόχειρο δεν στάλθηκε</string>
+    <string name="clip_copied">Αντιγράφηκε στο πρόχειρο</string>
+    <string name="clip_err_not_ready">Στην άλλη συσκευή, άνοιξε Ρυθμίσεις → Πρόχειρο ή πάτησε Επανάληψη</string>
+    <string name="clip_err_busy">Η άλλη συσκευή κάνει ήδη σύζευξη με άλλον υπολογιστή</string>
+    <string name="clip_err_rejected">Η άλλη συσκευή απέρριψε τη σύζευξη</string>
+    <string name="clip_err_cancelled">Ακυρώθηκε</string>
+    <string name="clip_err_timeout">Έληξε ο χρόνος: η σύζευξη δεν επιβεβαιώθηκε</string>
+    <string name="clip_err_unreachable">Η άλλη συσκευή δεν είναι προσβάσιμη</string>
+    <string name="clip_err_unsupported">Η άλλη συσκευή έχει παλιά έκδοση του DropLink χωρίς κοινό πρόχειρο</string>
+    <string name="clip_err_other">Η ενέργεια απέτυχε</string>
 </resources>

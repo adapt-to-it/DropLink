@@ -235,4 +235,30 @@
         <item quantity="many">%1$d archivos</item>
         <item quantity="other">%1$d archivos</item>
     </plurals>
+
+    <!-- Appunti condivisi -->
+    <string name="clip_section">PORTAPAPELES COMPARTIDO</string>
+    <string name="clip_title">Portapapeles compartido</string>
+    <string name="clip_subtitle">Lo que copias en tus otros dispositivos llega al abrir DropLink</string>
+    <string name="clip_devices">DISPOSITIVOS VINCULADOS</string>
+    <string name="clip_no_devices">Ningún dispositivo vinculado</string>
+    <string name="clip_nearby">CERCANOS</string>
+    <string name="clip_nearby_hint">Abre Ajustes → Portapapeles en el otro dispositivo</string>
+    <string name="clip_pairing">VINCULACIÓN</string>
+    <string name="clip_pair">Vincular</string>
+    <string name="clip_remove">Eliminar</string>
+    <string name="clip_code_hint">Confirma solo si el código es igual en los dos dispositivos</string>
+    <string name="clip_waiting">Esperando al otro dispositivo…</string>
+    <string name="clip_send">Enviar portapapeles</string>
+    <string name="clip_sent">Portapapeles enviado</string>
+    <string name="clip_send_failed">Portapapeles no enviado</string>
+    <string name="clip_copied">Copiado al portapapeles</string>
+    <string name="clip_err_not_ready">En el otro dispositivo, abre Ajustes → Portapapeles o pulsa Reintentar</string>
+    <string name="clip_err_busy">El otro dispositivo ya se está vinculando con otro ordenador</string>
+    <string name="clip_err_rejected">El otro dispositivo rechazó la vinculación</string>
+    <string name="clip_err_cancelled">Cancelado</string>
+    <string name="clip_err_timeout">Tiempo agotado: emparejamiento no confirmado</string>
+    <string name="clip_err_unreachable">No se puede acceder al otro dispositivo</string>
+    <string name="clip_err_unsupported">El otro dispositivo usa una versión antigua de DropLink sin portapapeles compartido</string>
+    <string name="clip_err_other">La operación ha fallado</string>
 </resources>

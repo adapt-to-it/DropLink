@@ -271,6 +271,10 @@ class JniCoreBridge : CoreBridge {
         nativeReplayEventSnapshot()
     }
 
+    override suspend fun clipboard(request: JSONObject): JSONObject = withContext(Dispatchers.IO) {
+        JSONObject(nativeClipboard(request.toString()))
+    }
+
     override suspend fun getConfig(): CoreConfig = withContext(Dispatchers.IO) {
         parseConfig(nativeGetConfig())
     }
@@ -385,6 +389,7 @@ class JniCoreBridge : CoreBridge {
     private external fun nativeLastRemoteTransport(): String
     private external fun nativeRemoteReconnect(): Int
     private external fun nativeReplayEventSnapshot()
+    private external fun nativeClipboard(json: String): String
     private external fun nativeGetConfig(): String
     private external fun nativeUpdateConfig(json: String): Int
     private external fun nativeWebUpdateCheckAndApply(installDir: String?): String
@@ -581,6 +586,15 @@ private fun parseEvent(json: String): CoreEvent? {
         "service_resume_requested" -> CoreEvent.ServiceResumeRequested
 
         "network_snapshot_changed" -> CoreEvent.NetworkChanged
+
+        "clipboard_pair_state" -> CoreEvent.ClipboardPairState(
+            phase = d.optString("phase"),
+            peerName = d.optString("peer_name"),
+            code = if (d.isNull("code")) null else d.optString("code"),
+            error = if (d.isNull("error")) null else d.optString("error"),
+        )
+        "clipboard_sent" -> CoreEvent.ClipboardSent(d.optString("peer_name"), d.optBoolean("ok"))
+        "clipboard_received" -> CoreEvent.ClipboardReceived(d.optString("kind"), d.optString("path"))
 
         "ap_isolation_changed" -> CoreEvent.ApIsolationChanged(
             status = d.optString("status"),

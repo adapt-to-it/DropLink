@@ -86,7 +86,7 @@
     busy: "L'altro dispositivo sta già abbinando un altro computer",
     rejected: "L'altro dispositivo ha rifiutato l'abbinamento",
     cancelled: 'Annullato',
-    timeout: "Tempo scaduto: l'altro dispositivo non ha risposto",
+    timeout: "Tempo scaduto: abbinamento non confermato",
     unreachable: "L'altro dispositivo non è raggiungibile",
     unsupported: "L'altro dispositivo usa una versione vecchia di DropLink che non supporta gli appunti condivisi",
   };

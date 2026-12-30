@@ -238,4 +238,30 @@
         <item quantity="many">%1$d ملفًا</item>
         <item quantity="other">%1$d ملف</item>
     </plurals>
+
+    <!-- Appunti condivisi -->
+    <string name="clip_section">الحافظة المشتركة</string>
+    <string name="clip_title">الحافظة المشتركة</string>
+    <string name="clip_subtitle">ما تنسخه على أجهزتك الأخرى يصل عند فتح DropLink</string>
+    <string name="clip_devices">الأجهزة المقترنة</string>
+    <string name="clip_no_devices">لا توجد أجهزة مقترنة</string>
+    <string name="clip_nearby">بالقرب</string>
+    <string name="clip_nearby_hint">افتح الإعدادات ← الحافظة على الجهاز الآخر</string>
+    <string name="clip_pairing">الاقتران</string>
+    <string name="clip_pair">إقران</string>
+    <string name="clip_remove">إزالة</string>
+    <string name="clip_code_hint">أكّد فقط إذا كان الرمز متطابقًا على الجهازين</string>
+    <string name="clip_waiting">في انتظار الجهاز الآخر…</string>
+    <string name="clip_send">إرسال الحافظة</string>
+    <string name="clip_sent">تم إرسال الحافظة</string>
+    <string name="clip_send_failed">لم يتم إرسال الحافظة</string>
+    <string name="clip_copied">تم النسخ إلى الحافظة</string>
+    <string name="clip_err_not_ready">على الجهاز الآخر، افتح الإعدادات ← الحافظة أو اضغط إعادة المحاولة</string>
+    <string name="clip_err_busy">الجهاز الآخر يقترن حاليًا بحاسوب آخر</string>
+    <string name="clip_err_rejected">رفض الجهاز الآخر الاقتران</string>
+    <string name="clip_err_cancelled">تم الإلغاء</string>
+    <string name="clip_err_timeout">انتهت المهلة: لم يتم تأكيد الاقتران</string>
+    <string name="clip_err_unreachable">يتعذر الوصول إلى الجهاز الآخر</string>
+    <string name="clip_err_unsupported">يستخدم الجهاز الآخر إصدارًا قديمًا من DropLink لا يدعم الحافظة المشتركة</string>
+    <string name="clip_err_other">فشلت العملية</string>
 </resources>

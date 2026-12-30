@@ -12,7 +12,7 @@ use std::future::Future;
 use std::path::Path;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, OnceLock};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use anyhow::{Context, Result};
 use quinn::{Connection, RecvStream, SendStream};
@@ -34,6 +34,10 @@ const STEP: Duration = Duration::from_secs(10);
 const ANSWER: Duration = Duration::from_secs(60);
 const BODY: Duration = Duration::from_secs(30);
 const CLOSING: Duration = Duration::from_secs(2);
+/// Per quanto l'ultima copia resta disponibile a un telefono che era sospeso quando è partita.
+const KEEP: Duration = Duration::from_secs(120);
+/// Per quanto `pull` aspetta che i dispositivi abbinati ricompaiano in rete, in secondi.
+const PULL_WAIT: u32 = 10;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Clip {
@@ -105,6 +109,7 @@ static STORE: OnceLock<Mutex<Store>> = OnceLock::new();
 static PAIRING_MODE: AtomicBool = AtomicBool::new(false);
 static SLOT: Mutex<Option<Slot>> = Mutex::new(None);
 static LAST_RECEIVED: Mutex<Option<[u8; 32]>> = Mutex::new(None);
+static LAST_COPY: Mutex<Option<(Instant, Arc<Clip>)>> = Mutex::new(None);
 static SENDING: Mutex<Vec<tokio::task::JoinHandle<()>>> = Mutex::new(Vec::new());
 
 fn lock<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
@@ -145,6 +150,7 @@ pub fn state() -> Value {
 }
 
 pub fn set_enabled(on: bool) {
+    *lock(&LAST_COPY) = None;
     update(|s| s.enabled = on);
 }
 
@@ -412,10 +418,14 @@ fn is_echo(last: &mut Option<[u8; 32]>, hash: [u8; 32]) -> bool {
 pub fn send(clip: Clip) {
     let s = store().clone();
     let len = clip.parts().1.len();
-    if is_echo(&mut lock(&LAST_RECEIVED), clip.hash()) || !s.enabled || len == 0 || len > MAX_BYTES {
+    if is_echo(&mut lock(&LAST_RECEIVED), clip.hash()) || !s.enabled {
         return;
     }
+    if len == 0 || len > MAX_BYTES {
+        return emit_sent("", false);
+    }
     let clip = Arc::new(clip);
+    *lock(&LAST_COPY) = Some((Instant::now(), clip.clone()));
     let mut sending = lock(&SENDING);
     sending.drain(..).for_each(|t| t.abort());
     for peer in crate::peer_manager::peers() {
@@ -431,6 +441,7 @@ pub fn send(clip: Clip) {
                 status
             }
             .await;
+            emit_sent(&peer.display_name, sent.as_deref().is_ok_and(|status| status == "ok"));
             match sent.as_deref() {
                 Ok("unpaired") => unpair(&peer.cert_fingerprint),
                 Ok(_) => {}
@@ -438,6 +449,78 @@ pub fn send(clip: Clip) {
             }
         }));
     }
+    if sending.is_empty() {
+        emit_sent("", false);
+    }
+}
+
+fn emit_sent(peer_name: &str, ok: bool) {
+    emit(DropLinkEvent::ClipboardSent { peer_name: peer_name.into(), ok });
+}
+
+/// Chiede ai dispositivi abbinati l'ultima copia, se ha meno di `KEEP`: un telefono sospeso non l'ha
+/// ricevuta. Aspetta che ricompaiano in rete e consegna la più recente. Ritorna subito.
+pub fn pull() {
+    get_runtime().spawn(async {
+        let mut asked: Vec<String> = Vec::new();
+        let mut best = u64::MAX;
+        for _ in 0..PULL_WAIT {
+            let s = store().clone();
+            for peer in crate::peer_manager::peers() {
+                let fp = peer.cert_fingerprint;
+                if !s.enabled || asked.contains(&fp) || !s.devices.iter().any(|d| d.enabled && d.id == fp) {
+                    continue;
+                }
+                let got = async {
+                    let (conn, _) = connect(&peer.ip, peer.port, &fp).await?;
+                    let got = fetch(&conn).await;
+                    conn.close(0u32.into(), b"clip");
+                    got
+                }
+                .await;
+                match got {
+                    Ok(Some((age, clip))) if age < best => {
+                        best = age;
+                        if *lock(&LAST_RECEIVED) != Some(clip.hash()) {
+                            let _ = deliver(clip).await;
+                        }
+                    }
+                    Ok(_) => {}
+                    Err(e) => {
+                        tracing::debug!("[CLIPBOARD] Richiesta a {} non riuscita: {}", peer.ip, e);
+                        continue;
+                    }
+                }
+                asked.push(fp);
+            }
+            tokio::time::sleep(Duration::from_secs(1)).await;
+        }
+    });
+}
+
+/// Lato di chi chiede l'ultima copia. Ritorna anche da quanti millisecondi è stata fatta.
+async fn fetch(conn: &Connection) -> Result<Option<(u64, Clip)>> {
+    let (mut send, mut recv) = conn.open_bi().await?;
+    write_header(&mut send, OP_CLIPBOARD, &json!({ "kind": "pull" })).await?;
+    let meta = timeout(STEP, read_response(&mut recv)).await??;
+    if meta["status"] != "ok" {
+        return Ok(None);
+    }
+    let len = clip_len(&meta).map_err(anyhow::Error::msg)?;
+    Ok(Some((meta["age"].as_u64().unwrap_or(u64::MAX - 1), read_body(&mut recv, &meta, len).await?)))
+}
+
+/// Risponde a `fetch` con l'ultima copia fatta qui.
+async fn serve(send: &mut SendStream, last: Option<(Instant, Arc<Clip>)>) -> Result<()> {
+    let Some((at, clip)) = last.filter(|(at, _)| at.elapsed() < KEEP) else {
+        return write_response(send, &json!({ "status": "none" })).await;
+    };
+    let (kind, bytes) = clip.parts();
+    let age = at.elapsed().as_millis() as u64;
+    write_frame(send, &json!({ "status": "ok", "kind": kind, "len": bytes.len(), "age": age })).await?;
+    timeout(BODY, send.write_all(bytes)).await??;
+    send.finish()?;
+    Ok(())
 }
 
 /// Propone il contenuto e lo invia solo se l'altro risponde "ok". Ritorna la risposta.
@@ -460,12 +543,17 @@ async fn transmit(conn: &Connection, clip: &Clip) -> Result<String> {
     Ok(status)
 }
 
-/// Decide su un contenuto in arrivo prima di leggerlo: Ok(byte da leggere) o la risposta di rifiuto.
-fn decide_clip(s: &Store, has_handler: bool, fp: Option<&str>, meta: &Value) -> Result<usize, &'static str> {
+/// Ok se il dispositivo `fp` può scambiare appunti con noi, altrimenti la risposta di rifiuto.
+fn allowed(s: &Store, has_handler: bool, fp: Option<&str>) -> Result<(), &'static str> {
     let device = s.devices.iter().find(|d| Some(d.id.as_str()) == fp).ok_or("unpaired")?;
     if !s.enabled || !device.enabled || !has_handler {
         return Err("off");
     }
+    Ok(())
+}
+
+/// Byte da leggere, o la risposta di rifiuto.
+fn clip_len(meta: &Value) -> Result<usize, &'static str> {
     let len = meta["len"].as_u64().unwrap_or(0) as usize;
     if len == 0 || len > MAX_BYTES || !matches!(meta["kind"].as_str(), Some("text" | "png")) {
         return Err("invalid");
@@ -473,19 +561,14 @@ fn decide_clip(s: &Store, has_handler: bool, fp: Option<&str>, meta: &Value) -> 
     Ok(len)
 }
 
-pub(crate) async fn handle_clip(mut send: SendStream, mut recv: RecvStream, conn: Connection) -> Result<()> {
-    let meta = read_metadata(&mut recv).await?;
-    let fp = client_fingerprint(&conn);
-    let decision = decide_clip(&store(), HANDLER.get().is_some(), fp.as_deref(), &meta);
-    let len = match decision {
-        Ok(len) => len,
-        Err(status) => return write_response(&mut send, &json!({ "status": status })).await,
-    };
-    write_frame(&mut send, &json!({ "status": "ok" })).await?;
+async fn read_body(recv: &mut RecvStream, meta: &Value, len: usize) -> Result<Clip> {
     let mut body = vec![0u8; len];
     timeout(BODY, recv.read_exact(&mut body)).await??;
-    let _ = send.finish();
-    let clip = if meta["kind"] == "text" { Clip::Text(String::from_utf8(body)?) } else { Clip::Png(body) };
+    Ok(if meta["kind"] == "text" { Clip::Text(String::from_utf8(body)?) } else { Clip::Png(body) })
+}
+
+/// Consegna all'app un contenuto ricevuto.
+async fn deliver(clip: Clip) -> Result<()> {
     *lock(&LAST_RECEIVED) = Some(clip.hash());
     tokio::task::spawn_blocking(move || {
         if let Some(handler) = HANDLER.get() {
@@ -494,6 +577,78 @@ pub(crate) async fn handle_clip(mut send: SendStream, mut recv: RecvStream, conn
     })
     .await?;
     Ok(())
+}
+
+pub(crate) async fn handle_clip(mut send: SendStream, mut recv: RecvStream, conn: Connection) -> Result<()> {
+    let meta = read_metadata(&mut recv).await?;
+    let fp = client_fingerprint(&conn);
+    let access = allowed(&store(), HANDLER.get().is_some(), fp.as_deref());
+    if access.is_ok() && meta["kind"] == "pull" {
+        let last = lock(&LAST_COPY).clone();
+        return serve(&mut send, last).await;
+    }
+    let len = match access.and_then(|_| clip_len(&meta)) {
+        Ok(len) => len,
+        Err(status) => return write_response(&mut send, &json!({ "status": status })).await,
+    };
+    write_frame(&mut send, &json!({ "status": "ok" })).await?;
+    let clip = read_body(&mut recv, &meta, len).await?;
+    let _ = send.finish();
+    deliver(clip).await
+}
+
+// ─── App mobili ────────────────────────────────────────────────
+
+/// Unico punto d'ingresso di iOS e Android: esegue `cmd` e ritorna `state()` come JSON.
+///   `listen {dir}`: chi riceve scrive il contenuto in un file di `dir` ed emette `ClipboardReceived`;
+///   `enable {on}`, `device {id, on}`, `unpair {id}`, `pairing {on}`, `pair {ip, port}`, `answer {on}`;
+///   `send {text}` o `send {path}` (PNG, il file viene cancellato); `pull`; `state`.
+pub fn command(request: &str) -> String {
+    let r: Value = serde_json::from_str(request).unwrap_or_default();
+    let text = |key: &str| r[key].as_str().unwrap_or_default();
+    let on = r["on"] == true;
+    match text("cmd") {
+        "listen" => {
+            let dir = std::path::PathBuf::from(text("dir"));
+            on_receive(move |clip| receive_to_file(&dir, clip));
+        }
+        "enable" => set_enabled(on),
+        "device" => set_device_enabled(text("id"), on),
+        "unpair" => unpair(text("id")),
+        "pairing" => set_pairing_mode(on),
+        "pair" => pair_start(text("ip"), r["port"].as_u64().unwrap_or(0) as u16),
+        "answer" => pair_answer(on),
+        "send" => {
+            // Qui l'invio è un gesto dell'utente: vale anche per un contenuto appena ricevuto.
+            *lock(&LAST_RECEIVED) = None;
+            let path = text("path");
+            let clip = if path.is_empty() { Clip::Text(text("text").into()) } else { Clip::Png(std::fs::read(path).unwrap_or_default()) };
+            let _ = std::fs::remove_file(path);
+            get_runtime().spawn(async {
+                // App appena aperta: i dispositivi abbinati possono non essere ancora ricomparsi in rete.
+                for _ in 0..PULL_WAIT {
+                    let s = store().clone();
+                    if crate::peer_manager::peers().iter().any(|p| s.devices.iter().any(|d| d.enabled && d.id == p.cert_fingerprint)) {
+                        break;
+                    }
+                    tokio::time::sleep(Duration::from_secs(1)).await;
+                }
+                send(clip);
+            });
+        }
+        "pull" => pull(),
+        _ => {}
+    }
+    state().to_string()
+}
+
+fn receive_to_file(dir: &Path, clip: Clip) {
+    let (kind, bytes) = clip.parts();
+    let path = dir.join(format!("{}.{kind}", uuid::Uuid::new_v4()));
+    match std::fs::create_dir_all(dir).and_then(|_| std::fs::write(&path, bytes)) {
+        Ok(()) => emit(DropLinkEvent::ClipboardReceived { kind: kind.into(), path: path.to_string_lossy().into() }),
+        Err(e) => tracing::warn!("[CLIPBOARD] Scrittura non riuscita: {}", e),
+    }
 }
 
 #[cfg(test)]
@@ -558,19 +713,36 @@ mod tests {
     fn decide_prima_di_leggere() {
         let mut s = Store { enabled: true, ..Default::default() };
         s.add("aa", "PC");
-        let ok = json!({ "kind": "text", "len": 3 });
-        assert_eq!(decide_clip(&s, true, Some("aa"), &ok), Ok(3));
-        assert_eq!(decide_clip(&s, true, Some("bb"), &ok), Err("unpaired"));
-        assert_eq!(decide_clip(&s, true, None, &ok), Err("unpaired"));
-        assert_eq!(decide_clip(&s, false, Some("aa"), &ok), Err("off"));
-        assert_eq!(decide_clip(&s, true, Some("aa"), &json!({ "kind": "text", "len": 0 })), Err("invalid"));
-        assert_eq!(decide_clip(&s, true, Some("aa"), &json!({ "kind": "text", "len": MAX_BYTES + 1 })), Err("invalid"));
-        assert_eq!(decide_clip(&s, true, Some("aa"), &json!({ "kind": "exe", "len": 3 })), Err("invalid"));
+        assert_eq!(allowed(&s, true, Some("aa")), Ok(()));
+        assert_eq!(allowed(&s, true, Some("bb")), Err("unpaired"));
+        assert_eq!(allowed(&s, true, None), Err("unpaired"));
+        assert_eq!(allowed(&s, false, Some("aa")), Err("off"));
         s.devices[0].enabled = false;
-        assert_eq!(decide_clip(&s, true, Some("aa"), &ok), Err("off"));
+        assert_eq!(allowed(&s, true, Some("aa")), Err("off"));
         s.devices[0].enabled = true;
         s.enabled = false;
-        assert_eq!(decide_clip(&s, true, Some("aa"), &ok), Err("off"));
+        assert_eq!(allowed(&s, true, Some("aa")), Err("off"));
+        assert_eq!(clip_len(&json!({ "kind": "text", "len": 3 })), Ok(3));
+        for bad in [json!({ "kind": "text", "len": 0 }), json!({ "kind": "text", "len": MAX_BYTES + 1 }), json!({ "kind": "exe", "len": 3 })] {
+            assert_eq!(clip_len(&bad), Err("invalid"));
+        }
+    }
+
+    #[tokio::test]
+    async fn ultima_copia_a_chi_la_chiede() {
+        let (a, b, ..) = &link().await;
+        let clip = Arc::new(Clip::Text("ciao".into()));
+        let old = Instant::now().checked_sub(KEEP).unwrap();
+        for (last, expected) in [(None, None), (Some((old, clip.clone())), None), (Some((Instant::now(), clip.clone())), Some(&*clip))] {
+            let side_b = async {
+                let (mut send, mut recv) = b.accept_bi().await.unwrap();
+                recv.read_exact(&mut [0u8; 1]).await.unwrap();
+                assert_eq!(read_metadata(&mut recv).await.unwrap()["kind"], "pull");
+                serve(&mut send, last).await.unwrap();
+            };
+            let (got, _) = tokio::join!(fetch(a), side_b);
+            assert_eq!(got.unwrap().map(|(_, c)| c).as_ref(), expected);
+        }
     }
 
     /// Connessione di loopback con certificato sui due lati: (lato A, lato B, impronta A, impronta B, endpoint).

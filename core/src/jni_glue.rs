@@ -678,6 +678,18 @@ pub extern "system" fn Java_app_droplink_corebridge_JniCoreBridge_nativeReplayEv
     peer_manager::replay_snapshot_to_bus();
 }
 
+// ─── Appunti condivisi ─────────────────────────────────────────────
+
+#[no_mangle]
+pub extern "system" fn Java_app_droplink_corebridge_JniCoreBridge_nativeClipboard(
+    mut env: JNIEnv,
+    _class: JClass,
+    json: JString,
+) -> jstring {
+    let request = jstring_to_string(&mut env, &json);
+    string_to_jstring(&mut env, &crate::clipboard::command(&request))
+}
+
 // ─── Event callback registration ───────────────────────────────────
 //
 // Salviamo un GlobalRef alla classe JniCoreBridge, poi registriamo nel core un
