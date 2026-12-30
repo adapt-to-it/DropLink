@@ -82,7 +82,7 @@
 
   // Appunti: stato letto dal core (mai da localStorage). Ridisegna solo se firma cambia.
   const CLIP_ERRORS = {
-    not_ready: "Apri Impostazioni → Appunti sull'altro dispositivo",
+    not_ready: "Sull'altro dispositivo apri Impostazioni → Appunti oppure premi Riprova",
     busy: "L'altro dispositivo sta già abbinando un altro computer",
     rejected: "L'altro dispositivo ha rifiutato l'abbinamento",
     timeout: "Tempo scaduto: l'altro dispositivo non ha risposto",
