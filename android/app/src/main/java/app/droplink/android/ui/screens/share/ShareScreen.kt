@@ -645,7 +645,7 @@ private fun UrlRow(url: String) {
             modifier = Modifier.size(13.dp),
         )
         Text(
-            url,
+            url.substringBefore('#'), // la chiave si copia ma non si mostra
             color = DLColors.OnSurface,
             fontSize = 12.5.sp,
             fontFamily = FontFamily.Monospace,
