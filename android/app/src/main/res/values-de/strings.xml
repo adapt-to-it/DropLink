@@ -234,4 +234,30 @@
         <item quantity="one">%1$d Datei</item>
         <item quantity="other">%1$d Dateien</item>
     </plurals>
+
+    <!-- Appunti condivisi -->
+    <string name="clip_section">GEMEINSAME ZWISCHENABLAGE</string>
+    <string name="clip_title">Gemeinsame Zwischenablage</string>
+    <string name="clip_subtitle">Was du auf anderen Geräten kopierst, kommt an, wenn du DropLink öffnest</string>
+    <string name="clip_devices">GEKOPPELTE GERÄTE</string>
+    <string name="clip_no_devices">Keine gekoppelten Geräte</string>
+    <string name="clip_nearby">IN DER NÄHE</string>
+    <string name="clip_nearby_hint">Öffne Einstellungen → Zwischenablage auf dem anderen Gerät</string>
+    <string name="clip_pairing">KOPPLUNG</string>
+    <string name="clip_pair">Koppeln</string>
+    <string name="clip_remove">Entfernen</string>
+    <string name="clip_code_hint">Nur bestätigen, wenn der Code auf beiden Geräten gleich ist</string>
+    <string name="clip_waiting">Warten auf das andere Gerät…</string>
+    <string name="clip_send">Zwischenablage senden</string>
+    <string name="clip_sent">Zwischenablage gesendet</string>
+    <string name="clip_send_failed">Zwischenablage nicht gesendet</string>
+    <string name="clip_copied">In die Zwischenablage kopiert</string>
+    <string name="clip_err_not_ready">Öffne auf dem anderen Gerät Einstellungen → Zwischenablage oder tippe auf Erneut versuchen</string>
+    <string name="clip_err_busy">Das andere Gerät koppelt gerade einen anderen Computer</string>
+    <string name="clip_err_rejected">Das andere Gerät hat die Kopplung abgelehnt</string>
+    <string name="clip_err_cancelled">Abgebrochen</string>
+    <string name="clip_err_timeout">Zeit abgelaufen: Kopplung nicht bestätigt</string>
+    <string name="clip_err_unreachable">Das andere Gerät ist nicht erreichbar</string>
+    <string name="clip_err_unsupported">Das andere Gerät nutzt eine alte DropLink-Version ohne gemeinsame Zwischenablage</string>
+    <string name="clip_err_other">Vorgang fehlgeschlagen</string>
 </resources>

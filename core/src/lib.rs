@@ -7,6 +7,7 @@ pub mod api;
 pub mod build_version;
 pub mod error_code;
 pub mod cert;
+pub mod clipboard;
 pub mod compression;
 pub mod conn_limit;
 pub mod vzip;
@@ -1067,6 +1068,16 @@ pub extern "C" fn droplink_pause_heartbeat() {
 pub extern "C" fn droplink_resume_heartbeat() {
     peer_manager::resume_heartbeat();
     std::thread::spawn(server::reopen_closed_sockets);
+}
+
+/// Appunti condivisi: esegue il comando JSON e ritorna lo stato (vedi `clipboard::command`).
+/// Il chiamante deve liberare la stringa con `droplink_free_string()`.
+///
+/// # Safety
+/// `json` deve essere null oppure un puntatore valido a una stringa C terminata da NUL.
+#[no_mangle]
+pub unsafe extern "C" fn droplink_clipboard(json: *const c_char) -> *mut c_char {
+    string_to_c(&clipboard::command(unsafe { cstr_to_str(json) }.unwrap_or("")))
 }
 
 // ─── Network orchestrator FFI ────────────────────────────────────────────────

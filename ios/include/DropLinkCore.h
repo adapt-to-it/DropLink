@@ -167,6 +167,11 @@ void droplink_pause_heartbeat(void);
 /// Riprende il loop di heartbeat dopo droplink_pause_heartbeat.
 void droplink_resume_heartbeat(void);
 
+// ─── Appunti condivisi ──────────────────────────────────────────────
+/// Esegue il comando JSON e ritorna lo stato. Comandi: `clipboard::command` in core/src/clipboard.rs.
+/// Il chiamante deve liberare la stringa con droplink_free_string().
+char* droplink_clipboard(const char* json);
+
 // ─── Utility ────────────────────────────────────────────────────────
 void droplink_free_string(char* ptr);
 

@@ -57,6 +57,7 @@ import app.droplink.android.ui.components.AppHeader
 import app.droplink.android.ui.components.DeviceNameSheetContent
 import app.droplink.android.ui.components.HeaderIconButton
 import app.droplink.android.ui.components.PasswordSheetContent
+import app.droplink.android.clipboard.ClipboardSendActivity
 import app.droplink.android.ui.theme.DLColors
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -72,6 +73,8 @@ fun SettingsScreen(
     val namePrefs by vm.deviceNamePrefs.collectAsStateWithLifecycle()
     val pwdSheet by vm.passwordSheetVisible.collectAsStateWithLifecycle()
     val pwdState by vm.passwordState.collectAsStateWithLifecycle()
+    val clip by vm.clipboardState.collectAsStateWithLifecycle()
+    val clipPair by vm.clipboardPair.collectAsStateWithLifecycle()
     val context = LocalContext.current
 
     AmbientBackground {
@@ -111,6 +114,26 @@ fun SettingsScreen(
                         onTogglePassword = { v -> vm.togglePassword(v) },
                         onEditPassword = { vm.openPasswordSheet() },
                         onToggleDiscoverable = { v -> vm.toggleDiscoverable(v) },
+                    )
+                }
+
+                item {
+                    ClipboardCard(
+                        state = clip,
+                        pair = clipPair,
+                        onToggleEnabled = { v -> vm.setClipboardEnabled(v) },
+                        onOpenSend = {
+                            context.startActivity(
+                                Intent(context, ClipboardSendActivity::class.java)
+                                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                            )
+                        },
+                        onToggleDevice = { id, v -> vm.setClipboardDeviceEnabled(id, v) },
+                        onUnpair = { id -> vm.unpairClipboardDevice(id) },
+                        onPair = { peer -> vm.pairClipboardWith(peer) },
+                        onAnswer = { v -> vm.answerClipboardPair(v) },
+                        onRetry = { vm.retryClipboardPairing() },
+                        onPairingMode = { v -> vm.setClipboardPairing(v) },
                     )
                 }
 
@@ -368,7 +391,7 @@ private fun InfoCard(
 // MARK: — Generic rows
 
 @Composable
-private fun SettingsRow(
+internal fun SettingsRow(
     icon: ImageVector,
     title: String,
     meta: String?,
@@ -413,7 +436,7 @@ private fun SettingsRow(
 }
 
 @Composable
-private fun ToggleSettingsRow(
+internal fun ToggleSettingsRow(
     icon: ImageVector,
     title: String,
     meta: String,
@@ -453,7 +476,7 @@ private fun ToggleSettingsRow(
 }
 
 @Composable
-private fun MiniToggle(on: Boolean, onChange: (Boolean) -> Unit) {
+internal fun MiniToggle(on: Boolean, onChange: (Boolean) -> Unit) {
     val trackColor = if (on) DLColors.Accent else Color.White.copy(alpha = 0.10f)
     Box(
         modifier = Modifier
@@ -476,7 +499,7 @@ private fun MiniToggle(on: Boolean, onChange: (Boolean) -> Unit) {
 // MARK: — Helpers
 
 @Composable
-private fun GlassFrame(content: @Composable () -> Unit) {
+internal fun GlassFrame(content: @Composable () -> Unit) {
     val shape = RoundedCornerShape(18.dp)
     Box(
         modifier = Modifier
@@ -497,7 +520,7 @@ private fun GlassFrame(content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun CardHeader(icon: ImageVector, label: String) {
+internal fun CardHeader(icon: ImageVector, label: String) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -515,7 +538,7 @@ private fun CardHeader(icon: ImageVector, label: String) {
 }
 
 @Composable
-private fun MonoLabelXS(text: String) {
+internal fun MonoLabelXS(text: String) {
     Text(
         text,
         color = DLColors.OnSurfaceMuted,

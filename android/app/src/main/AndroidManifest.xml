@@ -87,6 +87,25 @@
             </intent-filter>
         </activity>
 
+        <!-- Appunti condivisi: legge gli appunti quando ha il focus, poi si chiude. -->
+        <activity
+            android:name="app.droplink.android.clipboard.ClipboardSendActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.DropLink.Transparent" />
+        <service
+            android:name="app.droplink.android.clipboard.ClipboardTileService"
+            android:exported="true"
+            android:icon="@android:drawable/ic_menu_share"
+            android:label="@string/clip_send"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
         <!-- Avviato da TransferRouter al primo TransferStarted, fermato quando
              il registry dei transfer attivi si svuota. Mai always-on. -->
         <service

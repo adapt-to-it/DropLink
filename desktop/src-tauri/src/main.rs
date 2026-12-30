@@ -3,6 +3,7 @@
 // Senza, Windows apre una console accanto all'app. In debug resta, per i log.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod clipboard;
 mod icon;
 mod platform;
 
@@ -194,6 +195,13 @@ fn main() {
             commands::replay_events,
             commands::get_downloads_dir,
             commands::quit_app,
+            commands::clipboard_state,
+            commands::clipboard_set_enabled,
+            commands::clipboard_set_device_enabled,
+            commands::clipboard_unpair,
+            commands::clipboard_pairing_mode,
+            commands::clipboard_pair_start,
+            commands::clipboard_pair_answer,
         ])
         .build(tauri::generate_context!())
         .expect("error while building DropLink")
@@ -510,6 +518,9 @@ async fn open_settings(app: tauri::AppHandle) -> Result<(), String> {
     rx.recv().map_err(|e| e.to_string())??;
     let handle = app.clone();
     w.on_window_event(move |event| {
+        if matches!(event, WindowEvent::Destroyed) {
+            commands::clipboard_pairing_mode(false);
+        }
         if matches!(event, WindowEvent::Destroyed) && !MAIN_OPEN.load(Ordering::Relaxed) {
             if let Ok(panel) = panel_window(&handle) {
                 let _ = platform::dock(&panel, false);
@@ -580,7 +591,9 @@ fn boot(app: tauri::AppHandle, port: u16) -> Result<(), String> {
         return Ok(());
     }
     // La porta scelta nelle Impostazioni: il core non salva la sua config.
-    desktop_backend::start(&app, port).map_err(|e| e.to_string())
+    desktop_backend::start(&app, port).map_err(|e| e.to_string())?;
+    clipboard::start();
+    Ok(())
 }
 
 /// Notifiche: None se mai chieste. Con `request` le chiede. Gira fuori dal thread principale:

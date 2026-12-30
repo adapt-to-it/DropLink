@@ -1,6 +1,7 @@
 //! Backend comune alle app Tauri desktop: comandi verso il core e avvio del core.
 
 pub mod commands;
+pub use droplink_core::clipboard;
 mod network_listener;
 
 use std::sync::OnceLock;

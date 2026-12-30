@@ -612,6 +612,7 @@ final class ContentViewModel: ObservableObject {
         // Replay: il core re-emette PeerAdded per ogni peer noto, evitando
         // race tra splash (discovery attiva) e ContentView (UI non ancora collegata).
         coreManager.replayEventSnapshot()
+        ClipboardManager.shared.start()
     }
 
     // MARK: - Lifecycle
@@ -1055,6 +1056,7 @@ final class ContentViewModel: ObservableObject {
         // i nostri annunci/query mentre eravamo in background.
         coreManager.replayEventSnapshot()
         discoveryManager.refresh()
+        ClipboardManager.shared.pull()
 
         // Controlla se c'è un download background in corso o appena completato.
         // I callback di completamento arrivano tramite setupBackgroundDownloadCallbacks().
@@ -1619,6 +1621,12 @@ final class ContentViewModel: ObservableObject {
 
         switch eventType {
 
+        // ── Appunti condivisi ───────────────────────────
+        case "clipboard_received", "clipboard_sent", "clipboard_pair_state":
+            if let notice = ClipboardManager.shared.handle(type: eventType, data: eventData) {
+                inAppNotice = notice
+            }
+
         // ── Transfer Request (incoming) ─────────────────
         case "transfer_request":
             guard let requestId = eventData["request_id"] as? String,
@@ -1848,6 +1856,7 @@ final class ContentViewModel: ObservableObject {
         // ── Peer Lifecycle ──────────────────────────────
         case "peer_added":
             guard let id = eventData["id"] as? String else { return }
+            ClipboardManager.shared.refresh()
             let displayName = (eventData["display_name"] as? String) ?? (eventData["name"] as? String) ?? ""
             let ip = eventData["ip"] as? String ?? ""
             let port = (eventData["port"] as? Int).map { UInt16($0) } ?? 8080
@@ -1871,6 +1880,7 @@ final class ContentViewModel: ObservableObject {
 
         case "peer_removed":
             guard let id = eventData["id"] as? String else { return }
+            ClipboardManager.shared.refresh()
             discoveredDevices.removeAll { $0.name == id }
             // Invalida la cache locale di DiscoveryManager: senza questo,
             // se NWBrowser lo vede ancora annunciato non lo ri-notificheremmo
@@ -1883,6 +1893,7 @@ final class ContentViewModel: ObservableObject {
 
         case "peer_updated":
             guard let id = eventData["id"] as? String else { return }
+            ClipboardManager.shared.refresh()
             if let idx = discoveredDevices.firstIndex(where: { $0.name == id }) {
                 let old = discoveredDevices[idx]
                 let newStatus = eventData["status"] as? String ?? old.status

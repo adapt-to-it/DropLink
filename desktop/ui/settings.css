@@ -13,6 +13,7 @@ body.main {
 
 body.main {
   margin: 0;
+  font-family: var(--st-sans);
   height: 100vh;
   overflow: hidden;
   display: flex;
@@ -274,4 +275,19 @@ body.main .st-foot-ver {
   font-family: var(--st-mono);
   font-size: 10px;
   color: var(--st-muted);
+}
+
+/* Scheda Appunti: codice di abbinamento grande in mono; errore dentro la card senza il margine del campo porta. */
+body.main .st-code {
+  font-family: var(--st-mono);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: var(--st-text);
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+body.main .st-card .st-err {
+  margin-top: 0;
 }

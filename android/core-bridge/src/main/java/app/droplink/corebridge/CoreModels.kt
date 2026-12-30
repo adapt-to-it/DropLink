@@ -117,6 +117,13 @@ sealed class CoreEvent {
 
     data object NetworkChanged : CoreEvent()
 
+    /** Abbinamento per gli appunti condivisi. [phase]: `code` (con [code]) | `done` | `error` (con [error]). */
+    data class ClipboardPairState(val phase: String, val peerName: String, val code: String?, val error: String?) : CoreEvent()
+    /** Esito di un invio degli appunti; [peerName] vuoto se non è partito verso nessuno. */
+    data class ClipboardSent(val peerName: String, val ok: Boolean) : CoreEvent()
+    /** Appunti ricevuti nel file [path]; [kind]: `text` | `png`. */
+    data class ClipboardReceived(val kind: String, val path: String) : CoreEvent()
+
     /**
      * Verdetto AP isolation dal core (`ap_isolation_changed`). Emesso solo al
      * cambio di (status, confidence) + replay a ogni register_callback.

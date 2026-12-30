@@ -2,6 +2,7 @@ package app.droplink.corebridge
 
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import org.json.JSONObject
 
 /**
  * Wrapper Kotlin del core Rust DropLink, implementato da JniCoreBridge
@@ -203,6 +204,12 @@ interface CoreBridge {
      * quando si vuole popolare lo stato UI senza aspettare nuovi advert.
      */
     suspend fun replayEventSnapshot()
+
+    /**
+     * Appunti condivisi: esegue [request] e ritorna lo stato del core. Comandi e campi sono
+     * descritti in `clipboard::command` e `clipboard::state` (core/src/clipboard.rs).
+     */
+    suspend fun clipboard(request: JSONObject): JSONObject
 
     /** Configurazione corrente (display name, port, accepting peers, ecc.). */
     suspend fun getConfig(): CoreConfig

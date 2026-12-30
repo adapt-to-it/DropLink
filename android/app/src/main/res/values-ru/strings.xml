@@ -236,4 +236,30 @@
         <item quantity="many">%1$d файлов</item>
         <item quantity="other">%1$d файла</item>
     </plurals>
+
+    <!-- Appunti condivisi -->
+    <string name="clip_section">ОБЩИЙ БУФЕР ОБМЕНА</string>
+    <string name="clip_title">Общий буфер обмена</string>
+    <string name="clip_subtitle">Скопированное на других устройствах приходит при открытии DropLink</string>
+    <string name="clip_devices">СОПРЯЖЁННЫЕ УСТРОЙСТВА</string>
+    <string name="clip_no_devices">Нет сопряжённых устройств</string>
+    <string name="clip_nearby">РЯДОМ</string>
+    <string name="clip_nearby_hint">Откройте «Настройки → Буфер обмена» на другом устройстве</string>
+    <string name="clip_pairing">СОПРЯЖЕНИЕ</string>
+    <string name="clip_pair">Сопрячь</string>
+    <string name="clip_remove">Удалить</string>
+    <string name="clip_code_hint">Подтверждайте, только если код совпадает на обоих устройствах</string>
+    <string name="clip_waiting">Ожидание другого устройства…</string>
+    <string name="clip_send">Отправить буфер обмена</string>
+    <string name="clip_sent">Буфер обмена отправлен</string>
+    <string name="clip_send_failed">Буфер обмена не отправлен</string>
+    <string name="clip_copied">Скопировано в буфер обмена</string>
+    <string name="clip_err_not_ready">На другом устройстве откройте Настройки → Буфер обмена или нажмите «Повторить»</string>
+    <string name="clip_err_busy">Другое устройство уже сопрягается с другим компьютером</string>
+    <string name="clip_err_rejected">Другое устройство отклонило сопряжение</string>
+    <string name="clip_err_cancelled">Отменено</string>
+    <string name="clip_err_timeout">Время вышло: сопряжение не подтверждено</string>
+    <string name="clip_err_unreachable">Другое устройство недоступно</string>
+    <string name="clip_err_unsupported">На другом устройстве старая версия DropLink без общего буфера обмена</string>
+    <string name="clip_err_other">Не удалось выполнить операцию</string>
 </resources>

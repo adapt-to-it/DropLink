@@ -1,4 +1,4 @@
-// Finestra Impostazioni: schede Generale, Rete, Permessi, Info. Stile e sezioni come SettingsView iOS.
+// Finestra Impostazioni: schede Generale, Rete, Appunti, Permessi, Info. Stile e sezioni come SettingsView iOS.
 (function () {
   'use strict';
 
@@ -27,6 +27,7 @@
     send: '<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>',
     alert: '<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5h.01"/>',
     chevron: '<path d="M9 6l6 6-6 6"/>',
+    clipboard: '<rect x="8" y="2.5" width="8" height="4" rx="1"/><path d="M8 4.5H6a2 2 0 0 0-2 2V20a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6.5a2 2 0 0 0-2-2h-2"/>',
   };
 
   const icon = (name, size = 18, cls = '') =>
@@ -62,12 +63,14 @@
 
   const OS = document.documentElement.dataset.os;
   const OS_NAME = { macos: 'macOS', windows: 'Windows', linux: 'Linux' }[OS];
+  // La scheda Appunti non esiste su Linux.
   const TABS = [
     { id: 'general', label: 'Generale', icon: 'gear' },
     { id: 'network', label: 'Rete', icon: 'network' },
+    { id: 'clipboard', label: 'Appunti', icon: 'clipboard' },
     { id: 'permissions', label: 'Permessi', icon: 'shieldLock' },
     { id: 'info', label: 'Info', icon: 'info' },
-  ];
+  ].filter((t) => t.id !== 'clipboard' || OS !== 'linux');
 
   const st = {
     tab: 'general',
@@ -77,6 +80,23 @@
     net: {},
   };
 
+  // Appunti: stato letto dal core (mai da localStorage). Ridisegna solo se firma cambia.
+  const CLIP_ERRORS = {
+    not_ready: "Sull'altro dispositivo apri Impostazioni → Appunti oppure premi Riprova",
+    busy: "L'altro dispositivo sta già abbinando un altro computer",
+    rejected: "L'altro dispositivo ha rifiutato l'abbinamento",
+    cancelled: 'Annullato',
+    timeout: "Tempo scaduto: abbinamento non confermato",
+    unreachable: "L'altro dispositivo non è raggiungibile",
+    unsupported: "L'altro dispositivo usa una versione vecchia di DropLink che non supporta gli appunti condivisi",
+  };
+  const clipErrText = (code) => CLIP_ERRORS[code] || 'Operazione non riuscita';
+  let clip = null;
+  let clipSig = '';
+  let clipErr = '';
+  let clipAnswered = false; // Conferma premuta: in attesa dell'altro dispositivo
+  let clipTimer = 0;
+
   const head = (name, label) => `<div class="st-head">${icon(name, 12)}<span>${label}</span></div>`;
   const divider = '<div class="st-div"></div>';
   const val = (v) => (v ? esc(v) : '—');
@@ -84,7 +104,7 @@
   function toggleRow(ico, title, sub, key) {
     const on = flag(key);
     return `<div class="st-row">${icon(ico)}<div class="st-txt"><span class="st-title">${title}</span><span class="st-sub">${sub}</span></div>` +
-      `<button type="button" class="m-switch${on ? ' on' : ''}" role="switch" aria-checked="${on}" data-action="toggle" data-flag="${key}"><i class="m-knob"></i></button></div>`;
+      `<button type="button" class="m-switch${on ? ' on' : ''}" role="switch" aria-checked="${on}" aria-label="${title}" data-action="toggle" data-flag="${key}"><i class="m-knob"></i></button></div>`;
   }
 
   function linkRow(ico, title, sub, attrs) {
@@ -137,6 +157,66 @@
       </section>`;
   }
 
+  function appunti() {
+    if (!clip) return '';
+    const on = !!clip.enabled;
+    const sharing = `
+      <section class="m-card st-card">
+        ${head('clipboard', 'APPUNTI CONDIVISI')}
+        <div class="st-row">
+          <div class="st-txt"><span class="st-title">Appunti condivisi</span><span class="st-sub">Copi su un dispositivo, incolli sull'altro</span></div>
+          <button type="button" class="m-switch${on ? ' on' : ''}" role="switch" aria-checked="${on}" aria-label="Appunti condivisi" data-action="clip-enabled"><i class="m-knob"></i></button>
+        </div>
+      </section>`;
+    if (!on) return sharing;
+
+    const devices = clip.devices || [];
+    const paired = `
+      <section class="m-card st-card">
+        ${head('laptop', 'DISPOSITIVI ABBINATI')}
+        ${devices.length
+          ? devices.map((d) => `<div class="st-row"><div class="st-txt"><span class="st-title">${esc(d.name)}</span></div>` +
+            `<button type="button" class="m-switch${d.enabled ? ' on' : ''}" role="switch" aria-checked="${!!d.enabled}" aria-label="${esc(d.name)}" data-action="clip-device" data-id="${esc(d.id)}"><i class="m-knob"></i></button>` +
+            `<button type="button" class="m-btn m-btn-ghost" data-action="clip-unpair" data-id="${esc(d.id)}">Rimuovi</button></div>`).join(divider)
+          : '<span class="st-sub">Nessun dispositivo abbinato</span>'}
+      </section>`;
+
+    let pairing = '';
+    if (clip.pairing) {
+      const p = clip.pairing;
+      pairing = `
+      <section class="m-card st-card">
+        ${head('clipboard', 'ABBINAMENTO')}
+        ${clipAnswered
+          ? '<span class="st-sub">In attesa dell\'altro dispositivo…</span>'
+          : `<span class="st-title">${esc(p.name)}</span>
+        <span class="st-code">${esc(p.code.slice(0, 3))} ${esc(p.code.slice(3))}</span>
+        <span class="st-sub">Conferma solo se il codice è uguale sui due dispositivi</span>
+        <div class="st-row">
+          <button type="button" class="m-btn" data-action="clip-answer" data-accept="1">Conferma</button>
+          <button type="button" class="m-btn m-btn-ghost" data-action="clip-answer" data-accept="0">Annulla</button>
+        </div>`}
+      </section>`;
+    }
+
+    const err = clipErr
+      ? `<section class="m-card st-card"><span class="st-err">${esc(clipErr)}</span>
+        <button type="button" class="m-btn m-btn-ghost" data-action="clip-retry">Riprova</button></section>`
+      : '';
+
+    const near = clip.nearby || [];
+    const nearby = `
+      <section class="m-card st-card">
+        ${head('radio', 'VICINI')}
+        ${near.length
+          ? near.map((n) => `<div class="st-row"><div class="st-txt"><span class="st-title">${esc(n.name)}</span><span class="st-sub st-mono">${esc(n.ip)}:${esc(n.port)}</span></div>` +
+            `<button type="button" class="m-btn" data-action="clip-pair" data-ip="${esc(n.ip)}" data-port="${esc(n.port)}">Abbina</button></div>`).join(divider)
+          : '<span class="st-sub">Apri Impostazioni → Appunti sull\'altro dispositivo</span>'}
+      </section>`;
+
+    return sharing + paired + pairing + err + nearby;
+  }
+
   function permessi() {
     const open = 'Apri in Impostazioni di Sistema';
     return `
@@ -166,7 +246,7 @@
       </footer>`;
   }
 
-  const PAGES = { general: generale, network: rete, permissions: permessi, info };
+  const PAGES = { general: generale, network: rete, clipboard: appunti, permissions: permessi, info };
 
   function render() {
     document.getElementById('tabs').innerHTML = TABS.map((t) =>
@@ -265,18 +345,81 @@
     }
   }
 
+  // Appunti: ridisegna la scheda e ricorda la firma dello stato mostrato.
+  function drawClip() {
+    clipSig = JSON.stringify([clip, clipErr, clipAnswered]);
+    render();
+  }
+
+  async function loadClip() {
+    try {
+      clip = await invoke('clipboard_state');
+      if (!clip || !clip.pairing) clipAnswered = false;
+    } catch (err) {
+      console.error(err);
+    }
+  }
+
+  // Rilegge lo stato (ogni 2 s e all'evento) e ridisegna solo se è cambiato.
+  async function refreshClip() {
+    await loadClip();
+    if (st.tab !== 'clipboard') return;
+    if (JSON.stringify([clip, clipErr, clipAnswered]) !== clipSig) drawClip();
+  }
+
+  async function setPairingMode(on) {
+    try {
+      await invoke('clipboard_pairing_mode', { on });
+    } catch (err) {
+      console.error(err);
+    }
+  }
+
+  // L'abbinamento vive solo con la scheda Appunti aperta.
+  async function enterClip() {
+    clipErr = '';
+    clipAnswered = false;
+    await setPairingMode(true);
+    if (st.tab !== 'clipboard') return setPairingMode(false);
+    await loadClip();
+    if (st.tab !== 'clipboard') return;
+    drawClip();
+    clipTimer = setInterval(refreshClip, 2000);
+  }
+
+  async function leaveClip() {
+    clearInterval(clipTimer);
+    clipTimer = 0;
+    await setPairingMode(false);
+  }
+
+  async function clipCmd(cmd, args) {
+    try {
+      await invoke(cmd, args);
+    } catch (err) {
+      clipErr = clipErrText(String(err));
+      clipAnswered = false;
+      console.error(err);
+    }
+    await refreshClip();
+  }
+
   document.body.addEventListener('click', async (e) => {
     const el = e.target.closest('[data-action]');
     if (!el) return;
     switch (el.dataset.action) {
-      case 'tab':
+      case 'tab': {
+        const prev = st.tab;
         st.tab = el.dataset.tab;
+        if (prev === 'clipboard') await leaveClip();
         render();
         if (st.tab === 'network') {
           await loadNet();
           if (st.tab === 'network') render();
         }
+        if (st.tab === 'clipboard') await enterClip();
         break;
+      }
       case 'toggle': {
         const key = el.dataset.flag;
         const on = !flag(key);
@@ -293,6 +436,32 @@
             console.error(err);
           }
         }
+        break;
+      }
+      case 'clip-enabled':
+        await clipCmd('clipboard_set_enabled', { on: !clip.enabled });
+        break;
+      case 'clip-device':
+        await clipCmd('clipboard_set_device_enabled', { id: el.dataset.id, on: el.getAttribute('aria-checked') !== 'true' });
+        break;
+      case 'clip-unpair':
+        await clipCmd('clipboard_unpair', { id: el.dataset.id });
+        break;
+      // Un tentativo in arrivo consuma la modalità abbinamento: dopo un errore la riaccende solo l'utente.
+      case 'clip-retry':
+        clipErr = '';
+        await setPairingMode(true);
+        await refreshClip();
+        break;
+      case 'clip-pair':
+        clipErr = '';
+        await clipCmd('clipboard_pair_start', { ip: el.dataset.ip, port: Number(el.dataset.port) });
+        break;
+      case 'clip-answer': {
+        const accept = el.dataset.accept === '1';
+        clipAnswered = accept;
+        if (accept) drawClip();
+        await clipCmd('clipboard_pair_answer', { accept });
         break;
       }
       case 'pane':
@@ -316,6 +485,22 @@
     if (e.target.id === 'st-name') saveName(e.target);
     else if (e.target.id === 'st-port') savePort();
   });
+
+  // Evento di abbinamento: payload stringa JSON {type, data}.
+  window.__TAURI__.event.listen('droplink-event', (e) => {
+    let ev;
+    try {
+      ev = JSON.parse(e.payload);
+    } catch (_) {
+      return;
+    }
+    if (!ev || ev.type !== 'clipboard_pair_state' || st.tab !== 'clipboard') return;
+    const d = ev.data || {};
+    clipErr = d.phase === 'error' ? clipErrText(d.error) : '';
+    if (d.phase === 'error') clipAnswered = false;
+    if (d.phase === 'done') setPairingMode(true);
+    refreshClip();
+  }).catch(console.error);
 
   render();
   loadAll().then(render);

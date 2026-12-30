@@ -468,6 +468,21 @@ final class CoreManager {
         droplink_replay_event_snapshot()
     }
 
+    // MARK: - Appunti condivisi
+
+    /// Esegue un comando di `clipboard::command` (core/src/clipboard.rs) e ritorna lo stato sul main thread.
+    func clipboard(_ request: [String: Any], completion: (([String: Any]) -> Void)? = nil) {
+        queue.async {
+            guard let data = try? JSONSerialization.data(withJSONObject: request),
+                  let ptr = droplink_clipboard(String(decoding: data, as: UTF8.self)) else { return }
+            let state = String(cString: ptr)
+            droplink_free_string(ptr)
+            guard let completion,
+                  let dict = try? JSONSerialization.jsonObject(with: Data(state.utf8)) as? [String: Any] else { return }
+            DispatchQueue.main.async { completion(dict) }
+        }
+    }
+
     // MARK: - Peer Availability
 
     /// Controlla se questo device accetta nuove connessioni dai peer.

@@ -235,4 +235,30 @@
         <item quantity="many">%1$d fichiers</item>
         <item quantity="other">%1$d fichiers</item>
     </plurals>
+
+    <!-- Appunti condivisi -->
+    <string name="clip_section">PRESSE-PAPIERS PARTAGÉ</string>
+    <string name="clip_title">Presse-papiers partagé</string>
+    <string name="clip_subtitle">Ce que vous copiez sur vos autres appareils arrive quand vous ouvrez DropLink</string>
+    <string name="clip_devices">APPAREILS ASSOCIÉS</string>
+    <string name="clip_no_devices">Aucun appareil associé</string>
+    <string name="clip_nearby">À PROXIMITÉ</string>
+    <string name="clip_nearby_hint">Ouvre Réglages → Presse-papiers sur l\'autre appareil</string>
+    <string name="clip_pairing">ASSOCIATION</string>
+    <string name="clip_pair">Associer</string>
+    <string name="clip_remove">Supprimer</string>
+    <string name="clip_code_hint">Confirme seulement si le code est identique sur les deux appareils</string>
+    <string name="clip_waiting">En attente de l\'autre appareil…</string>
+    <string name="clip_send">Envoyer le presse-papiers</string>
+    <string name="clip_sent">Presse-papiers envoyé</string>
+    <string name="clip_send_failed">Presse-papiers non envoyé</string>
+    <string name="clip_copied">Copié dans le presse-papiers</string>
+    <string name="clip_err_not_ready">Sur l\'autre appareil, ouvre Réglages → Presse-papiers ou appuie sur Réessayer</string>
+    <string name="clip_err_busy">L\'autre appareil est déjà en cours d\'association avec un autre ordinateur</string>
+    <string name="clip_err_rejected">L\'autre appareil a refusé l\'association</string>
+    <string name="clip_err_cancelled">Annulé</string>
+    <string name="clip_err_timeout">Temps écoulé : association non confirmée</string>
+    <string name="clip_err_unreachable">L\'autre appareil est injoignable</string>
+    <string name="clip_err_unsupported">L\'autre appareil utilise une ancienne version de DropLink sans presse-papiers partagé</string>
+    <string name="clip_err_other">L\'opération a échoué</string>
 </resources>
