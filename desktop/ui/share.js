@@ -75,17 +75,19 @@
   async function shareFiles(paths) {
     const password = DL.state.sharePassword || null;
     try {
-      if (paths.length === 1) {
-        const res = await invoke('share_file', { path: paths[0], password: password });
+      const single = paths.length === 1;
+      const res = single && await invoke('share_file', { path: paths[0], password: password })
+        .catch((e) => { if (e !== 'is_directory') throw e; });
+      if (res) {
         await showShared(DL.baseName(paths[0]), res.size ?? 0, res.url, paths[0]);
         return;
       }
-      // Più file: l'archivio arriva con l'evento compression_completed.
-      share = { name: T('Archivio (%lld file)', paths.length), size: 0, link: null, qr: null, compressing: true,
+      // Più file o una cartella: l'archivio arriva con l'evento compression_completed.
+      share = { name: single ? DL.baseName(paths[0]) : T('Archivio (%lld file)', paths.length), size: 0, link: null, qr: null, compressing: true,
         prep: { progress: 0, file: '', processed: 0, total: paths.length, startedAt: Date.now() } };
       mode = 'share';
       DL.render();
-      await invoke('share_files', { paths: paths, archiveName: 'DropLink_' + Date.now(), password: password });
+      await invoke('share_files', { paths: paths, archiveName: single ? share.name : 'DropLink_' + Date.now(), password: password });
     } catch (e) {
       await stopSharing().catch(() => {});
       goHome('Errore nella condivisione');

@@ -171,11 +171,13 @@ window.DL = (function () {
 
   // Trascinamento di file da Finder: Tauri dà i percorsi, l'elemento sotto il cursore ha data-drop.
   let over = null;
-  // Su macOS wry passa la posizione già in punti della finestra, anche se Tauri la chiama fisica.
+  // Su macOS e Linux wry passa la posizione già in punti della finestra, anche se Tauri la chiama fisica;
+  // su Windows sono pixel, da dividere per la scala dello schermo.
   // data-spring: azione eseguita se il file resta sopra l'elemento per 100 ms (apre una sezione chiusa).
   let springTimer;
   function dropTarget(pos) {
-    const el = document.elementFromPoint(pos.x, pos.y);
+    const k = document.documentElement.classList.contains('windows') ? devicePixelRatio : 1;
+    const el = document.elementFromPoint(pos.x / k, pos.y / k);
     return el && el.closest('[data-drop], [data-spring]');
   }
   function onDrag(e) {

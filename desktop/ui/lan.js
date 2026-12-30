@@ -15,6 +15,7 @@
   const sentPaths = new Map(); // nome file -> percorso locale, per Apri/Mostra dopo un invio
   let pending = [];
   let waiting = null; // { peer, ip, os, startedAt }: attesa aperta finché il core manda una fase finale
+  let archive = null; // { ok, ko }: cartella da inviare in preparazione, chiusa dagli eventi di compressione
   let lastSentPeer = '';
   let expanded = false; // lista dei vicini riaperta con il campo codice pieno
   let session = null; // ultimo transfer_session_state: progresso, velocità, esito e riepilogo
@@ -88,8 +89,15 @@
     try {
       const files = [];
       for (const path of paths) {
-        const shared = await DL.invoke('share_file', { path: path, password: null });
-        const name = DL.baseName(path);
+        let name = DL.baseName(path);
+        const shared = await DL.invoke('share_file', { path: path, password: null }).catch(async (e) => {
+          if (e !== 'is_directory') throw e;
+          DL.flash('Compressione…');
+          const done = new Promise((ok, ko) => { archive = { ok, ko }; });
+          await DL.invoke('share_files', { paths: [path], archiveName: name, password: null });
+          name += '.zip';
+          return done;
+        });
         sentPaths.set(name, path);
         files.push({
           name: name,
@@ -326,6 +334,9 @@
   // Invio a un vicino: sending, waiting e accepted tengono aperta l'attesa (accepted finché
   // il vicino non inizia a scaricare: started), le altre fasi la chiudono.
   const SEND_TEXTS = { rejected: 'Rifiutato', expired: 'Nessuna risposta' };
+  DL.on('compression_completed', (d) => archive?.ok(d));
+  DL.on('compression_failed', (d) => archive?.ko(d.error));
+
   DL.on('peer_send_state', (d) => {
     if (!waiting) return;
     if (d.phase === 'sending' || d.phase === 'waiting') return;
