@@ -1,5 +1,6 @@
 package app.droplink.android.ui.screens.share
 
+import android.content.Intent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -383,12 +384,8 @@ private fun LocalExpanded(shareUrl: String, lanIp: String?, port: Int) {
         UrlRow(url = shareUrl)
 
         ActionRow(
-            onCopy = { /* handled inside */ },
             copyTarget = shareUrl,
             shareLabel = stringResource(R.string.share_button_share),
-            onShare = {
-                // TODO(core-wiring): aprire system share sheet via Intent.ACTION_SEND
-            },
         )
     }
 }
@@ -508,12 +505,8 @@ private fun RemoteExpanded(code: String?, remoteError: String?, remoteUrl: Strin
         UrlRow(url = remoteUrl)
 
         ActionRow(
-            onCopy = {},
             copyTarget = remoteUrl,
             shareLabel = stringResource(R.string.share_button_share),
-            onShare = {
-                // TODO(core-wiring): aprire system share sheet via Intent.ACTION_SEND
-            },
         )
 
         Text(
@@ -645,7 +638,7 @@ private fun UrlRow(url: String) {
             modifier = Modifier.size(13.dp),
         )
         Text(
-            url.substringBefore('#'), // la chiave si copia ma non si mostra
+            url.substringBefore('#').substringAfter("://"), // schema e chiave si copiano ma non si mostrano
             color = DLColors.OnSurface,
             fontSize = 12.5.sp,
             fontFamily = FontFamily.Monospace,
@@ -687,12 +680,11 @@ private fun LaunchedAfterTrue(flag: Boolean, action: () -> Unit) {
 
 @Composable
 private fun ActionRow(
-    onCopy: () -> Unit,
     copyTarget: String,
     shareLabel: String,
-    onShare: () -> Unit,
 ) {
     val clipboard = LocalClipboardManager.current
+    val context = LocalContext.current
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -704,7 +696,6 @@ private fun ActionRow(
             accent = false,
             onClick = {
                 clipboard.setText(AnnotatedString(copyTarget))
-                onCopy()
             },
         )
         ActionButton(
@@ -712,7 +703,13 @@ private fun ActionRow(
             label = shareLabel,
             modifier = Modifier.weight(1f),
             accent = true,
-            onClick = onShare,
+            onClick = {
+                // Senza link remoto il testo è «—»: niente da condividere.
+                if (copyTarget.startsWith("http")) {
+                    val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, copyTarget)
+                    context.startActivity(Intent.createChooser(send, null))
+                }
+            },
         )
     }
 }
