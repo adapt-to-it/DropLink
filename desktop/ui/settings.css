@@ -13,6 +13,7 @@ body.main {
 
 body.main {
   margin: 0;
+  font-family: var(--st-sans);
   height: 100vh;
   overflow: hidden;
   display: flex;
