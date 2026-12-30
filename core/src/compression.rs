@@ -134,20 +134,29 @@ pub(crate) fn pick_options(entry: &ZipEntry) -> zip::write::SimpleFileOptions {
     }
 }
 
-pub(crate) fn expand_paths(file_paths: &[PathBuf]) -> Vec<ZipEntry> {
+/// Una cartella illeggibile è un errore: saltarla darebbe un archivio incompleto senza avviso.
+pub(crate) fn expand_paths(file_paths: &[PathBuf]) -> std::io::Result<Vec<ZipEntry>> {
     let mut entries = Vec::with_capacity(256);
+    let mut used = std::collections::HashSet::new();
     for path in file_paths {
+        let base = path
+            .file_name()
+            .map(|n| n.to_string_lossy().to_string())
+            .unwrap_or_else(|| "file".to_string());
+        // Omonimi da cartelle diverse: lo zip rifiuta i nomi doppi. Minuscole: Windows non le distingue.
+        let (stem, ext) = match base.rfind('.') {
+            Some(i) if i > 0 && !path.is_dir() => base.split_at(i),
+            _ => (base.as_str(), ""),
+        };
+        let mut name = base.clone();
+        let mut n = 1;
+        while !used.insert(name.to_lowercase()) {
+            name = format!("{stem} ({n}){ext}");
+            n += 1;
+        }
         if path.is_dir() {
-            let dir_name = path
-                .file_name()
-                .map(|n| n.to_string_lossy().to_string())
-                .unwrap_or_else(|| "folder".to_string());
-            collect_dir(path, &dir_name, &mut entries);
+            collect_dir(path, &name, &mut entries)?;
         } else {
-            let name = path
-                .file_name()
-                .map(|n| n.to_string_lossy().to_string())
-                .unwrap_or_else(|| "file".to_string());
             let size = std::fs::metadata(path).map(|m| m.len()).unwrap_or(0);
             entries.push(ZipEntry {
                 disk_path: path.clone(),
@@ -156,20 +165,17 @@ pub(crate) fn expand_paths(file_paths: &[PathBuf]) -> Vec<ZipEntry> {
             });
         }
     }
-    entries
+    Ok(entries)
 }
 
-fn collect_dir(dir: &Path, prefix: &str, entries: &mut Vec<ZipEntry>) {
-    let read_dir = match std::fs::read_dir(dir) {
-        Ok(rd) => rd,
-        Err(_) => return,
-    };
-    for entry in read_dir.flatten() {
+fn collect_dir(dir: &Path, prefix: &str, entries: &mut Vec<ZipEntry>) -> std::io::Result<()> {
+    for entry in std::fs::read_dir(dir)? {
+        let entry = entry?;
         let path = entry.path();
         let name = entry.file_name().to_string_lossy().to_string();
         let zip_name = format!("{}/{}", prefix, name);
         if path.is_dir() {
-            collect_dir(&path, &zip_name, entries);
+            collect_dir(&path, &zip_name, entries)?;
         } else {
             let size = std::fs::metadata(&path).map(|m| m.len()).unwrap_or(0);
             entries.push(ZipEntry {
@@ -179,12 +185,42 @@ fn collect_dir(dir: &Path, prefix: &str, entries: &mut Vec<ZipEntry>) {
             });
         }
     }
+    Ok(())
 }
-
 
 #[cfg(test)]
 mod tests {
     use serial_test::serial;
+
+    #[cfg(unix)]
+    #[test]
+    fn cartella_illeggibile_e_errore() {
+        use std::os::unix::fs::PermissionsExt;
+        let dir = std::env::temp_dir().join(format!("expand-test-{}", uuid::Uuid::new_v4()));
+        let closed = dir.join("chiusa");
+        std::fs::create_dir_all(&closed).unwrap();
+        std::fs::write(dir.join("a.txt"), "a").unwrap();
+        assert_eq!(super::expand_paths(&[dir.clone()]).unwrap().len(), 1);
+        std::fs::set_permissions(&closed, std::fs::Permissions::from_mode(0o000)).unwrap();
+        let r = super::expand_paths(&[dir.clone()]);
+        std::fs::set_permissions(&closed, std::fs::Permissions::from_mode(0o755)).unwrap();
+        let _ = std::fs::remove_dir_all(&dir);
+        assert!(r.is_err());
+    }
+
+    #[test]
+    fn omonimi_hanno_nomi_diversi() {
+        let dir = std::env::temp_dir().join(format!("expand-test-{}", uuid::Uuid::new_v4()));
+        for d in ["a", "b"] {
+            std::fs::create_dir_all(dir.join(d).join("Foto")).unwrap();
+            std::fs::write(dir.join(d).join("x.txt"), d).unwrap();
+            std::fs::write(dir.join(d).join("Foto/y.txt"), d).unwrap();
+        }
+        let paths = ["a/x.txt", "b/x.txt", "a/Foto", "b/Foto"].map(|p| dir.join(p));
+        let names: Vec<_> = super::expand_paths(&paths).unwrap().into_iter().map(|e| e.zip_name).collect();
+        let _ = std::fs::remove_dir_all(&dir);
+        assert_eq!(names, ["x.txt", "x (1).txt", "Foto/y.txt", "Foto (1)/y.txt"]);
+    }
 
     #[test]
     #[serial]

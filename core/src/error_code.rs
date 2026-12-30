@@ -42,6 +42,7 @@
 //! | rejected | Il destinatario ha rifiutato il trasferimento. |
 //! | request_expired | La richiesta è scaduta. |
 //! | file_not_found | File non trovato. |
+//! | is_directory | (nessuna: l'app passa all'archivio) |
 //! | invalid_setting | Impostazione non valida. |
 //! | port_in_use | Porta già in uso da un'altra app. |
 //! | compression_failed | Impossibile preparare l'archivio. |
@@ -73,6 +74,7 @@ pub const NOT_CONNECTED: &str = "not_connected";
 pub const NOT_RUNNING: &str = "not_running";
 pub const REQUEST_EXPIRED: &str = "request_expired";
 pub const FILE_NOT_FOUND: &str = "file_not_found";
+pub const IS_DIRECTORY: &str = "is_directory";
 pub const INVALID_SETTING: &str = "invalid_setting";
 pub const PORT_IN_USE: &str = "port_in_use";
 pub const COMPRESSION_FAILED: &str = "compression_failed";

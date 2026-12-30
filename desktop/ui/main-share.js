@@ -58,7 +58,8 @@
 
   function linkRow(icon, text) {
     const done = copied === text;
-    return '<div class="ms-link">' + icon + '<span class="ms-link-text">' + DL.esc(text) + '</span>' +
+    // La chiave dopo # si copia ma non si mostra: sono 64 caratteri.
+    return '<div class="ms-link">' + icon + '<span class="ms-link-text">' + DL.esc(text.split('#')[0]) + '</span>' +
       '<button class="m-copy' + (done ? ' done' : '') + '" data-action="main-copy-link" data-link="' + DL.esc(text) +
       '" title="Copia link">' + (done ? ICON_CHECKED : ICON_COPY) + '</button></div>';
   }

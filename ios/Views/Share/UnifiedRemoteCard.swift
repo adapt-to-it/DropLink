@@ -98,8 +98,10 @@ struct UnifiedRemoteCard: View {
     /// Rimuove lo schema http(s):// per la visualizzazione. URL originale
     /// invariato in copia/condivisione.
     private func displayUrl(_ url: String) -> String {
+        // Come lo schema, la chiave dopo # si copia ma non si mostra.
+        let url = url.prefix { $0 != "#" }
         if let r = url.range(of: "://") { return String(url[r.upperBound...]) }
-        return url
+        return String(url)
     }
 
     /// Formatta share code con trattino centrale: ABCDEF → ABC-DEF.

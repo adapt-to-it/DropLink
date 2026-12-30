@@ -51,11 +51,6 @@ body.main .mp-head span {
   letter-spacing: 0.4px;
 }
 
-body.main .mp-head em {
-  flex: 0 0 auto;
-  font-style: normal;
-}
-
 body.main .mp-dot {
   flex: 0 0 6px;
   width: 6px;
