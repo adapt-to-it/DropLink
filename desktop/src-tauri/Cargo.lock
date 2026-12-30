@@ -1613,6 +1613,7 @@ version = "3.0.0"
 dependencies = [
  "arboard",
  "block2",
+ "clipboard-win",
  "desktop-backend",
  "ksni",
  "objc2",

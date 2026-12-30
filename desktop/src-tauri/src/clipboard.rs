@@ -166,18 +166,19 @@ fn reserved() -> bool {
 }
 
 /// Contenuto riservato: i formati che Windows chiede di non far leggere agli ascoltatori.
+/// `CanUploadToCloudClipboard` è un DWORD: vieta solo se vale 0, o se non si riesce a leggerlo.
 #[cfg(windows)]
 fn reserved() -> bool {
-    [
-        w!("ExcludeClipboardContentFromMonitorProcessing"),
-        w!("CanUploadToCloudClipboard"),
-        w!("Clipboard Viewer Ignore"),
-    ]
-    .into_iter()
-    .any(|name| unsafe {
+    let present = |name| unsafe {
         let format = RegisterClipboardFormatW(name);
-        format != 0 && IsClipboardFormatAvailable(format).is_ok()
-    })
+        (format != 0 && IsClipboardFormatAvailable(format).is_ok()).then_some(format)
+    };
+    present(w!("ExcludeClipboardContentFromMonitorProcessing")).is_some()
+        || present(w!("Clipboard Viewer Ignore")).is_some()
+        || present(w!("CanUploadToCloudClipboard")).is_some_and(|format| {
+            let value: Vec<u8> = clipboard_win::get_clipboard(clipboard_win::formats::RawData(format)).unwrap_or_default();
+            value.iter().take(4).all(|b| *b == 0)
+        })
 }
 
 /// Immagine RGBA di arboard in PNG a 8 bit per canale.
