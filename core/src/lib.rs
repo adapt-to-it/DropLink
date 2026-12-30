@@ -7,6 +7,7 @@ pub mod api;
 pub mod build_version;
 pub mod error_code;
 pub mod cert;
+pub mod clipboard;
 pub mod compression;
 pub mod conn_limit;
 pub mod vzip;

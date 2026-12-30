@@ -1611,6 +1611,7 @@ dependencies = [
 name = "droplink-tauri"
 version = "3.0.0"
 dependencies = [
+ "arboard",
  "block2",
  "desktop-backend",
  "ksni",
@@ -1622,6 +1623,7 @@ dependencies = [
  "objc2-quartz-core",
  "objc2-service-management",
  "objc2-user-notifications",
+ "png",
  "qrcode",
  "serde_json",
  "sys-locale",

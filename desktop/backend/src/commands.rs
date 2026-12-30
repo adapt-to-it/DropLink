@@ -1,4 +1,4 @@
-use droplink_core::api;
+use droplink_core::{api, clipboard};
 use std::ffi::CStr;
 use std::os::raw::c_char;
 use std::path::Path;
@@ -423,4 +423,41 @@ pub fn get_downloads_dir(app: tauri::AppHandle) -> Result<String, String> {
 #[tauri::command]
 pub fn quit_app(app: tauri::AppHandle) {
     app.exit(0);
+}
+
+// ─── Appunti condivisi ─────────────────────────────────────────
+
+#[tauri::command]
+pub fn clipboard_state() -> serde_json::Value {
+    clipboard::state()
+}
+
+#[tauri::command]
+pub fn clipboard_set_enabled(on: bool) {
+    clipboard::set_enabled(on);
+}
+
+#[tauri::command]
+pub fn clipboard_set_device_enabled(id: String, on: bool) {
+    clipboard::set_device_enabled(&id, on);
+}
+
+#[tauri::command]
+pub fn clipboard_unpair(id: String) {
+    clipboard::unpair(&id);
+}
+
+#[tauri::command]
+pub fn clipboard_pairing_mode(on: bool) {
+    clipboard::set_pairing_mode(on);
+}
+
+#[tauri::command]
+pub fn clipboard_pair_start(ip: String, port: u16) {
+    clipboard::pair_start(&ip, port);
+}
+
+#[tauri::command]
+pub fn clipboard_pair_answer(accept: bool) {
+    clipboard::pair_answer(accept);
 }

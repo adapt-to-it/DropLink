@@ -369,7 +369,7 @@ mod tests {
             conn.closed().await;
         });
         let (client, client_sock) = endpoint(None);
-        let cfg = crate::cert::make_client_config(&fp).unwrap();
+        let cfg = crate::cert::make_client_config(&fp, None).unwrap();
         let conn = client.connect_with(cfg, addr, "droplink.local").unwrap().await.unwrap();
         let (mut send, mut recv) = conn.open_bi().await.unwrap();
         let data: Vec<u8> = (0..N).map(|i| (i % 251) as u8).collect();

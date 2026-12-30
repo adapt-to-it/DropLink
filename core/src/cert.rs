@@ -124,7 +124,7 @@ pub fn make_server_config(
 
     let mut tls_config = rustls::ServerConfig::builder_with_provider(Arc::new(optimized_crypto_provider()))
         .with_protocol_versions(&[&rustls::version::TLS13])?
-        .with_no_client_auth()
+        .with_client_cert_verifier(Arc::new(OptionalClientCert))
         .with_single_cert(vec![cert], key)?;
 
     // Niente ticket: il client non riusa le sessioni e il connect in LAN dura 6-9 ms.
@@ -135,22 +135,88 @@ pub fn make_server_config(
     Ok(server_config)
 }
 
+/// Certificato e chiave con cui il client si presenta al server.
+pub type Identity = (CertificateDer<'static>, PrivateKeyDer<'static>);
+
 /// Build a Quinn client config that verifies the server cert fingerprint only.
-pub fn make_client_config(expected_fingerprint: &str) -> anyhow::Result<quinn::ClientConfig> {
+/// Con `identity` il client presenta il proprio certificato: vedi `client_fingerprint`.
+pub fn make_client_config(expected_fingerprint: &str, identity: Option<Identity>) -> anyhow::Result<quinn::ClientConfig> {
     let verifier = Arc::new(FingerprintVerifier {
         expected: expected_fingerprint.to_string(),
     });
 
-    let crypto = rustls::ClientConfig::builder_with_provider(Arc::new(optimized_crypto_provider()))
+    let builder = rustls::ClientConfig::builder_with_provider(Arc::new(optimized_crypto_provider()))
         .with_protocol_versions(&[&rustls::version::TLS13])?
         .dangerous()
-        .with_custom_certificate_verifier(verifier)
-        .with_no_client_auth();
+        .with_custom_certificate_verifier(verifier);
+    let crypto = match identity {
+        Some((cert, key)) => builder.with_client_auth_cert(vec![cert], key)?,
+        None => builder.with_no_client_auth(),
+    };
 
     let quic_crypto = QuicClientConfig::try_from(crypto)?;
     let mut client_config = quinn::ClientConfig::new(Arc::new(quic_crypto));
     client_config.transport_config(Arc::new(crate::quic::lan_transport_config()));
     Ok(client_config)
+}
+
+/// Impronta del certificato presentato dal client; None con le app che non ne presentano uno.
+/// Il TLS ha già verificato che il client possiede la chiave: chi la usa decide se fidarsi.
+pub fn client_fingerprint(conn: &quinn::Connection) -> Option<String> {
+    let certs = conn.peer_identity()?.downcast::<Vec<CertificateDer<'static>>>().ok()?;
+    certs.first().map(|c| fingerprint(c))
+}
+
+/// Chiede il certificato al client senza pretenderlo. Accetta ogni certificato, ma ne verifica la firma.
+#[derive(Debug)]
+struct OptionalClientCert;
+
+impl rustls::server::danger::ClientCertVerifier for OptionalClientCert {
+    fn client_auth_mandatory(&self) -> bool {
+        false
+    }
+
+    fn root_hint_subjects(&self) -> &[rustls::DistinguishedName] {
+        &[]
+    }
+
+    fn verify_client_cert(
+        &self,
+        _end_entity: &CertificateDer<'_>,
+        _intermediates: &[CertificateDer<'_>],
+        _now: UnixTime,
+    ) -> Result<rustls::server::danger::ClientCertVerified, rustls::Error> {
+        Ok(rustls::server::danger::ClientCertVerified::assertion())
+    }
+
+    fn verify_tls12_signature(
+        &self,
+        _message: &[u8],
+        _cert: &CertificateDer<'_>,
+        _dss: &rustls::DigitallySignedStruct,
+    ) -> Result<rustls::client::danger::HandshakeSignatureValid, rustls::Error> {
+        Err(rustls::Error::General("TLS 1.2 not supported".into()))
+    }
+
+    fn verify_tls13_signature(
+        &self,
+        message: &[u8],
+        cert: &CertificateDer<'_>,
+        dss: &rustls::DigitallySignedStruct,
+    ) -> Result<rustls::client::danger::HandshakeSignatureValid, rustls::Error> {
+        rustls::crypto::verify_tls13_signature(
+            message,
+            cert,
+            dss,
+            &rustls::crypto::ring::default_provider().signature_verification_algorithms,
+        )
+    }
+
+    fn supported_verify_schemes(&self) -> Vec<rustls::SignatureScheme> {
+        rustls::crypto::ring::default_provider()
+            .signature_verification_algorithms
+            .supported_schemes()
+    }
 }
 
 // ─── Custom certificate verifier (fingerprint-based TOFU) ──────

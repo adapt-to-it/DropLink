@@ -112,6 +112,10 @@ pub const OP_TRANSFER_REQ: u8 = 0x02;
 pub const OP_DOWNLOAD_REQ: u8 = 0x04;
 // 0x05 was OP_DOWNLOAD_ALL (streaming ZIP). Removed — sender compresses before sharing.
 pub const OP_STATUS_POLL: u8 = 0x06;
+/// Abbinamento per gli appunti condivisi (clipboard.rs).
+pub const OP_PAIR: u8 = 0x08;
+/// Appunti da un dispositivo abbinato (clipboard.rs).
+pub const OP_CLIPBOARD: u8 = 0x0A;
 // 0x07 was OP_DOWNLOAD_PARALLEL (multi-stream). Removed — Quinn multiplexer handles chunking.
 
 // ─── Stream reset/stop codes ────────────────────────────────────
@@ -174,6 +178,7 @@ pub(crate) fn rebind_now(ep: &Endpoint, socket: Arc<dyn quinn::AsyncUdpSocket>) 
 pub struct QuicTransport {
     endpoint: Endpoint,
     cert_fingerprint: String,
+    identity: cert::Identity,
     connections: Arc<tokio::sync::Mutex<HashMap<String, Connection>>>,
 }
 
@@ -183,6 +188,7 @@ impl QuicTransport {
     pub fn new(port: u16, data_dir: &std::path::Path) -> Result<Self> {
         crate::tuning::load(data_dir);
         let (cert, key, fp) = cert::load_or_generate(data_dir)?;
+        let identity = (cert.clone(), key.clone_key());
         let server_config = cert::make_server_config(cert, key)?;
 
         let mut server_config = server_config;
@@ -201,6 +207,7 @@ impl QuicTransport {
         Ok(Self {
             endpoint,
             cert_fingerprint: fp,
+            identity,
             connections: Arc::new(tokio::sync::Mutex::new(HashMap::new())),
         })
     }
@@ -250,7 +257,7 @@ impl QuicTransport {
 
     /// Connect to a remote peer, verifying its certificate fingerprint.
     pub async fn connect(&self, addr: SocketAddr, fingerprint: &str) -> Result<Connection> {
-        let client_config = cert::make_client_config(fingerprint)?;
+        let client_config = cert::make_client_config(fingerprint, Some((self.identity.0.clone(), self.identity.1.clone_key())))?;
         let conn = self
             .endpoint
             .connect_with(client_config, addr, "droplink.local")?
@@ -542,9 +549,9 @@ async fn handle_connection(conn: Connection, state: SharedState) {
     loop {
         match conn.accept_bi().await {
             Ok((send, recv)) => {
-                let state = state.clone();
+                let (state, conn) = (state.clone(), conn.clone());
                 tokio::spawn(async move {
-                    if let Err(e) = handle_stream(send, recv, state, remote).await {
+                    if let Err(e) = handle_stream(send, recv, state, conn).await {
                         tracing::debug!("[QUIC] Stream error da {}: {}", remote, e);
                     }
                 });
@@ -566,8 +573,9 @@ async fn handle_stream(
     send: SendStream,
     mut recv: RecvStream,
     state: SharedState,
-    remote: std::net::SocketAddr,
+    conn: Connection,
 ) -> Result<()> {
+    let remote = conn.remote_address();
     let mut opcode_buf = [0u8; 1];
     tokio::time::timeout(READ_DEADLINE, recv.read_exact(&mut opcode_buf))
         .await
@@ -578,6 +586,8 @@ async fn handle_stream(
         OP_TRANSFER_REQ => handle_transfer_request(send, recv, state, remote).await,
         OP_DOWNLOAD_REQ => handle_download(send, recv, state, remote.ip()).await,
         OP_STATUS_POLL => handle_status_poll(send, recv, state).await,
+        OP_PAIR => crate::clipboard::handle_pair(send, recv, conn).await,
+        OP_CLIPBOARD => crate::clipboard::handle_clip(send, recv, conn).await,
         other => {
             tracing::warn!("[QUIC] Opcode sconosciuto: 0x{:02x}", other);
             Ok(())
@@ -619,11 +629,17 @@ pub async fn read_metadata(recv: &mut RecvStream) -> Result<serde_json::Value> {
 
 /// Write a JSON response on a send stream (no opcode, just len + json).
 pub async fn write_response(send: &mut SendStream, data: &serde_json::Value) -> Result<()> {
+    write_frame(send, data).await?;
+    send.finish()?;
+    Ok(())
+}
+
+/// Come `write_response`, ma lo stream resta aperto per altri messaggi.
+pub async fn write_frame(send: &mut SendStream, data: &serde_json::Value) -> Result<()> {
     let bytes = serde_json::to_vec(data)?;
     let len = (bytes.len() as u32).to_be_bytes();
     send.write_all(&len).await?;
     send.write_all(&bytes).await?;
-    send.finish()?;
     Ok(())
 }
 
@@ -989,7 +1005,7 @@ mod tests {
             }
         });
         let mut ep = Endpoint::client("127.0.0.1:0".parse().unwrap()).unwrap();
-        ep.set_default_client_config(cert::make_client_config(&fp).unwrap());
+        ep.set_default_client_config(cert::make_client_config(&fp, None).unwrap());
         let conn = ep.connect(addr, "droplink.local").unwrap().await.unwrap();
         let (mut send, mut recv) = conn.open_bi().await.unwrap();
         write_header(&mut send, OP_DOWNLOAD_REQ, &serde_json::json!({ "file_id": id })).await.unwrap();

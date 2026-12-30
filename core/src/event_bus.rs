@@ -279,6 +279,19 @@ pub enum DropLinkEvent {
         /// Con `failed`: `busy` | `unreachable`. Le app traducono il codice in testo.
         error: Option<String>,
     },
+
+    // ── Appunti condivisi (clipboard.rs) ────────────────────────
+    /// Fase dell'abbinamento in corso, su entrambi i dispositivi.
+    #[serde(rename = "clipboard_pair_state")]
+    ClipboardPairState {
+        /// `code`: mostra `code` e chiedi conferma | `done` | `error`.
+        phase: String,
+        peer_name: String,
+        /// Con `code`: 6 cifre, uguali sui due dispositivi.
+        code: Option<String>,
+        /// Con `error`: `not_ready` | `busy` | `rejected` | `timeout` | `unreachable` | `unsupported`.
+        error: Option<String>,
+    },
 }
 
 // ── Callback Registration ───────────────────────────────────

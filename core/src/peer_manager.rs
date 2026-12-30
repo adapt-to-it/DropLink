@@ -272,6 +272,11 @@ pub fn learn_fingerprint(ip: &str, port: u16, fp: &str, display_name: Option<&st
     }
 }
 
+/// Peer confermati.
+pub fn peers() -> Vec<Peer> {
+    mgr().lock().map(|m| m.peers.values().cloned().collect()).unwrap_or_default()
+}
+
 /// Restituisce i peer confermati come JSON array.
 pub fn confirmed_peers_json() -> String {
     let m = mgr().lock().unwrap();
