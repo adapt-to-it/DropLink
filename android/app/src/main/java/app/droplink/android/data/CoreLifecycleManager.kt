@@ -107,8 +107,6 @@ class CoreLifecycleManager @Inject constructor(
                             .onFailure { Log.w("CoreLifecycle", "replayEventSnapshot failed: ${it.message}") }
                         runCatching { nsd.forceRescan() }
                             .onFailure { Log.w("CoreLifecycle", "forceRescan failed: ${it.message}") }
-                        // No-op finché start() non è avvenuto.
-                        clipboard.pull()
                     }
                 }
             })

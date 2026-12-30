@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import app.droplink.android.data.ClipboardRepository
 import app.droplink.android.data.CoreLifecycleManager
 import app.droplink.android.data.PendingShareIntentRepository
 import app.droplink.android.navigation.DropLinkNavHost
@@ -27,6 +28,7 @@ class MainActivity : ComponentActivity() {
 
     @Inject lateinit var coreLifecycle: CoreLifecycleManager
     @Inject lateinit var pendingShareIntent: PendingShareIntentRepository
+    @Inject lateinit var clipboard: ClipboardRepository
 
     private lateinit var permissionsManager: PermissionsManager
 
@@ -51,6 +53,11 @@ class MainActivity : ComponentActivity() {
             DropLinkRoot()
             composeReady = true
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        clipboard.pull()
     }
 
     override fun onNewIntent(intent: Intent) {

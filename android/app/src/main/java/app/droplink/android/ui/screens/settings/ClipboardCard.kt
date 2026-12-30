@@ -143,6 +143,10 @@ internal fun ClipboardCard(
                         }
                     }
 
+                    if (pair != null && pair.phase != PHASE_DONE) {
+                        PairSection(pair = pair, onAnswer = onAnswer, onRetry = onRetry)
+                    }
+
                     if (s.nearby.isNotEmpty()) {
                         MonoLabelXS(stringResource(R.string.clip_nearby))
                         s.nearby.forEach { peer ->
@@ -181,10 +185,6 @@ internal fun ClipboardCard(
                             color = DLColors.OnSurfaceMuted,
                             fontSize = 10.sp,
                         )
-                    }
-
-                    if (pair != null && pair.phase != PHASE_DONE) {
-                        PairSection(pair = pair, onAnswer = onAnswer, onRetry = onRetry)
                     }
                 }
             }

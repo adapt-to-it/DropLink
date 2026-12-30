@@ -1,11 +1,14 @@
 package app.droplink.android.data
 
+import android.app.AppOpsManager
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.os.Build
+import android.os.Process
+import android.os.SystemClock
 import android.util.Log
 import android.widget.Toast
 import androidx.annotation.StringRes
@@ -99,14 +102,25 @@ class ClipboardRepository @Inject constructor(
         scope.launch {
             core.clipboard(JSONObject().put("cmd", "listen").put("dir", dir.absolutePath))
             ready.value = true
-            pull()
         }
     }
 
-    /** Richiede al core il contenuto in attesa. Non fa nulla se [start] non è ancora avvenuto. */
+    /** Copia ricevuta in background dove il sistema vieta la scrittura (MIUI), con l'ora di arrivo. */
+    @Volatile private var pending: Pair<ClipData, Long>? = null
+
+    /**
+     * App aperta: scrive la copia in attesa, poi chiede l'ultima ai dispositivi.
+     * Non va chiamata dal riquadro rapido: coprirebbe ciò che l'utente sta inviando.
+     */
     fun pull() {
-        if (!ready.value) return
-        scope.launch { run(JSONObject().put("cmd", "pull")) }
+        scope.launch {
+            ready.first { it }
+            pending?.let { (clip, at) ->
+                pending = null
+                if (SystemClock.elapsedRealtime() - at < PENDING_MS) setPrimary(clip)
+            }
+            run(JSONObject().put("cmd", "pull"))
+        }
     }
 
     fun setEnabled(on: Boolean) = command(JSONObject().put("cmd", "enable").put("on", on))
@@ -135,6 +149,7 @@ class ClipboardRepository @Inject constructor(
      * l'attività che lo riceve si chiude. Codifica e invio avvengono in background.
      */
     fun sendFromClipboard() {
+        pending = null
         val clip = clipboard?.primaryClip
         if (clip == null || clip.itemCount == 0) {
             sendFailed()
@@ -247,7 +262,19 @@ class ClipboardRepository @Inject constructor(
         }
     }
 
+    /** Se manca il permesso, `setPrimaryClip` non fa nulla e non dà errore: va chiesto prima. */
+    private fun canWrite(): Boolean =
+        Build.VERSION.SDK_INT < Build.VERSION_CODES.Q ||
+            context.getSystemService(AppOpsManager::class.java).unsafeCheckOpNoThrow(
+                "android:write_clipboard", Process.myUid(), context.packageName,
+            ) == AppOpsManager.MODE_ALLOWED
+
     private suspend fun setPrimary(clip: ClipData) {
+        if (!canWrite()) {
+            pending = clip to SystemClock.elapsedRealtime()
+            return
+        }
+        pending = null
         withContext(Dispatchers.Main) {
             try {
                 clipboard?.setPrimaryClip(clip)
@@ -303,6 +330,7 @@ class ClipboardRepository @Inject constructor(
     private companion object {
         const val TAG = "ClipboardRepository"
         const val DIR_NAME = "clipboard"
+        const val PENDING_MS = 120_000L // come il limite di `pull` nel core
         const val LABEL = "DropLink"
         const val EXTRA_SENSITIVE = "android.content.extra.IS_SENSITIVE"
         const val PHASE_DONE = "done"

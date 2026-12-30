@@ -72,12 +72,42 @@ final class ClipboardManager: ObservableObject {
         try? FileManager.default.removeItem(at: folder)
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         run(["cmd": "listen", "dir": folder.path])
+        NotificationCenter.default.addObserver(forName: UIApplication.willResignActiveNotification, object: nil, queue: .main) { _ in
+            MainActor.assumeIsolated {
+                self.settling?.cancel()
+                self.away = true
+                self.markSeen()
+            }
+        }
         pull()
     }
 
-    /// Pull degli appunti in attesa. Solo dopo `start()`.
+    private static let seenKey = "clipboardSeenChangeCount"
+    /// Vero da quando si lascia l'app a 3 secondi dopo il ritorno: gli invii fermi
+    /// durante la sospensione arrivano alla riapertura.
+    private var away = true
+    private var settling: Task<Void, Never>?
+
+    private func markSeen() {
+        UserDefaults.standard.set(UIPasteboard.general.changeCount, forKey: Self.seenKey)
+    }
+
+    /// L'utente ha copiato qualcosa da quando ha lasciato l'app: resta la sua copia,
+    /// probabilmente ha aperto DropLink per inviarla.
+    private var hasOwnCopy: Bool {
+        let seen = UserDefaults.standard.object(forKey: Self.seenKey) as? Int
+        return seen != nil && seen != UIPasteboard.general.changeCount
+    }
+
+    /// Pull degli appunti in attesa, al ritorno nell'app. Solo dopo `start()`.
     func pull() {
         guard started else { return }
+        settling?.cancel()
+        settling = Task {
+            try? await Task.sleep(nanoseconds: 3_000_000_000)
+            if !Task.isCancelled { away = false }
+        }
+        guard !hasOwnCopy else { return }
         run(["cmd": "pull"])
     }
 
@@ -152,13 +182,14 @@ final class ClipboardManager: ObservableObject {
             let url = URL(fileURLWithPath: path)
             let bytes = try? Data(contentsOf: url)
             try? FileManager.default.removeItem(at: url)
-            guard let bytes else { return nil }
+            guard let bytes, !(away && hasOwnCopy) else { return nil }
             if data["kind"] as? String == "png" {
                 UIPasteboard.general.setData(bytes, forPasteboardType: UTType.png.identifier)
             } else {
                 guard let text = String(data: bytes, encoding: .utf8) else { return nil }
                 UIPasteboard.general.string = text
             }
+            markSeen()
             return .info(String(localized: "Copiato negli appunti"), title: title)
 
         case "clipboard_sent":
