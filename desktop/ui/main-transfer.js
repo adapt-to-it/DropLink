@@ -36,7 +36,7 @@
     return (
       '<div class="mp' + (receiving ? ' mp-recv' : '') + '">' +
       '<div class="mp-card mp-main">' +
-      '<div class="mp-head"><i class="mp-dot"></i><span>' + (DL.transferFmt.stallText(s) || (receiving ? 'RICEZIONE IN CORSO' : 'INVIO IN CORSO')) + '</span><em>TLS ✓</em></div>' +
+      '<div class="mp-head"><i class="mp-dot"></i><span>' + (DL.transferFmt.stallText(s) || (receiving ? 'RICEZIONE IN CORSO' : 'INVIO IN CORSO')) + '</span></div>' +
       // Gradiente nel colore della direzione (vedi --mp-a/--mp-b in main-transfer.css): con l'svg
       // ruotato di -90° gli estremi si ruotano anche loro.
       '<div class="mp-ring"><svg viewBox="0 0 150 150" aria-hidden="true">' +
