@@ -289,7 +289,7 @@ pub enum DropLinkEvent {
         peer_name: String,
         /// Con `code`: 6 cifre, uguali sui due dispositivi.
         code: Option<String>,
-        /// Con `error`: `not_ready` | `busy` | `rejected` | `timeout` | `unreachable` | `unsupported`.
+        /// Con `error`: `not_ready` | `busy` | `rejected` | `cancelled` | `timeout` | `unreachable` | `unsupported`.
         error: Option<String>,
     },
 }

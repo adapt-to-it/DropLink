@@ -318,7 +318,7 @@ async fn confirm(send: &mut SendStream, recv: &mut RecvStream, answer: impl Futu
             tokio::select! {
                 yes = &mut answer, if !me => {
                     write_frame(send, &json!({ "accept": yes })).await.map_err(|_| "rejected")?;
-                    if !yes { return Err("rejected"); }
+                    if !yes { return Err("cancelled"); }
                     me = true;
                 }
                 r = &mut theirs, if !other => {
@@ -622,9 +622,9 @@ mod tests {
 
     #[tokio::test]
     async fn rifiuto_di_un_lato_vale_per_entrambi() {
-        for (yes_a, yes_b) in [(true, false), (false, true)] {
+        for (yes_a, yes_b, errors) in [(true, false, ("rejected", "cancelled")), (false, true, ("cancelled", "rejected"))] {
             let ((a, _), (b, _)) = pair(yes_a, yes_b).await;
-            assert_eq!((a, b), (Err("rejected"), Err("rejected")));
+            assert_eq!((a, b), (Err(errors.0), Err(errors.1)));
         }
     }
 
