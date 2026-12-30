@@ -82,7 +82,7 @@
 
   // Appunti: stato letto dal core (mai da localStorage). Ridisegna solo se firma cambia.
   const CLIP_ERRORS = {
-    not_ready: 'Appunti non ancora pronti: riprova tra qualche secondo',
+    not_ready: "Apri Impostazioni → Appunti sull'altro dispositivo",
     busy: "L'altro dispositivo sta già abbinando un altro computer",
     rejected: "L'altro dispositivo ha rifiutato l'abbinamento",
     timeout: "Tempo scaduto: l'altro dispositivo non ha risposto",
@@ -199,7 +199,8 @@
     }
 
     const err = clipErr
-      ? `<section class="m-card st-card"><span class="st-err">${esc(clipErr)}</span></section>`
+      ? `<section class="m-card st-card"><span class="st-err">${esc(clipErr)}</span>
+        <button type="button" class="m-btn m-btn-ghost" data-action="clip-retry">Riprova</button></section>`
       : '';
 
     const near = clip.nearby || [];
@@ -445,6 +446,12 @@
       case 'clip-unpair':
         await clipCmd('clipboard_unpair', { id: el.dataset.id });
         break;
+      // Un tentativo in arrivo consuma la modalità abbinamento: dopo un errore la riaccende solo l'utente.
+      case 'clip-retry':
+        clipErr = '';
+        await setPairingMode(true);
+        await refreshClip();
+        break;
       case 'clip-pair':
         clipErr = '';
         await clipCmd('clipboard_pair_start', { ip: el.dataset.ip, port: Number(el.dataset.port) });
@@ -490,6 +497,7 @@
     const d = ev.data || {};
     clipErr = d.phase === 'error' ? clipErrText(d.error) : '';
     if (d.phase === 'error') clipAnswered = false;
+    if (d.phase === 'done') setPairingMode(true);
     refreshClip();
   }).catch(console.error);
 

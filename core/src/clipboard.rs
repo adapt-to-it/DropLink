@@ -3,9 +3,10 @@
 //!
 //! Abbinamento, su un solo stream (A avvia, B riceve):
 //!   A→B `{name, commit}`, B→A `{name, nonce}`, A→B `{nonce}`, poi i due `{accept}`.
-//! `commit` è lo sha256 del nonce di A: chi si mette in mezzo deve scegliere i suoi nonce prima di
-//! conoscere quelli veri, quindi non può cercare due codici uguali. Il codice copre le impronte
-//! viste dal TLS, mai quelle dichiarate nei messaggi.
+//! `commit` è lo sha256 del nonce di A: chi si mette in mezzo sceglie i suoi nonce prima di conoscere
+//! quelli veri. Può però scoprire il codice e interrompere: per questo ogni apertura della modalità
+//! abbinamento vale un solo tentativo in arrivo (`take_pairing`). Il codice copre le impronte viste
+//! dal TLS, mai quelle dichiarate nei messaggi.
 
 use std::future::Future;
 use std::path::Path;
@@ -155,7 +156,8 @@ pub fn unpair(id: &str) {
     update(|s| s.devices.retain(|d| d.id != id));
 }
 
-/// Acceso solo con la scheda Appunti aperta: fuori di lì un vicino non può proporre l'abbinamento.
+/// Acceso con la scheda Appunti aperta: fuori di lì un vicino non può proporre l'abbinamento.
+/// Vale un solo tentativo in arrivo, poi va riacceso da un gesto dell'utente.
 /// Spegnerlo rifiuta l'abbinamento in corso a cui non si è ancora risposto.
 pub fn set_pairing_mode(on: bool) {
     PAIRING_MODE.store(on, Ordering::Relaxed);
@@ -189,6 +191,13 @@ impl Drop for PairGuard {
     }
 }
 
+/// Posto per un tentativo in arrivo. Consuma la modalità abbinamento prima di rispondere: chi
+/// interrompe dopo aver visto il nostro nonce non può riprovare finché i codici non coincidono.
+fn take_pairing() -> Result<(PairGuard, oneshot::Receiver<bool>), &'static str> {
+    let place = PairGuard::acquire().ok_or("busy")?;
+    if PAIRING_MODE.swap(false, Ordering::Relaxed) { Ok(place) } else { Err("not_ready") }
+}
+
 fn emit_pair(phase: &str, peer_name: &str, code: Option<&str>, error: Option<&str>) {
     emit(DropLinkEvent::ClipboardPairState {
         phase: phase.into(),
@@ -205,8 +214,8 @@ fn show_code(name: &str, code: &str) {
     emit_pair("code", name, Some(code), None);
 }
 
-/// Salva l'esito, libera il posto e avvisa la UI. Con `silent` un errore prima del codice non si mostra.
-fn finish_pair(guard: PairGuard, id: &str, result: Result<String, &'static str>, silent: bool) {
+/// Salva l'esito, libera il posto e avvisa la UI.
+fn finish_pair(guard: PairGuard, id: &str, result: Result<String, &'static str>) {
     let shown = lock(&SLOT).as_ref().and_then(|s| s.view.clone()).map(|(_, name)| name);
     if let Ok(name) = &result {
         update(|s| s.add(id, name));
@@ -214,8 +223,7 @@ fn finish_pair(guard: PairGuard, id: &str, result: Result<String, &'static str>,
     drop(guard);
     match result {
         Ok(name) => emit_pair("done", &name, None, None),
-        Err(e) if shown.is_some() || !silent => emit_pair("error", &shown.unwrap_or_default(), None, Some(e)),
-        Err(_) => {}
+        Err(e) => emit_pair("error", &shown.unwrap_or_default(), None, Some(e)),
     }
 }
 
@@ -258,7 +266,7 @@ async fn initiate(
 ) -> Result<String, &'static str> {
     let nonce = new_nonce();
     let hello = json!({ "name": name, "commit": commit_of(&nonce) });
-    write_header(send, OP_PAIR, &hello).await.map_err(|_| "unreachable")?;
+    timeout(STEP, write_header(send, OP_PAIR, &hello)).await.map_err(|_| "timeout")?.map_err(|_| "unreachable")?;
     // Le app senza appunti condivisi chiudono lo stream senza rispondere.
     let reply = timeout(STEP, read_response(recv)).await.map_err(|_| "timeout")?.map_err(|_| "unsupported")?;
     match reply["error"].as_str() {
@@ -268,7 +276,7 @@ async fn initiate(
         None => {}
     }
     let peer_nonce = nonce_of(&reply).ok_or("rejected")?;
-    write_frame(send, &json!({ "nonce": nonce })).await.map_err(|_| "rejected")?;
+    timeout(STEP, write_frame(send, &json!({ "nonce": nonce }))).await.map_err(|_| "timeout")?.map_err(|_| "rejected")?;
     let peer = clean_name(&reply["name"]);
     on_code(&peer, &pair_code(my_fp, peer_fp, &nonce, &peer_nonce));
     confirm(send, recv, answer).await?;
@@ -286,7 +294,8 @@ async fn respond(
     answer: impl Future<Output = bool>,
 ) -> Result<String, &'static str> {
     let nonce = new_nonce();
-    write_frame(send, &json!({ "name": name, "nonce": nonce })).await.map_err(|_| "rejected")?;
+    let reply = json!({ "name": name, "nonce": nonce });
+    timeout(STEP, write_frame(send, &reply)).await.map_err(|_| "timeout")?.map_err(|_| "rejected")?;
     let reveal = timeout(STEP, read_response(recv)).await.map_err(|_| "timeout")?.map_err(|_| "rejected")?;
     let peer_nonce = nonce_of(&reveal).ok_or("rejected")?;
     if hello["commit"].as_str() != Some(commit_of(&peer_nonce).as_str()) {
@@ -298,7 +307,8 @@ async fn respond(
     Ok(peer)
 }
 
-/// Scambia le due risposte. Ok solo se entrambe sono sì.
+/// Scambia le due risposte. Ok solo se entrambe sono sì. Se la rete cade tra le due può restare
+/// abbinato un solo lato: al primo invio riceve "unpaired" e si toglie da solo.
 async fn confirm(send: &mut SendStream, recv: &mut RecvStream, answer: impl Future<Output = bool>) -> Result<(), &'static str> {
     let both = async {
         let theirs = read_response(recv);
@@ -339,14 +349,14 @@ pub fn pair_start(ip: &str, port: u16) {
     get_runtime().spawn(async move {
         let result = async {
             let (conn, my_fp) = connect(&ip, port, &fp).await.map_err(|_| "unreachable")?;
-            let (mut send, mut recv) = conn.open_bi().await.map_err(|_| "unreachable")?;
+            let (mut send, mut recv) = timeout(STEP, conn.open_bi()).await.map_err(|_| "timeout")?.map_err(|_| "unreachable")?;
             let answer = async { rx.await.unwrap_or(false) };
             let r = initiate(&mut send, &mut recv, (&my_fp, &fp), &local_name().await, show_code, answer).await;
             conn.close(0u32.into(), b"pair");
             r
         }
         .await;
-        finish_pair(guard, &fp, result, false);
+        finish_pair(guard, &fp, result);
     });
 }
 
@@ -360,18 +370,19 @@ pub fn pair_answer(accept: bool) {
 
 pub(crate) async fn handle_pair(mut send: SendStream, mut recv: RecvStream, conn: Connection) -> Result<()> {
     let hello = read_metadata(&mut recv).await?;
-    let ready = HANDLER.get().is_some() && PAIRING_MODE.load(Ordering::Relaxed) && store().enabled;
+    let ready = HANDLER.get().is_some() && store().enabled;
     let transport = get_quic_transport().filter(|_| ready);
     let (Some(transport), Some(fp)) = (transport, client_fingerprint(&conn)) else {
         return write_response(&mut send, &json!({ "error": "not_ready" })).await;
     };
-    let Some((guard, rx)) = PairGuard::acquire() else {
-        return write_response(&mut send, &json!({ "error": "busy" })).await;
+    let (guard, rx) = match take_pairing() {
+        Ok(place) => place,
+        Err(error) => return write_response(&mut send, &json!({ "error": error })).await,
     };
     let answer = async { rx.await.unwrap_or(false) };
     let fps = (transport.fingerprint(), fp.as_str());
     let result = respond(&mut send, &mut recv, &hello, fps, &local_name().await, show_code, answer).await;
-    finish_pair(guard, &fp, result, true);
+    finish_pair(guard, &fp, result);
     Ok(())
 }
 
@@ -386,12 +397,22 @@ async fn connect(ip: &str, port: u16, fp: &str) -> Result<(Connection, String)> 
     Ok((conn, transport.fingerprint().to_string()))
 }
 
+/// Vero se il contenuto è l'ultimo ricevuto, cioè un'eco. Una copia diversa azzera il ricordo:
+/// ricopiare più tardi lo stesso contenuto deve farlo ripartire.
+fn is_echo(last: &mut Option<[u8; 32]>, hash: [u8; 32]) -> bool {
+    let echo = *last == Some(hash);
+    if !echo {
+        *last = None;
+    }
+    echo
+}
+
 /// Invia ai dispositivi abbinati e attivi che sono in rete. Ritorna subito.
 /// Una copia nuova annulla gli invii della precedente: sull'altro dispositivo vince l'ultima.
 pub fn send(clip: Clip) {
     let s = store().clone();
     let len = clip.parts().1.len();
-    if !s.enabled || len == 0 || len > MAX_BYTES || *lock(&LAST_RECEIVED) == Some(clip.hash()) {
+    if is_echo(&mut lock(&LAST_RECEIVED), clip.hash()) || !s.enabled || len == 0 || len > MAX_BYTES {
         return;
     }
     let clip = Arc::new(clip);
@@ -510,6 +531,27 @@ mod tests {
         assert_eq!(clean_name(&json!("P\nC\u{7}")), "PC");
         assert_eq!(clean_name(&json!("x".repeat(100))).len(), 64);
         assert_eq!(clean_name(&Value::Null), "DropLink");
+    }
+
+    #[test]
+    fn un_solo_tentativo_in_arrivo_per_apertura() {
+        assert_eq!(take_pairing().err(), Some("not_ready"));
+        set_pairing_mode(true);
+        let place = take_pairing().ok().unwrap();
+        assert_eq!(take_pairing().err(), Some("busy"));
+        drop(place);
+        assert_eq!(take_pairing().err(), Some("not_ready"));
+        set_pairing_mode(true);
+        assert!(take_pairing().is_ok());
+    }
+
+    #[test]
+    fn eco_ignorata_ma_non_la_ricopia() {
+        let (x, y) = (Clip::Text("x".into()).hash(), Clip::Text("y".into()).hash());
+        let mut last = Some(x);
+        assert!(is_echo(&mut last, x));
+        assert!(!is_echo(&mut last, y));
+        assert!(!is_echo(&mut last, x));
     }
 
     #[test]

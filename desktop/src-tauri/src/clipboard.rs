@@ -125,7 +125,8 @@ fn read_clip() -> Option<Clip> {
         }
     });
     match read {
-        Ok(clip) => clip,
+        // Il marcatore può arrivare dopo il testo, mentre l'altra app sta ancora scrivendo.
+        Ok(clip) => clip.filter(|_| !reserved()),
         Err(e) => {
             eprintln!("appunti: lettura non riuscita: {e}");
             None
