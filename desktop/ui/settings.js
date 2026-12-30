@@ -103,7 +103,7 @@
   function toggleRow(ico, title, sub, key) {
     const on = flag(key);
     return `<div class="st-row">${icon(ico)}<div class="st-txt"><span class="st-title">${title}</span><span class="st-sub">${sub}</span></div>` +
-      `<button type="button" class="m-switch${on ? ' on' : ''}" role="switch" aria-checked="${on}" data-action="toggle" data-flag="${key}"><i class="m-knob"></i></button></div>`;
+      `<button type="button" class="m-switch${on ? ' on' : ''}" role="switch" aria-checked="${on}" aria-label="${title}" data-action="toggle" data-flag="${key}"><i class="m-knob"></i></button></div>`;
   }
 
   function linkRow(ico, title, sub, attrs) {
@@ -164,7 +164,7 @@
         ${head('clipboard', 'APPUNTI CONDIVISI')}
         <div class="st-row">
           <div class="st-txt"><span class="st-title">Appunti condivisi</span><span class="st-sub">Copi su un dispositivo, incolli sull'altro</span></div>
-          <button type="button" class="m-switch${on ? ' on' : ''}" role="switch" aria-checked="${on}" data-action="clip-enabled"><i class="m-knob"></i></button>
+          <button type="button" class="m-switch${on ? ' on' : ''}" role="switch" aria-checked="${on}" aria-label="Appunti condivisi" data-action="clip-enabled"><i class="m-knob"></i></button>
         </div>
       </section>`;
     if (!on) return sharing;
@@ -175,7 +175,7 @@
         ${head('laptop', 'DISPOSITIVI ABBINATI')}
         ${devices.length
           ? devices.map((d) => `<div class="st-row"><div class="st-txt"><span class="st-title">${esc(d.name)}</span></div>` +
-            `<button type="button" class="m-switch${d.enabled ? ' on' : ''}" role="switch" aria-checked="${!!d.enabled}" data-action="clip-device" data-id="${esc(d.id)}"><i class="m-knob"></i></button>` +
+            `<button type="button" class="m-switch${d.enabled ? ' on' : ''}" role="switch" aria-checked="${!!d.enabled}" aria-label="${esc(d.name)}" data-action="clip-device" data-id="${esc(d.id)}"><i class="m-knob"></i></button>` +
             `<button type="button" class="m-btn m-btn-ghost" data-action="clip-unpair" data-id="${esc(d.id)}">Rimuovi</button></div>`).join(divider)
           : '<span class="st-sub">Nessun dispositivo abbinato</span>'}
       </section>`;
