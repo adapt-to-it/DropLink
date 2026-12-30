@@ -288,8 +288,11 @@
     // Il riepilogo chiuso porta via tutti i trasferimenti conclusi della sessione.
     for (const [id, t] of transfers) if (t.state !== 'active') transfers.delete(id);
     session = null; // il riepilogo chiuso non torna finché il core non manda una nuova sessione
-    // Dopo una ricezione Fatto torna alla home, non alla schermata Ricevi rimasta sotto.
-    if (receiving && DL.state.shareView().mode === 'receive') DL.run('receive-cancel');
+    // Fatto torna alla home, non alla schermata Ricevi o Condividi rimasta sotto.
+    // La condivisione resta aperta se un altro destinatario sta ancora scaricando.
+    const mode = DL.state.shareView().mode;
+    if (receiving && mode === 'receive') DL.run('receive-cancel');
+    else if (!receiving && mode === 'share' && !activeTransfer()) DL.run('share-cancel');
     else DL.render();
   });
   DL.action('open', (el) => openPath(el.dataset.id, 'open_file'));
