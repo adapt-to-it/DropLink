@@ -249,7 +249,9 @@ pub fn pull_download_from_peer(
             fsize, Some(pname.clone()), Some(fid.clone()),
         );
 
-        let tmp_spath = format!("{}.droplink.tmp", spath);
+        // Un temporaneo per trasferimento: due omonimi della stessa richiesta scaricano insieme.
+        let dir = std::path::Path::new(&spath).parent().unwrap_or_else(|| std::path::Path::new(""));
+        let tmp_spath = dir.join(format!("{}.droplink.tmp", session.transfer_id)).to_string_lossy().to_string();
 
         tracing::info!(
             "[PerfDiag] pull_start: file='{}' size={} peer={}:{}",
@@ -261,6 +263,9 @@ pub fn pull_download_from_peer(
                 let total_secs = session.started_at.elapsed().as_secs_f64();
                 let avg_mbps = if total_secs > 0.0 { (fsize as f64 / total_secs) / (1024.0 * 1024.0) } else { 0.0 };
 
+                // Il nome può essere stato preso nel frattempo da un omonimo.
+                let (free, fname) = crate::server::unique_path(dir, &fname);
+                let spath = free.to_string_lossy().to_string();
                 if let Err(e) = tokio::fs::rename(&tmp_spath, &spath).await {
                     session.complete_failed(crate::transfer::coded(crate::error_code::WRITE_FAILED, format!("pull: rename '{}' → '{}' failed: {e}", tmp_spath, spath)));
                     let _ = tokio::fs::remove_file(&tmp_spath).await;

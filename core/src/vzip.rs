@@ -294,7 +294,7 @@ where
         anyhow::bail!("compressione cancellata");
     }
 
-    let entries = expand_paths(paths);
+    let entries = expand_paths(paths)?;
     let plans: Vec<zip::write::SimpleFileOptions> = entries.iter().map(pick_options).collect();
     let total_files = entries.len();
     let total_bytes: u64 = entries.iter().map(|e| e.size).sum();

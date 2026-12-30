@@ -59,6 +59,10 @@ pub fn share_file(path: &Path) -> Result<ShareResult, ApiError> {
     if !path.exists() {
         return Err(ApiError::Code(crate::error_code::FILE_NOT_FOUND));
     }
+    // Una cartella non ha byte da servire: passa da `share_files`.
+    if path.is_dir() {
+        return Err(ApiError::Code(crate::error_code::IS_DIRECTORY));
+    }
 
     // Clear rejection flags from previous cancel so new share works
     crate::transfer::clear_rejections();
@@ -139,7 +143,11 @@ pub fn share_files(paths: &[PathBuf], archive_name: &str) -> Result<(), ApiError
     // Lo scratch (intestazioni e dati compressi) sta accanto ai file, sullo
     // stesso disco; `beside` ripiega sul temp dir dove la cartella non è scrivibile.
     let zip_name = format!("{}.zip", archive_name);
-    let output_path = crate::paths::beside(&paths[0], &format!("{}.droplink.part", archive_name));
+    let mut output_path = crate::paths::beside(&paths[0], &format!("{}.droplink.part", archive_name));
+    // Stessa cartella già condivisa: lo scratch della prima resta intatto.
+    if block_on_with_qos(async { get_state().read().await.shared_files.values().any(|f| f.path == output_path) }) {
+        output_path = crate::paths::beside(&paths[0], &format!("{}.{}.droplink.part", archive_name, uuid::Uuid::new_v4()));
+    }
     let rt = get_runtime();
     let state = get_state().clone();
 
