@@ -569,6 +569,8 @@ async fn read_body(recv: &mut RecvStream, meta: &Value, len: usize) -> Result<Cl
 
 /// Consegna all'app un contenuto ricevuto.
 async fn deliver(clip: Clip) -> Result<()> {
+    // La copia fatta qui è superata: un `pull` non deve più riportarla in giro.
+    *lock(&LAST_COPY) = None;
     *lock(&LAST_RECEIVED) = Some(clip.hash());
     tokio::task::spawn_blocking(move || {
         if let Some(handler) = HANDLER.get() {

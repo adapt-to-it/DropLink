@@ -2,6 +2,8 @@ package app.droplink.android.ui.screens.settings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import app.droplink.android.data.ClipboardNearby
+import app.droplink.android.data.ClipboardRepository
 import app.droplink.android.data.DeviceNameRepository
 import app.droplink.android.data.NetworkInfoProvider
 import app.droplink.android.data.PasswordRepository
@@ -23,6 +25,7 @@ class SettingsViewModel @Inject constructor(
     private val nsd: NsdDiscoveryManager,
     private val deviceName: DeviceNameRepository,
     private val passwordRepo: PasswordRepository,
+    private val clipboard: ClipboardRepository,
     networkInfo: NetworkInfoProvider,
 ) : ViewModel() {
 
@@ -45,6 +48,9 @@ class SettingsViewModel @Inject constructor(
 
     val deviceNamePrefs = deviceName.state
     val passwordState = passwordRepo.state
+
+    val clipboardState = clipboard.state
+    val clipboardPair = clipboard.pair
 
     val version: String = core.version
 
@@ -117,6 +123,16 @@ class SettingsViewModel @Inject constructor(
         passwordRepo.set(enabled = true, value = trimmed)
         _passwordSheetVisible.value = false
     }
+
+    // ─── Appunti condivisi ───────────────────────────────────────
+
+    fun setClipboardEnabled(on: Boolean) = clipboard.setEnabled(on)
+    fun setClipboardDeviceEnabled(id: String, on: Boolean) = clipboard.setDeviceEnabled(id, on)
+    fun unpairClipboardDevice(id: String) = clipboard.unpair(id)
+    fun setClipboardPairing(on: Boolean) = clipboard.setPairing(on)
+    fun pairClipboardWith(peer: ClipboardNearby) = clipboard.pairWith(peer.ip, peer.port)
+    fun answerClipboardPair(on: Boolean) = clipboard.answer(on)
+    fun retryClipboardPairing() = clipboard.retryPairing()
 
     // ─── Visibile sulla rete (discoverable) ──────────────────────
 

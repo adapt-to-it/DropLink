@@ -94,6 +94,9 @@ struct SettingsView: View {
                         }
                     }
 
+                    // Appunti condivisi
+                    ClipboardCard()
+
                     // Info & Diagnostica
                     GlassCard(padding: 16) {
                         VStack(alignment: .leading, spacing: 12) {

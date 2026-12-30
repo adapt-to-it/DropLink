@@ -70,6 +70,7 @@ class CoreLifecycleManager @Inject constructor(
     private val networkStatusRepository: NetworkStatusRepository,
     private val deviceName: DeviceNameRepository,
     private val passwordRepo: PasswordRepository,
+    private val clipboard: ClipboardRepository,
 ) {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -106,6 +107,8 @@ class CoreLifecycleManager @Inject constructor(
                             .onFailure { Log.w("CoreLifecycle", "replayEventSnapshot failed: ${it.message}") }
                         runCatching { nsd.forceRescan() }
                             .onFailure { Log.w("CoreLifecycle", "forceRescan failed: ${it.message}") }
+                        // No-op finché start() non è avvenuto.
+                        clipboard.pull()
                     }
                 }
             })
@@ -158,6 +161,10 @@ class CoreLifecycleManager @Inject constructor(
                 return@coroutineScope
             }
             _progress.update { it.copy(server = true) }
+
+            // Appunti condivisi: ascolto in arrivo dopo che il server è partito.
+            runCatching { clipboard.start() }
+                .onFailure { Log.w("CoreLifecycle", "clipboard start failed: ${it.javaClass.simpleName}") }
 
             // Password obbligatoria e password di sharing: il core segue sempre
             // PasswordRepository (StateFlow, quindi il primo valore è applicato subito).
