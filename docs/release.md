@@ -12,21 +12,27 @@ Stato verificato con la 3.0.0, novembre 2026.
 | Android | runner GitHub `ubuntu-latest` | test interno in bozza, APK nella pre-release GitHub | test interno in bozza, APK nella release GitHub |
 | Linux | runner GitHub `ubuntu-22.04` | pre-release GitHub | release GitHub |
 
-Il workflow è `.github/workflows/release.yml` e parte solo da un tag `v*`, sempre per tutte le
-piattaforme. La versione è il nome del tag senza la `v`. Gli store accettano solo numeri: per
+Il workflow è `.github/workflows/release.yml` e si avvia a mano su un tag `v*`. Il campo
+`platforms` sceglie le piattaforme (`ios macos windows android linux`, di default tutte). La versione è il nome del tag senza la `v`. Gli store accettano solo numeri: per
 Apple e Windows il suffisso dopo il trattino viene tolto (`v3.0.2-rc1` diventa `3.0.2`). Apple e Android vanno comunque sui canali
 di test: la pubblicazione resta manuale dalle console.
 
 ```bash
 git tag v3.0.0-rc1 && git push origin v3.0.0-rc1
+gh workflow run release.yml --ref v3.0.0-rc1                                # tutte
+gh workflow run release.yml --ref v3.0.0-rc1 -f platforms="windows linux"   # solo alcune
 ```
+
+Lo stesso avvio è in Actions → Release → Run workflow, scegliendo il tag. Il push del tag da solo non
+avvia nulla. Una piattaforma esclusa può uscire dopo, con lo stesso tag.
 
 Se un job fallisce, rilancia solo quello da GitHub (Re-run failed jobs): una nuova build con la
 stessa versione verrebbe rifiutata dagli store.
-Il workflow esegue un run alla volta (`concurrency: release`): un secondo run aspetta il primo.
+Il workflow esegue un run alla volta (`concurrency: release`): un secondo run aspetta il primo,
+un terzo annulla quello in attesa. Metti quindi le piattaforme in un solo avvio.
 Tutti i job usano l'environment `release`: i secret stanno lì e ogni run aspetta
 l'approvazione del proprietario (Settings → Environments → release → Required reviewers).
-Un tag `v*` crea quindi solo un run in attesa, non un rilascio.
+L'avvio crea quindi solo un run in attesa, non un rilascio.
 
 Il tag va messo su un commit di `main`.
 
@@ -138,9 +144,9 @@ Secret e variabili dell'environment `release`:
 ## Linux
 
 Il job compila con `scripts/build-linux.sh` i pacchetti deb, rpm e AppImage. Il job `github`,
-quando Linux e Android sono riusciti, crea la release `v<versione>` e li allega insieme all'APK. Con un tag con trattino è una pre-release. La versione
+quando le piattaforme scelte tra Linux e Android sono riuscite, crea la release `v<versione>`, se manca, e allega i pacchetti e l'APK. Con un tag con trattino è una pre-release. La versione
 dei pacchetti viene dal tag, scritta in `tauri.conf.json` prima della build.
-Se la release esiste già, il job fallisce: eliminala o usa un'altra versione.
+Se un file con lo stesso nome è già nella release, il job fallisce: eliminalo o usa un'altra versione.
 
 ## Verifiche dopo il rilascio
 
@@ -148,4 +154,4 @@ Se la release esiste già, il job fallisce: eliminala o usa un'altra versione.
 - Apple: le build compaiono in TestFlight con stato valido dopo l'elaborazione.
 - Windows: `msstore flights list` o il Partner Center riportano la submission in certificazione.
 - Android: la Play Console riporta la bozza sul test interno con il `versionCode` nuovo.
-- Linux: la release `v<versione>` su GitHub contiene i file deb, rpm, AppImage e APK.
+- Linux: la release `v<versione>` su GitHub contiene i file delle piattaforme scelte: deb, rpm, AppImage, APK.

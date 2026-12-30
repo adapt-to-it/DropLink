@@ -1,4 +1,5 @@
-# Release: parte solo da un tag e compila tutte le piattaforme.
+# Release: si avvia a mano su un tag e compila le piattaforme scelte, di default tutte.
+#   gh workflow run release.yml --ref v3.0.2 -f platforms="windows linux"
 # vX.Y.Z-qualcosa (per esempio v3.0.0-rc1): canali di test di tutti gli store e pre-release GitHub per Linux e APK Android.
 # vX.Y.Z: Windows sul canale pubblico e release GitHub normale; Apple e Android restano da pubblicare dalle console.
 # La cache Rust e Gradle viene dalla build completa su main (workflow Build, stesse shared-key):
@@ -6,8 +7,11 @@
 name: Release
 
 on:
-  push:
-    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      platforms:
+        description: Piattaforme da rilasciare
+        default: ios macos windows android linux
 
 permissions:
   contents: read
@@ -21,6 +25,7 @@ env:
 
 jobs:
   apple:
+    if: contains(inputs.platforms, 'ios') || contains(inputs.platforms, 'macos')
     # Firma: certificati dal secret APPLE_CERTS_P12, profili e upload con la chiave API di App Store Connect.
     runs-on: macos-26
     # Secret di firma solo nell'environment release, che chiede l'approvazione del proprietario.
@@ -28,9 +33,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { platform: iOS, script: scripts/build-ios.sh, workspace: core }
-          - { platform: macOS, script: desktop/build-mac.sh, workspace: desktop/src-tauri }
+        platform: [iOS, macOS]
+        exclude:
+          - platform: ${{ !contains(inputs.platforms, 'ios') && 'iOS' || '' }}
+          - platform: ${{ !contains(inputs.platforms, 'macos') && 'macOS' || '' }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -41,7 +47,7 @@ jobs:
           version: 11
       - uses: Swatinem/rust-cache@v2
         with:
-          workspaces: ${{ matrix.workspace }}
+          workspaces: ${{ matrix.platform == 'iOS' && 'core' || 'desktop/src-tauri' }}
           shared-key: apple-${{ matrix.platform }}
           save-if: false
       - run: rustup target add aarch64-apple-ios aarch64-apple-darwin x86_64-apple-darwin
@@ -66,11 +72,11 @@ jobs:
           V="${VERSION#v}"
           echo "NUMERIC=${V%%-*}" >> "$GITHUB_ENV"
       - if: matrix.platform == 'macOS'
-        run: VERSION="$NUMERIC" ./${{ matrix.script }} "$RUNNER_TEMP/app.xcarchive"
+        run: VERSION="$NUMERIC" ./desktop/build-mac.sh "$RUNNER_TEMP/app.xcarchive"
         env:
           APPLE_SIGNING_IDENTITY: Apple Distribution
       - if: matrix.platform == 'iOS'
-        run: ./${{ matrix.script }}
+        run: ./scripts/build-ios.sh
       - if: matrix.platform == 'iOS'
         run: >
           xcodebuild archive
@@ -89,6 +95,7 @@ jobs:
           $ASC_AUTH
 
   windows:
+    if: contains(inputs.platforms, 'windows')
     runs-on: windows-latest
     environment: release
     defaults:
@@ -129,6 +136,7 @@ jobs:
           SECRET: ${{ secrets.AZURE_AD_CLIENT_SECRET }}
 
   android:
+    if: contains(inputs.platforms, 'android')
     runs-on: ubuntu-latest
     environment: release
     steps:
@@ -173,6 +181,7 @@ jobs:
           path: "*.apk"
 
   linux:
+    if: contains(inputs.platforms, 'linux')
     # 22.04: la glibc più vecchia rende deb e AppImage compatibili con più distribuzioni.
     runs-on: ubuntu-22.04
     environment: release
@@ -206,6 +215,8 @@ jobs:
   # Pacchetti Linux e APK Android si scaricano dalle release del repository.
   github:
     needs: [linux, android]
+    # Basta una delle due: l'altra può essere esclusa, non fallita.
+    if: ${{ !failure() && !cancelled() && (contains(inputs.platforms, 'linux') || contains(inputs.platforms, 'android')) }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -213,9 +224,10 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           pattern: github-*
-      - run: >
-          gh release create "$VERSION" --title "DropLink ${VERSION#v}" --generate-notes $PRERELEASE
-          $(find . -type f)
+      # La release può esistere già, se l'altra piattaforma è uscita prima con lo stesso tag.
+      - run: |
+          gh release view "$VERSION" || gh release create "$VERSION" --title "DropLink ${VERSION#v}" --generate-notes $PRERELEASE
+          gh release upload "$VERSION" $(find . -type f)
         env:
           GH_REPO: ${{ github.repository }}
           GH_TOKEN: ${{ github.token }}

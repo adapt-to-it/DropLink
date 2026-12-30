@@ -1,7 +1,7 @@
 # CI in due livelli.
 # PR: solo i test del core, veloci.
 # main e avvio a mano: test e build completa di tutte le piattaforme, senza firma.
-# Solo main salva la cache Rust e Gradle; la release da tag la legge con le stesse shared-key.
+# Solo main salva la cache Rust e Gradle; la release la legge con le stesse shared-key.
 name: Build
 
 on:
